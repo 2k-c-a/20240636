@@ -22,7 +22,6 @@
           <label class="visually-hidden" for="sortSelect">정렬</label>
           <select class="sort-select" id="sortSelect"></select>
           <button type="button" class="btn btn-ghost" id="refreshButton">새로고침</button>
-          <button type="button" class="btn btn-ghost" id="openSettingsButton" aria-label="API 키 설정">⚙️</button>
         </div>
       </div>
 
@@ -80,32 +79,10 @@
     </div>
   </dialog>
 
-  <!-- API 키 설정 -->
-  <dialog class="sheet" id="settingsPanel" aria-labelledby="settingsTitle">
-    <form class="sheet-inner settings-form" id="settingsForm" autocomplete="off">
-      <header class="sheet-header">
-        <h2 id="settingsTitle">API 키 설정</h2>
-        <button type="button" class="btn-close" id="closeSettingsButton" aria-label="닫기">✕</button>
-      </header>
-
-      <label for="tmdbKeyInput">TMDB API 키 또는 읽기 액세스 토큰</label>
-      <input type="password" id="tmdbKeyInput" spellcheck="false" />
-      <p class="form-hint">themoviedb.org → 설정 → API 에서 발급 (무료)</p>
-
-      <label for="kakaoKeyInput">카카오 JavaScript 키 (선택)</label>
-      <input type="password" id="kakaoKeyInput" spellcheck="false" />
-      <p class="form-hint">비워두면 키가 필요 없는 OpenStreetMap으로 영화관을 찾습니다.
-        카카오를 쓰려면 developers.kakao.com에서 카카오맵 사용 설정과 플랫폼(Web) 도메인 <code id="originHint"></code> 등록이 필요합니다.</p>
-
-      <p class="form-hint">키는 이 브라우저(localStorage)에만 저장됩니다.</p>
-      <button type="submit" class="btn btn-primary">저장</button>
-    </form>
-  </dialog>
-
   <footer class="site-footer">
     <div class="container">
       <p>로그인 없이 누구나 열람할 수 있습니다. 예매 기능은 제공하지 않습니다.</p>
-      <p>영화 정보: TMDB · 영화관 위치: OpenStreetMap 기여자 또는 카카오맵. 이 서비스는 TMDB API를 사용하지만 TMDB의 보증이나 인증을 받지 않았습니다.</p>
+      <p>영화 정보: TMDB · 영화관 위치: OpenStreetMap 기여자. 이 서비스는 TMDB API를 사용하지만 TMDB의 보증이나 인증을 받지 않았습니다.</p>
     </div>
   </footer>
 

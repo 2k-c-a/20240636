@@ -3,14 +3,17 @@
  *
  * 실제 데이터
  *  - 현재 상영 영화 : TMDB "Now Playing" API (한국 지역, 한국어)
- *  - 영화관 지점 위치: 카카오맵 JavaScript SDK (장소 검색 services 라이브러리)
+ *                     → 웹 서버(backend/app/routers/practice.py)가 환경 변수의 TMDB 키를 붙여 중계하므로
+ *                       화면에서 API 키를 입력할 필요가 없고, 키가 브라우저로 나가지 않는다.
+ *  - 영화관 지점 위치: OpenStreetMap (키 불필요)
  *  - 상영 시간       : 공개 API 가 없어 제공하지 않음 (각 영화관 예매 페이지로 연결)
  *
  * 구조 (위에서 아래로 의존)
- *  1. CONFIG / API 키 저장소
+ *  1. CONFIG
  *  2. 유틸리티
- *  3. 영화 데이터 소스   : createTmdbMovieDataSource
- *  4. 지도/장소 서비스   : createKakaoPlaceService (키 필요) / createOsmPlaceService (키 불필요, 기본값)
+ *  3. 영화 데이터 소스   : createTmdbMovieDataSource (웹 서버의 /api/practice/movie 중계)
+ *  4. 지도/장소 서비스   : createOsmPlaceService (키 불필요)
+ *                         (createKakaoPlaceService 는 같은 메서드를 가진 카카오 버전 — 키가 브라우저에 필요해 쓰지 않음)
  *  5. 위치 해석기        : createLocationResolver (전략을 순서대로 시도)
  *  6. 영화관 서비스      : createTheaterService (비즈니스 규칙)
  *  7. 렌더링
@@ -28,17 +31,11 @@
  */
 
 /* =========================================================
- * 1. CONFIG / API 키 저장소
+ * 1. CONFIG
  * ======================================================= */
 const CONFIG = {
-  // 키를 코드에 직접 넣어도 되지만, git 에 올라가지 않도록 화면의 "API 키 설정"에서 입력하는 것을 권장
-  tmdbApiKey: "",
-  kakaoJsKey: "",
-
-  tmdbBaseUrl: "https://api.themoviedb.org/3",
+  movieApiUrl: "/api/practice/movie",   // TMDB 중계 (키는 서버의 TMDB_API_KEY)
   tmdbImageBaseUrl: "https://image.tmdb.org/t/p/w342",
-  tmdbRegion: "KR",
-  tmdbLanguage: "ko-KR",
   tmdbMaxPages: 2,               // 한 페이지 20편
   tmdbBackdropBaseUrl: "https://image.tmdb.org/t/p/w780",
   tmdbProfileBaseUrl: "https://image.tmdb.org/t/p/w185",
@@ -95,25 +92,6 @@ const DEFAULT_SORT_KEY = "popularity";
 function sortMovies(movies, sortKey) {
   const option = MOVIE_SORT_OPTIONS[sortKey] || MOVIE_SORT_OPTIONS[DEFAULT_SORT_KEY];
   return [...movies].sort(option.compare);
-}
-
-const API_KEY_STORAGE_KEY = "nowShowing.apiKeys";
-
-function loadApiKeys() {
-  let saved = {};
-  try {
-    saved = JSON.parse(localStorage.getItem(API_KEY_STORAGE_KEY)) || {};
-  } catch { /* 저장소 사용 불가 시 무시 */ }
-  return {
-    tmdbApiKey: saved.tmdbApiKey || CONFIG.tmdbApiKey,
-    kakaoJsKey: saved.kakaoJsKey || CONFIG.kakaoJsKey,
-  };
-}
-
-function saveApiKeys(keys) {
-  try {
-    localStorage.setItem(API_KEY_STORAGE_KEY, JSON.stringify(keys));
-  } catch { /* 저장 실패 시 이번 세션에서만 사용 */ }
 }
 
 /* =========================================================
@@ -187,23 +165,26 @@ function createPosterPlaceholder(title) {
  * ======================================================= */
 class MissingApiKeyError extends Error {}
 
-function createTmdbMovieDataSource(apiKey) {
-  // v4 읽기 액세스 토큰(eyJ...)과 v3 API 키 모두 지원
-  const isBearerToken = apiKey?.startsWith("eyJ");
+function createTmdbMovieDataSource() {
   const detailCache = new Map();
 
-  async function requestTmdb(path, params = {}) {
-    if (!apiKey) throw new MissingApiKeyError("TMDB API 키가 설정되지 않았습니다.");
-    const url = new URL(`${CONFIG.tmdbBaseUrl}${path}`);
+  /** 웹 서버의 TMDB 중계를 부른다. 서버가 키를 붙이므로 여기에는 키가 없다. */
+  async function requestMovieApi(path, params = {}) {
+    const url = new URL(`${CONFIG.movieApiUrl}/${path}`, location.origin);
     Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, v));
-    if (!isBearerToken) url.searchParams.set("api_key", apiKey);
-
-    const response = await fetch(url, {
-      headers: isBearerToken ? { Authorization: `Bearer ${apiKey}` } : {},
-    });
-    if (response.status === 401) throw new MissingApiKeyError("TMDB API 키가 올바르지 않습니다.");
-    if (!response.ok) throw new Error(`영화 정보 서버 오류 (${response.status})`);
-    return response.json();
+    let response;
+    let data = {};
+    try {
+      response = await fetch(url);
+      data = await response.json();
+    } catch {
+      throw new Error("영화 정보 서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.");
+    }
+    if (!response.ok) {
+      const message = data.error || `영화 정보 서버 오류 (${response.status})`;
+      throw response.status === 500 && message.includes("TMDB_API_KEY") ? new MissingApiKeyError(message) : new Error(message);
+    }
+    return data;
   }
 
   function toMovie(raw) {
@@ -221,12 +202,11 @@ function createTmdbMovieDataSource(apiKey) {
 
   return {
     async fetchNowShowingMovies() {
-      const baseParams = { language: CONFIG.tmdbLanguage, region: CONFIG.tmdbRegion };
-      const first = await requestTmdb("/movie/now_playing", { ...baseParams, page: 1 });
+      const first = await requestMovieApi("now-playing", { page: 1 });
       const pageCount = Math.min(first.total_pages || 1, CONFIG.tmdbMaxPages);
       const rest = await Promise.all(
         Array.from({ length: pageCount - 1 }, (_, i) =>
-          requestTmdb("/movie/now_playing", { ...baseParams, page: i + 2 }))
+          requestMovieApi("now-playing", { page: i + 2 }))
       );
 
       const seen = new Set();
@@ -246,11 +226,7 @@ function createTmdbMovieDataSource(apiKey) {
     /** 영화 상세: 기본 정보 + 예고편 + 출연/감독 + 국내 관람 등급 (요청 1회) */
     async fetchMovieDetails(movieId) {
       if (detailCache.has(movieId)) return detailCache.get(movieId);
-      const raw = await requestTmdb(`/movie/${movieId}`, {
-        language: CONFIG.tmdbLanguage,
-        append_to_response: "videos,credits,release_dates",
-        include_video_language: "ko,en,null",
-      });
+      const raw = await requestMovieApi("detail", { id: movieId });
       const detail = toMovieDetail(raw);
       detailCache.set(movieId, detail);
       return detail;
@@ -671,17 +647,9 @@ function createTheaterService(placeService) {
 const elements = {
   lastUpdated: document.getElementById("lastUpdated"),
   refreshButton: document.getElementById("refreshButton"),
-  openSettingsButton: document.getElementById("openSettingsButton"),
   statusBox: document.getElementById("statusBox"),
   movieGrid: document.getElementById("movieGrid"),
   sortSelect: document.getElementById("sortSelect"),
-
-  settingsPanel: document.getElementById("settingsPanel"),
-  settingsForm: document.getElementById("settingsForm"),
-  tmdbKeyInput: document.getElementById("tmdbKeyInput"),
-  kakaoKeyInput: document.getElementById("kakaoKeyInput"),
-  closeSettingsButton: document.getElementById("closeSettingsButton"),
-  originHint: document.getElementById("originHint"),
 
   panel: document.getElementById("theaterPanel"),
   theaterFab: document.getElementById("theaterFab"),
@@ -797,11 +765,9 @@ function renderErrorState(error) {
   const needsKey = error instanceof MissingApiKeyError;
   showStatusBox({
     type: "error", icon: needsKey ? "🔑" : "⚠️",
-    title: needsKey ? "API 키 설정이 필요합니다" : "영화 정보를 불러오지 못했습니다",
+    title: needsKey ? "서버에 영화 API 키가 없습니다" : "영화 정보를 불러오지 못했습니다",
     message: error?.message || "잠시 후 다시 시도해 주세요.",
-    actions: needsKey
-      ? [{ action: "settings", label: "API 키 설정", primary: true }]
-      : [{ action: "retry", label: "다시 시도", primary: true }],
+    actions: [{ action: "retry", label: "다시 시도", primary: true }],
   });
 }
 
@@ -982,13 +948,6 @@ function hideManualLocationForm() {
   elements.manualLocationButton.hidden = false;
 }
 
-function fillSettingsForm() {
-  const keys = loadApiKeys();
-  elements.tmdbKeyInput.value = keys.tmdbApiKey;
-  elements.kakaoKeyInput.value = keys.kakaoJsKey;
-  elements.originHint.textContent = location.origin;
-}
-
 /* =========================================================
  * 8. 이벤트 핸들러 / 초기화
  * ======================================================= */
@@ -998,10 +957,8 @@ let theaterService;
 let locationResolver;
 
 function createServices() {
-  const keys = loadApiKeys();
-  movieDataSource = createTmdbMovieDataSource(keys.tmdbApiKey);
-  // 카카오 키가 있으면 카카오(국내 데이터가 더 정확), 없으면 키가 필요 없는 OpenStreetMap
-  placeService = keys.kakaoJsKey ? createKakaoPlaceService(keys.kakaoJsKey) : createOsmPlaceService();
+  movieDataSource = createTmdbMovieDataSource();
+  placeService = createOsmPlaceService();
   theaterService = createTheaterService(placeService);
   locationResolver = createLocationResolver(createLocationStrategies(placeService));
 }
@@ -1159,30 +1116,6 @@ async function handleFindNearestTheater(event) {
   await searchTheatersFrom(origin, query);
 }
 
-function openSettingsPanel() {
-  fillSettingsForm();
-  elements.settingsPanel.showModal();
-}
-
-function handleSaveSettings(event) {
-  event.preventDefault();
-  const previousKakaoKey = loadApiKeys().kakaoJsKey;
-  const keys = {
-    tmdbApiKey: elements.tmdbKeyInput.value.trim(),
-    kakaoJsKey: elements.kakaoKeyInput.value.trim(),
-  };
-  saveApiKeys(keys);
-  elements.settingsPanel.close();
-
-  // 카카오 SDK 는 한 페이지에서 하나의 키로만 로드되므로, 키가 바뀌면 새로고침
-  if (window.kakao?.maps && keys.kakaoJsKey !== previousKakaoKey) {
-    location.reload();
-    return;
-  }
-  createServices();
-  loadAndShowMovies();
-}
-
 function handleMovieGridClick(event) {
   const card = event.target.closest(".movie-card[data-movie-id]");
   if (card) openMovieDetail(card.dataset.movieId);
@@ -1191,7 +1124,6 @@ function handleMovieGridClick(event) {
 function handleStatusBoxClick(event) {
   const action = event.target.closest("[data-action]")?.dataset.action;
   if (action === "retry") loadAndShowMovies();
-  if (action === "settings") openSettingsPanel();
 }
 
 function closeDialogOnBackdropClick(event) {
@@ -1206,11 +1138,6 @@ function bindEvents() {
     appState.sortKey = event.target.value;
     renderSortedMovieList();
   });
-  elements.openSettingsButton.addEventListener("click", openSettingsPanel);
-
-  elements.settingsForm.addEventListener("submit", handleSaveSettings);
-  elements.closeSettingsButton.addEventListener("click", () => elements.settingsPanel.close());
-  elements.settingsPanel.addEventListener("click", closeDialogOnBackdropClick);
 
   elements.closeDetailButton.addEventListener("click", closeMovieDetail);
   elements.detailPanel.addEventListener("click", closeDialogOnBackdropClick);

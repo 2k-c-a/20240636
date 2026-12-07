@@ -48,8 +48,7 @@ def security_headers(config: AppConfig | None = None, *, map_page: bool = False)
 # 사이트 본문의 엄격한 정책과 분리해, 이 경로에만 필요한 출처를 허용한다.
 PRACTICE_PREFIX = "/web/practice/"
 PRACTICE_SCRIPT_SOURCES = (
-    "https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com "
-    "https://dapi.kakao.com https://t1.daumcdn.net"  # 영화: 카카오 지도 SDK (키를 넣은 경우)
+    "https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com"
 )
 
 
@@ -60,7 +59,7 @@ def practice_headers() -> dict[str, str]:
         # 실습 코드와 Leaflet·Bootstrap 이 요소에 직접 style 을 넣으므로 inline style 허용 (script 는 허용하지 않음)
         "style-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; "
         "img-src 'self' data: blob: https: http:; "
-        # 날씨(open-meteo 등)·영화(TMDB·카카오)·OSM 검색은 브라우저가 직접 부르고, 버스·관광은 이 서버의 /api/practice 를 부른다
+        # 날씨(open-meteo 등)·OSM 검색은 브라우저가 직접 부르고, 영화·버스·관광은 이 서버의 /api/practice 를 부른다
         "connect-src 'self' https:; "
         "frame-src https://www.youtube-nocookie.com https://www.youtube.com; "
         "media-src 'self'; font-src 'self' data: https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; "

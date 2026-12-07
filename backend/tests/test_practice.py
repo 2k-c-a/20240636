@@ -12,7 +12,7 @@ PRACTICE_PAGES = [
 
 @pytest.fixture(autouse=True)
 def no_practice_keys(monkeypatch):
-    for name in ("BUS_API_KEY", "BUS_DIRECTION_KEY", "GG_API_KEY", "TOUR_API_KEY"):
+    for name in ("BUS_API_KEY", "BUS_DIRECTION_KEY", "GG_API_KEY", "TOUR_API_KEY", "TMDB_API_KEY"):
         monkeypatch.delenv(name, raising=False)
 
 
@@ -69,4 +69,28 @@ def test_positions_outside_korea_are_rejected(client, params):
 
 def test_tour_info_needs_a_name(client):
     response = client.get("/api/practice/tour/tour", params={"name": " ", "lat": 37.28, "lng": 127.01})
+    assert response.status_code == 400
+
+
+def test_movie_page_asks_for_no_api_key(client):
+    html = client.get("/web/practice/movie/index.html").text
+    script = client.get("/web/practice/movie/app.js").text
+    assert "tmdbKeyInput" not in html and "localStorage" not in script
+    assert "/api/practice/movie" in script
+
+
+def test_missing_tmdb_key_is_reported_without_calling_out(client):
+    response = client.get("/api/practice/movie/now-playing")
+    assert response.status_code == 500
+    assert "TMDB_API_KEY" in response.json()["error"]
+
+
+@pytest.mark.parametrize("params", [{"page": 0}, {"page": 6}])
+def test_now_playing_page_is_limited(client, params):
+    assert client.get("/api/practice/movie/now-playing", params=params).status_code == 400
+
+
+@pytest.mark.parametrize("movie_id", ["", "abc", "1/../2", "1234567890"])
+def test_movie_id_must_be_digits(client, movie_id):
+    response = client.get("/api/practice/movie/detail", params={"id": movie_id})
     assert response.status_code == 400

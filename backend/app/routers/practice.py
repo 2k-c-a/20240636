@@ -1,16 +1,19 @@
-"""수업 실습 페이지(버스·관광)용 API 중계.
+"""수업 실습 페이지(영화·버스·관광)용 API 중계.
 
 브라우저에 API 키를 주지 않으려고, 서버가 환경 변수의 키를 붙여 공공 API 에 대신 요청한다.
-(로컬 실습 폴더 mobile/12th, mobile/14th 의 js/server.js 를 FastAPI 로 옮긴 것)
+(로컬 실습 폴더 mobile/12th, mobile/14th 의 js/server.js 를 FastAPI 로 옮긴 것.
+ 영화(11th_1)는 원래 브라우저가 TMDB 를 직접 불렀지만, 키를 입력받지 않도록 여기서 중계한다)
 
 - 버스 (12th):  /api/practice/bus/arrivals, /api/practice/bus/direction
 - 관광 (14th):  /api/practice/tour/places, events, stops, arrivals, tour
+- 영화 (11th_1): /api/practice/movie/now-playing, detail
 
 키는 실제 환경 변수 → backend/.env 순으로 찾는다 (Vercel 에서는 프로젝트 Environment Variables 에 등록).
   BUS_API_KEY        공공데이터포털 — 경기도 버스도착정보 (필수)
   BUS_DIRECTION_KEY  공공데이터포털 — 경기도 버스노선조회 (없으면 BUS_API_KEY)
   GG_API_KEY         경기데이터드림 (없으면 샘플 키 → 데이터별 5건)
   TOUR_API_KEY       공공데이터포털 — 한국관광공사 국문 관광정보 (없으면 BUS_API_KEY)
+  TMDB_API_KEY       TMDB — v3 API 키 또는 v4 읽기 액세스 토큰(eyJ…) (영화)
 """
 
 from __future__ import annotations
@@ -39,6 +42,7 @@ STATIONS_FILE = BACKEND_DIR.parent / "frontend" / "practice" / "bus" / "data" / 
 BUS_ROOT = "https://apis.data.go.kr/6410000"
 GG_ROOT = "https://openapi.gg.go.kr"
 TOUR_ROOT = "https://apis.data.go.kr/B551011/KorService2"
+TMDB_ROOT = "https://api.themoviedb.org/3"
 TIMEOUT = httpx.Timeout(20.0, connect=10.0)
 HOUR = 3600
 DAY = 24 * HOUR
@@ -78,6 +82,10 @@ def gg_key() -> str:
 
 def tour_key() -> str:
     return _env("TOUR_API_KEY") or bus_key()
+
+
+def tmdb_key() -> str:
+    return _env("TMDB_API_KEY")
 
 
 def encode_key(key: str) -> str:
@@ -682,5 +690,71 @@ async def tour_info(name: str = Query(""), lat: float = Query(0), lng: float = Q
             hit = await load_tour_info(name, lat, lng)
             tour_cache.set(key, hit)
         return ok(hit)
+    except ApiError as e:
+        return fail(e)
+
+
+# ======================================================================
+# 지금 상영작 — TMDB
+# ======================================================================
+TMDB_LANGUAGE = "ko-KR"
+movie_cache = TtlCache(300)
+
+
+async def tmdb_api(path: str, params: dict[str, Any]) -> dict:
+    key = tmdb_key()
+    if not key:
+        raise ApiError("서버에 TMDB API 키(TMDB_API_KEY)가 설정되지 않았습니다.", 500)
+    # v4 읽기 액세스 토큰(eyJ…)은 헤더로, v3 키는 주소에 붙인다
+    bearer = key.startswith("eyJ")
+    query = {**params, **({} if bearer else {"api_key": key})}
+    headers = {"Authorization": f"Bearer {key}"} if bearer else {}
+    try:
+        async with httpx.AsyncClient(timeout=TIMEOUT) as client:
+            res = await client.get(f"{TMDB_ROOT}{path}", params=query, headers=headers)
+    except httpx.HTTPError as e:
+        raise ApiError(f"영화 정보 서버에 연결하지 못했습니다. ({type(e).__name__})") from e
+    if res.status_code == 401:
+        raise ApiError("서버의 TMDB API 키가 올바르지 않습니다.", 502)
+    if res.status_code == 404:
+        raise ApiError("영화를 찾을 수 없습니다.", 404)
+    if res.status_code != 200:
+        raise ApiError(f"영화 정보 서버 오류 ({res.status_code})")
+    try:
+        return res.json()
+    except ValueError as e:
+        raise ApiError("영화 정보 서버 응답을 읽을 수 없습니다.") from e
+
+
+async def cached_tmdb(cache_key: str, ttl: float, path: str, params: dict[str, Any]) -> dict:
+    hit = movie_cache.get(cache_key, ttl)
+    if hit is None:
+        hit = await tmdb_api(path, params)
+        movie_cache.set(cache_key, hit)
+    return hit
+
+
+@router.get("/movie/now-playing")
+async def movie_now_playing(page: int = Query(1)):
+    try:
+        if not 1 <= page <= 5:
+            raise ApiError("page 는 1~5 사이로 입력해 주세요.", 400)
+        params = {"language": TMDB_LANGUAGE, "region": "KR", "page": page}
+        return ok(await cached_tmdb(f"now:{page}", HOUR, "/movie/now_playing", params))
+    except ApiError as e:
+        return fail(e)
+
+
+@router.get("/movie/detail")
+async def movie_detail(id: str = Query("")):
+    try:
+        if not re.fullmatch(r"\d{1,9}", id or ""):
+            raise ApiError("영화 ID는 숫자로 입력해 주세요.", 400)
+        params = {
+            "language": TMDB_LANGUAGE,
+            "append_to_response": "videos,credits,release_dates",
+            "include_video_language": "ko,en,null",
+        }
+        return ok(await cached_tmdb(f"detail:{id}", DAY, f"/movie/{id}", params))
     except ApiError as e:
         return fail(e)
