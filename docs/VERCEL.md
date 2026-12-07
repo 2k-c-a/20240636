@@ -29,6 +29,10 @@ Python 버전은 `.python-version`으로 3.12를 지정합니다.
 | SUPABASE_URL | Supabase 프로젝트의 HTTPS API URL |
 | SUPABASE_PUBLISHABLE_KEY | 해당 프로젝트의 Publishable key |
 | APP_ORIGIN | 실제 운영 도메인, 예: https://example.vercel.app (경로 없이) |
+| BUS_API_KEY | 공공데이터포털 경기도 버스도착정보 서비스 키 (수업 실습: 버스·관광) |
+| BUS_DIRECTION_KEY | (선택) 경기도 버스노선 조회 서비스 키. 없으면 BUS_API_KEY 사용 |
+| GG_API_KEY | 경기데이터드림 인증키 (수업 실습: 관광). 없으면 샘플 5건만 나옴 |
+| TOUR_API_KEY | (선택) 한국관광공사 TourAPI 키. 없으면 BUS_API_KEY 사용 |
 
 현재 일반 사용자 API는 SUPABASE_SECRET_KEY를 사용하지 않으므로 등록하지 않습니다.
 최초 배포 후 운영 도메인이 확정되면 APP_ORIGIN을 맞추고 다시 배포합니다.
@@ -61,3 +65,10 @@ DB 적용 절차는 `../supabase/README.md`를 참고합니다.
 ## 의존성 누락 방지
 
 Vercel용 `pyproject.toml`에는 `[project].dependencies`도 명시합니다. 실행 대상만 지정하고 의존성 목록을 비워 두면 배포 환경에서 `ModuleNotFoundError`가 발생할 수 있습니다. `pyproject.toml`, 루트 `requirements.txt`, `backend/requirements.txt`의 실행 의존성 버전을 함께 유지하세요.
+
+## 수업 실습 페이지
+
+홈 화면의 「수업 실습 내용」 상자에서 `/web/practice/weather`(날씨), `movie`(영화), `tour`(관광), `bus`(버스)로 이동합니다.
+버스·관광은 `/api/practice/…`(backend/app/routers/practice.py)가 위 키를 붙여 외부 API를 중계하므로 키가 브라우저로 나가지 않습니다.
+날씨·영화는 브라우저가 외부 API를 직접 부르며, 영화의 TMDB 키는 화면 설정에서 입력해 브라우저에만 저장합니다.
+이 경로에는 CDN·지도 타일·외부 사진을 허용하는 별도 CSP(`practice_headers`)가 적용됩니다.

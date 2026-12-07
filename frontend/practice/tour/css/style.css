@@ -1,0 +1,241 @@
+/* 경기 나들이 지도 — Bootstrap 5 위에 덧붙이는 스타일 */
+:root {
+  --brand: #1f7a5c;
+  --brand-dark: #17604a;
+  --brand-soft: #e2f2eb;
+  --nav-h: 56px;
+  /* 장소 종류별 색 */
+  --exp: #e07b1f;
+  --hist: #8a4fb8;
+  --resort: #138a8a;
+  --camp: #2e8b3e;
+  --food: #d0473b;
+}
+[data-bs-theme="dark"] {
+  --brand: #4cc497;
+  --brand-dark: #3aa880;
+  --brand-soft: #1d3a2f;
+}
+
+[hidden] { display: none !important; } /* display 를 지정한 요소도 hidden 이면 숨김 */
+body { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; }
+.min-w-0 { min-width: 0; }
+
+/* 브랜드 색 버튼 */
+.btn-brand { --bs-btn-color: #fff; --bs-btn-bg: var(--brand); --bs-btn-border-color: var(--brand); --bs-btn-hover-color: #fff; --bs-btn-hover-bg: var(--brand-dark); --bs-btn-hover-border-color: var(--brand-dark); --bs-btn-active-bg: var(--brand-dark); --bs-btn-active-color: #fff; }
+.btn-outline-brand { --bs-btn-color: var(--brand); --bs-btn-border-color: var(--brand); --bs-btn-hover-color: #fff; --bs-btn-hover-bg: var(--brand); --bs-btn-hover-border-color: var(--brand); --bs-btn-active-bg: var(--brand); --bs-btn-active-color: #fff; }
+.btn-outline-brand.loading { opacity: .6; }
+.text-brand { color: var(--brand) !important; }
+
+/* 상단 메뉴 */
+.app-navbar {
+  background: linear-gradient(120deg, #1f7a5c, #2f8f6f 60%, #3a7fa0);
+  min-height: var(--nav-h);
+}
+.app-navbar .nav-link { color: rgba(255, 255, 255, .85); font-weight: 600; }
+.app-navbar .nav-link.active { background: rgba(255, 255, 255, .95); color: #1f7a5c; }
+
+/* ---------- 장소 화면 배치 ---------- */
+/* 모바일: 검색·필터 → 지도 → 목록 (세로로) */
+.places-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "controls" "map" "list";
+}
+.controls { grid-area: controls; }
+.map-pane { grid-area: map; position: relative; height: 55vh; min-height: 320px; }
+.list-pane { grid-area: list; min-width: 0; }
+.map { position: absolute; inset: 0; z-index: 0; }
+
+/* 태블릿: 지도를 조금 더 크게 */
+@media (min-width: 768px) {
+  .map-pane { height: 60vh; }
+}
+
+/* PC: 왼쪽에 검색·목록, 오른쪽 전체를 지도로 (화면 높이에 맞춤) */
+@media (min-width: 992px) {
+  .places-layout {
+    grid-template-columns: 400px minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas: "controls map" "list map";
+    height: calc(100vh - var(--nav-h));
+  }
+  body.has-note .places-layout { height: calc(100vh - var(--nav-h) - 37px); }
+  .controls, .list-pane { border-right: 1px solid var(--bs-border-color); }
+  .list-pane { overflow-y: auto; }
+  .list-head { position: sticky; top: 0; z-index: 2; }
+  .map-pane { height: auto; min-height: 0; }
+}
+@media (min-width: 1400px) {
+  .places-layout { grid-template-columns: 440px minmax(0, 1fr); }
+}
+
+/* 검색 결과 */
+.search-results {
+  position: absolute;
+  z-index: 1100; /* 지도 위로 */
+  left: 0; right: 0;
+  top: calc(100% + 4px);
+  max-height: 340px;
+  overflow-y: auto;
+}
+.search-results .list-group-item { cursor: pointer; }
+.search-results .active { background: var(--brand-soft); color: inherit; border-color: var(--bs-border-color); }
+
+/* 칩 (종류·기간·분류·즐겨찾기) */
+.chip-row {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+.chip-row::-webkit-scrollbar { display: none; }
+@media (min-width: 992px) {
+  .controls .chip-row, #eventsPage .chip-row { flex-wrap: wrap; overflow: visible; }
+}
+.chip {
+  flex: 0 0 auto;
+  border: 1px solid var(--bs-border-color);
+  background: var(--bs-body-bg);
+  color: var(--bs-body-color);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: .88rem;
+  white-space: nowrap;
+}
+.chip:hover { border-color: var(--chip-color, var(--brand)); }
+.chip[aria-pressed="true"] { background: var(--chip-color, var(--brand)); border-color: var(--chip-color, var(--brand)); color: #fff; }
+.chip .count { opacity: .75; font-size: .8em; margin-left: 2px; }
+.fav-chip.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+.kind-exp { --kind-color: var(--exp); --chip-color: var(--exp); }
+.kind-hist { --kind-color: var(--hist); --chip-color: var(--hist); }
+.kind-resort { --kind-color: var(--resort); --chip-color: var(--resort); }
+.kind-camp { --kind-color: var(--camp); --chip-color: var(--camp); }
+.kind-food { --kind-color: var(--food); --chip-color: var(--food); }
+
+/* 지도 위 요소 */
+.map-search-btn {
+  position: absolute;
+  z-index: 500;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.map-legend {
+  position: absolute;
+  z-index: 500;
+  right: 12px;
+  top: 12px;
+  background: var(--bs-body-bg);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: .8rem;
+  line-height: 1.7;
+}
+.map-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; border: 1.5px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.15); }
+.map-hint {
+  position: absolute;
+  z-index: 500;
+  left: 12px;
+  bottom: 22px;
+  max-width: calc(100% - 24px);
+  background: rgba(var(--bs-body-bg-rgb), .9);
+  color: var(--bs-secondary-color);
+  border-radius: 8px;
+  padding: 4px 10px;
+  pointer-events: none;
+}
+.map-popup { font-family: inherit; min-width: 160px; }
+.map-popup strong { display: block; font-size: .95rem; }
+.map-popup span { color: #66746f; font-size: .8rem; }
+.map-popup button {
+  display: block;
+  margin-top: 8px;
+  width: 100%;
+  border: 0;
+  border-radius: 8px;
+  background: #1f7a5c;
+  color: #fff;
+  padding: 7px;
+  font-weight: 600;
+}
+
+/* 목록 */
+.highlights { background: var(--brand-soft); border-radius: 8px; padding: 8px 10px; }
+.highlights a { color: var(--brand); }
+.place {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border-left: 4px solid var(--kind-color, var(--brand)) !important;
+  cursor: pointer;
+  padding: 10px 6px 10px 12px;
+}
+.place:hover, .place:focus-visible { background: var(--bs-tertiary-bg); }
+.place.selected { background: var(--brand-soft); }
+.place .icon { font-size: 1.4rem; flex: 0 0 auto; }
+.place-body { flex: 1; min-width: 0; }
+.place-name { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.place-meta { color: var(--bs-secondary-color); font-size: .82rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.place-dist { flex: 0 0 auto; font-size: .82rem; font-weight: 700; color: var(--kind-color); }
+.place-star {
+  border: 0;
+  background: none;
+  color: var(--bs-secondary-color);
+  font-size: 1.3rem;
+  line-height: 1;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+}
+.place-star.on { color: #c77700; }
+
+/* ---------- 자세히 보기 모달 ---------- */
+.kind-badge { background: var(--kind-color, var(--brand)); }
+.star-btn { font-size: 1.7rem; line-height: 1; color: #c77700; padding: 0 6px; border: 0; }
+#photoCarousel .carousel-item img { height: 380px; object-fit: cover; }
+@media (max-width: 575.98px) { #photoCarousel .carousel-item img { height: 240px; } }
+#photoCarousel .carousel-caption { bottom: 0; left: 0; right: 0; padding: 18px 12px 10px; background: linear-gradient(transparent, rgba(0,0,0,.55)); font-size: .85rem; }
+.overview { line-height: 1.75; white-space: pre-line; margin-bottom: 4px; }
+.overview.clamped { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+.info-table th { width: 96px; color: var(--bs-secondary-color); font-weight: 500; white-space: nowrap; }
+.info-table td { white-space: pre-line; overflow-wrap: anywhere; }
+.info-table a { color: var(--brand); }
+
+/* 버스 정류소 */
+.stop-head { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; }
+.stop-head .name { font-weight: 700; flex: 1; min-width: 0; }
+.stop-head .meta { color: var(--bs-secondary-color); font-size: .8rem; white-space: nowrap; }
+.stop-head .arrow { color: var(--bs-secondary-color); transition: transform .15s; }
+.stop-head[aria-expanded="true"] .arrow { transform: rotate(90deg); }
+.arrivals { list-style: none; margin: 6px 0 0; padding: 0; }
+.arrivals li { display: flex; align-items: baseline; gap: 8px; padding: 5px 0; border-top: 1px dashed var(--bs-border-color); font-size: .88rem; }
+.arrivals .route { font-weight: 800; min-width: 60px; color: var(--route-color, #2563c9); }
+.arrivals .red { --route-color: #d63b2f; }
+.arrivals .green { --route-color: #2e9e44; }
+.arrivals .gray { --route-color: #7a8582; }
+.arrivals .dest { color: var(--bs-secondary-color); font-size: .78rem; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.arrivals .time { font-weight: 700; white-space: nowrap; }
+.arrivals .time.soon { color: #d63b2f; }
+.arrivals .none { color: var(--bs-secondary-color); }
+
+.nearby-title { color: var(--kind-color); }
+
+/* ---------- 문화행사 ---------- */
+.event-search { width: 100%; }
+@media (min-width: 768px) { .event-search { width: 300px; } }
+.event-card { transition: transform .12s, box-shadow .12s; }
+.event-card:hover { transform: translateY(-2px); box-shadow: 0 .5rem 1rem rgba(0,0,0,.1); }
+.poster {
+  height: 240px;
+  background: var(--brand-soft) center / cover no-repeat;
+  display: grid;
+  place-items: center;
+  font-size: 2.6rem;
+}
+.event-card .card-title { font-size: 1rem; font-weight: 700; line-height: 1.35; }
+.event-meta { color: var(--bs-secondary-color); font-size: .82rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.badge-now { background: var(--brand); }
+.badge-soon { color: #c77700; border: 1px solid currentColor; background: transparent; }

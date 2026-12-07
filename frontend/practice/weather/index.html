@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="현재 위치와 검색한 장소의 날씨를 확인할 수 있는 반응형 날씨 웹사이트">
+  <title>오늘의 날씨</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-inner">
+      <h1 class="app-title">☁️ 오늘의 날씨</h1>
+
+      <form id="search-form" class="search-form" role="search" autocomplete="off">
+        <label for="search-input" class="visually-hidden">장소 검색</label>
+        <input id="search-input" class="search-input" type="search"
+               placeholder="장소명 또는 지역명 (예: 서울, 부산, 제주)" maxlength="60">
+        <button type="submit" class="button button-primary">검색</button>
+      </form>
+    </div>
+
+    <nav class="container quick-nav" aria-label="주요 이동">
+      <button type="button" class="quick-nav-button" data-action="current-location">📍 현재 위치</button>
+      <button type="button" class="quick-nav-button" data-action="focus-search">🔍 장소 검색</button>
+      <button type="button" class="quick-nav-button" data-action="go-saved">⭐ 저장 장소</button>
+    </nav>
+  </header>
+
+  <main class="container app-main">
+    <!-- 검색 결과 -->
+    <section id="search-results" class="card search-results" hidden aria-live="polite"></section>
+
+    <!-- 위치 확인 / 전역 상태 안내 -->
+    <section id="status-panel" class="card status-panel" hidden aria-live="polite"></section>
+
+    <!-- 저장 장소 -->
+    <section id="saved-places" class="card saved-places">
+      <h2 class="section-title">⭐ 저장 장소</h2>
+      <ul id="saved-place-list" class="saved-place-list"></ul>
+    </section>
+
+    <!-- 날씨 화면 -->
+    <div id="weather-view" class="weather-view" hidden>
+      <section id="current-weather" class="card current-weather"></section>
+      <section id="weather-alerts" class="card weather-alerts"></section>
+      <section id="hourly-forecast" class="card hourly-forecast"></section>
+      <section id="daily-forecast" class="card daily-forecast"></section>
+      <section id="weather-details" class="card weather-details"></section>
+    </div>
+  </main>
+
+  <footer class="app-footer container">
+    날씨·대기질 데이터: Open-Meteo · 장소 검색: Open-Meteo, © OpenStreetMap · 지역명: BigDataCloud · 달의 모양은 천문 계산값입니다.
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

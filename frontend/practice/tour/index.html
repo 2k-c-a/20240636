@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1f7a5c">
+  <title>경기 나들이 지도</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 상단 메뉴 -->
+  <nav class="navbar navbar-expand app-navbar sticky-top" data-bs-theme="dark">
+    <div class="container-fluid gap-2">
+      <a class="navbar-brand fw-bold" href="#" id="homeLink">🗺️ 경기 나들이 지도</a>
+      <span class="navbar-text small d-none d-xl-inline opacity-75">체험·역사 관광지 · 캠핑장 · 맛집 · 문화행사 — 가는 버스까지</span>
+      <ul class="nav nav-pills ms-auto" role="tablist" aria-label="보기">
+        <li class="nav-item">
+          <button type="button" class="nav-link active" id="tabPlaces" role="tab" aria-selected="true" aria-controls="placesPage">📍 <span class="d-none d-sm-inline">장소</span></button>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-link" id="tabEvents" role="tab" aria-selected="false" aria-controls="eventsPage">🎭 <span class="d-none d-sm-inline">문화행사</span></button>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <div id="sampleNote" class="alert alert-warning rounded-0 border-0 small text-center py-2 mb-0" hidden></div>
+
+  <!-- 장소: PC 는 왼쪽 목록 + 오른쪽 큰 지도 / 모바일은 검색 → 지도 → 목록 -->
+  <main id="placesPage" class="places-layout" role="tabpanel" aria-labelledby="tabPlaces">
+    <!-- 검색·필터 -->
+    <section class="controls p-3 border-bottom bg-body" aria-label="검색과 필터">
+      <div class="position-relative">
+        <form id="searchForm" class="input-group" autocomplete="off" role="search">
+          <label for="searchInput" class="visually-hidden">장소 이름 검색</label>
+          <input id="searchInput" type="search" class="form-control" placeholder="장소 불러오는 중…" aria-controls="searchResults" disabled>
+          <button type="submit" class="btn btn-brand">검색</button>
+        </form>
+        <ul id="searchResults" class="list-group search-results shadow" role="listbox" hidden></ul>
+      </div>
+
+      <div class="d-flex gap-2 mt-2">
+        <label for="sigunSelect" class="visually-hidden">시군</label>
+        <select id="sigunSelect" class="form-select"><option value="">경기도 전체</option></select>
+        <button type="button" id="nearbyBtn" class="btn btn-outline-brand text-nowrap">📍 내 주변</button>
+      </div>
+
+      <div id="kindChips" class="chip-row mt-2" role="group" aria-label="장소 종류"></div>
+
+      <div class="mt-2">
+        <div class="small text-body-secondary fw-semibold mb-1">⭐ 즐겨찾기</div>
+        <div id="favList" class="chip-row"></div>
+        <p id="favEmpty" class="small text-body-secondary mb-0">장소를 연 뒤 ☆ 를 눌러 추가하세요.</p>
+      </div>
+    </section>
+
+    <!-- 지도 -->
+    <section class="map-pane" aria-label="지도">
+      <div id="map" class="map"></div>
+      <button type="button" id="mapSearchBtn" class="btn btn-brand rounded-pill shadow map-search-btn" hidden>⟳ 이 지역에서 찾기</button>
+      <div id="legend" class="map-legend shadow-sm d-none d-md-block"></div>
+      <div id="mapHint" class="map-hint small"></div>
+    </section>
+
+    <!-- 목록 -->
+    <section class="list-pane" aria-label="장소 목록">
+      <div class="list-head px-3 pt-3 pb-2 bg-body">
+        <h2 id="listTitle" class="h5 fw-bold mb-1">경기도 전체</h2>
+        <div id="listInfo" class="small text-body-secondary"></div>
+        <div id="highlights" class="highlights small mt-2" hidden></div>
+      </div>
+      <div class="px-3 pb-3">
+        <div id="listMessage" class="text-center text-body-secondary py-4" hidden></div>
+        <div id="placeList" class="list-group place-list"></div>
+        <button type="button" id="moreBtn" class="btn btn-light border w-100 mt-2" hidden>더 보기</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 문화행사 -->
+  <main id="eventsPage" class="container-xxl py-3 py-lg-4" role="tabpanel" aria-labelledby="tabEvents" hidden>
+    <div class="d-flex flex-wrap align-items-end gap-2 mb-3">
+      <div class="me-auto">
+        <h2 class="h4 fw-bold mb-0">🎭 경기 문화행사</h2>
+        <div id="eventInfo" class="small text-body-secondary"></div>
+      </div>
+      <div class="event-search">
+        <label for="eventSearch" class="visually-hidden">행사 검색</label>
+        <input id="eventSearch" class="form-control" type="search" placeholder="행사 이름·기관 검색">
+      </div>
+    </div>
+    <div id="whenChips" class="chip-row mb-2" role="group" aria-label="기간"></div>
+    <div id="catChips" class="chip-row mb-3" role="group" aria-label="분류"></div>
+    <div id="eventMessage" class="text-center text-body-secondary py-5" hidden></div>
+    <div id="eventList" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-3"></div>
+    <button type="button" id="eventMoreBtn" class="btn btn-light border w-100 mt-3" hidden>더 보기</button>
+    <p class="small text-body-secondary mt-3 mb-0">자료: 경기데이터드림 「경기도 문화 행사 현황」</p>
+  </main>
+
+  <!-- 장소 자세히 보기 (모달) -->
+  <div class="modal fade" id="detailModal" tabindex="-1" aria-labelledby="detailTitle" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable modal-fullscreen-lg-down">
+      <div class="modal-content">
+        <div class="modal-header align-items-start">
+          <div class="me-3 min-w-0">
+            <span id="detailKind" class="badge kind-badge mb-1"></span>
+            <h2 class="modal-title h4 fw-bold" id="detailTitle"></h2>
+            <div id="detailAddr" class="small text-body-secondary"></div>
+          </div>
+          <button type="button" id="starBtn" class="btn star-btn ms-auto" aria-label="즐겨찾기 추가">☆</button>
+          <button type="button" class="btn-close ms-1 mt-1" data-bs-dismiss="modal" aria-label="닫기"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-4">
+            <!-- 왼쪽: 사진·소개 -->
+            <div class="col-lg-7">
+              <div id="tourMessage" class="small text-body-secondary mb-2" hidden></div>
+              <div id="tourBox" hidden>
+                <div id="photoCarousel" class="carousel slide mb-3" data-bs-ride="false">
+                  <div class="carousel-indicators" id="photoIndicators"></div>
+                  <div class="carousel-inner rounded-3" id="photoInner"></div>
+                  <button class="carousel-control-prev" type="button" data-bs-target="#photoCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">이전 사진</span>
+                  </button>
+                  <button class="carousel-control-next" type="button" data-bs-target="#photoCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">다음 사진</span>
+                  </button>
+                </div>
+                <p id="overview" class="overview"></p>
+                <button type="button" id="overviewMore" class="btn btn-link btn-sm p-0 text-brand" hidden>소개 더 보기</button>
+              </div>
+            </div>
+
+            <!-- 오른쪽: 정보·버스 -->
+            <div class="col-lg-5">
+              <div class="d-flex flex-wrap gap-2 mb-3">
+                <a id="naviLink" class="btn btn-brand btn-sm" target="_blank" rel="noopener">🧭 길찾기</a>
+                <a id="telLink" class="btn btn-outline-brand btn-sm">📞 전화</a>
+                <button type="button" id="showOnMapBtn" class="btn btn-outline-brand btn-sm">🗺️ 지도에서 보기</button>
+                <button type="button" id="aroundBtn" class="btn btn-outline-brand btn-sm">🔎 이 근처 둘러보기</button>
+              </div>
+              <table class="table table-sm info-table mb-1"><tbody id="infoList"></tbody></table>
+              <div id="tourSource" class="small text-body-secondary mb-3" hidden></div>
+
+              <h3 class="h6 fw-bold mt-3">🚌 가까운 버스 정류소</h3>
+              <div id="stopMessage" class="small text-body-secondary" hidden></div>
+              <div id="stopList" class="list-group stop-list"></div>
+            </div>
+
+            <!-- 아래: 근처에 함께 가볼 곳 (전체 너비) -->
+            <div class="col-12">
+              <h3 class="h6 fw-bold">✨ 근처에 함께 가볼 곳</h3>
+              <div id="nearbyGroups" class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3"></div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer justify-content-start small text-body-secondary d-none d-md-flex">
+          자료: 경기데이터드림 · 사진·소개: 한국관광공사(TourAPI) · 버스 도착 정보: 경기도 (공공데이터포털)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

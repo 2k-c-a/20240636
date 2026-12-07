@@ -207,3 +207,14 @@ pre.code code {
 @media(max-width:370px) { .brand-text { max-width:65px; } .account-name { max-width:65px; } }
 
 .nav-group:has(a[aria-current="page"])>summary { color:var(--accent); }
+
+/* 수업 실습 바로가기: 넓은 화면은 오른쪽 아래 구석에 고정, 좁은 화면은 본문 아래 */
+.practice-box { position:fixed; right:20px; bottom:20px; z-index:40; width:184px; padding:12px 14px 14px; background:#fff; border:1px solid var(--line); border-radius:12px; box-shadow:0 10px 30px rgba(24,36,59,.14); }
+.practice-box h2 { margin:0 0 8px; font-size:13px; font-weight:750; color:var(--ink); letter-spacing:-.2px; line-height:1.4; }
+.practice-box ul { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:0; padding:0; list-style:none; }
+.practice-box a { display:block; padding:6px 0; border-radius:7px; text-align:center; text-decoration:none; font-size:14px; font-weight:650; color:#fff; background:var(--accent); }
+.practice-box a:hover { background:var(--accent-dark); }
+@media (max-width:900px) {
+  .practice-box { position:static; width:auto; max-width:1120px; margin:0 16px 32px; box-shadow:none; }
+  .practice-box ul { grid-template-columns:repeat(4,1fr); }
+}

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>지금 상영작</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="site-title">🎬 지금 상영작</h1>
+      <p class="last-updated" id="lastUpdated" aria-live="polite">갱신 정보를 불러오는 중…</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section aria-labelledby="movieListTitle">
+      <div class="section-head">
+        <h2 id="movieListTitle">현재 상영 영화</h2>
+        <div class="section-actions">
+          <label class="visually-hidden" for="sortSelect">정렬</label>
+          <select class="sort-select" id="sortSelect"></select>
+          <button type="button" class="btn btn-ghost" id="refreshButton">새로고침</button>
+          <button type="button" class="btn btn-ghost" id="openSettingsButton" aria-label="API 키 설정">⚙️</button>
+        </div>
+      </div>
+
+      <!-- 상태 영역: empty / error -->
+      <div class="status-box" id="statusBox" hidden></div>
+
+      <ul class="movie-grid" id="movieGrid" aria-live="polite"></ul>
+    </section>
+  </main>
+
+  <!-- 화면 구석 고정 버튼: 가까운 영화관 찾기 -->
+  <button type="button" class="theater-fab" id="theaterFab" aria-label="가까운 영화관 찾기">
+    <span aria-hidden="true">📍</span><span class="fab-label">가까운 영화관</span>
+  </button>
+
+  <!-- 영화 상세 정보 -->
+  <dialog class="sheet sheet-wide" id="movieDetailPanel" aria-labelledby="detailTitle">
+    <div class="sheet-inner detail-inner">
+      <header class="sheet-header detail-header">
+        <div>
+          <p class="sheet-eyebrow">영화 상세 정보</p>
+          <h2 id="detailTitle">영화 제목</h2>
+        </div>
+        <button type="button" class="btn-close" id="closeDetailButton" aria-label="닫기">✕</button>
+      </header>
+      <div id="detailContent" aria-live="polite"></div>
+    </div>
+  </dialog>
+
+  <!-- 가까운 영화관 찾기 패널 -->
+  <dialog class="sheet" id="theaterPanel" aria-labelledby="panelTitle">
+    <div class="sheet-inner">
+      <header class="sheet-header">
+        <div>
+          <p class="sheet-eyebrow">CGV · 롯데시네마 · 메가박스</p>
+          <h2 id="panelTitle">가까운 영화관 찾기</h2>
+        </div>
+        <button type="button" class="btn-close" id="closePanelButton" aria-label="닫기">✕</button>
+      </header>
+
+      <button type="button" class="btn-link" id="manualLocationButton">📍 다른 위치로 찾기</button>
+
+      <form class="nearest-form" id="nearestForm" autocomplete="off" hidden>
+        <label for="locationInput">현재 위치 입력</label>
+        <div class="form-row">
+          <input type="text" id="locationInput" placeholder="예: 강남역, 서울시청, 37.5665,126.9780" required />
+          <button type="submit" class="btn btn-primary">가까운 영화관 찾기</button>
+        </div>
+        <p class="form-hint">역·건물 이름, 주소 또는 "위도,경도" 형식으로 입력하세요.</p>
+      </form>
+
+      <div class="nearest-result" id="nearestResult" aria-live="polite" hidden></div>
+      <div class="theater-map" id="theaterMap" hidden></div>
+      <div class="theater-list" id="theaterList" aria-live="polite"></div>
+    </div>
+  </dialog>
+
+  <!-- API 키 설정 -->
+  <dialog class="sheet" id="settingsPanel" aria-labelledby="settingsTitle">
+    <form class="sheet-inner settings-form" id="settingsForm" autocomplete="off">
+      <header class="sheet-header">
+        <h2 id="settingsTitle">API 키 설정</h2>
+        <button type="button" class="btn-close" id="closeSettingsButton" aria-label="닫기">✕</button>
+      </header>
+
+      <label for="tmdbKeyInput">TMDB API 키 또는 읽기 액세스 토큰</label>
+      <input type="password" id="tmdbKeyInput" spellcheck="false" />
+      <p class="form-hint">themoviedb.org → 설정 → API 에서 발급 (무료)</p>
+
+      <label for="kakaoKeyInput">카카오 JavaScript 키 (선택)</label>
+      <input type="password" id="kakaoKeyInput" spellcheck="false" />
+      <p class="form-hint">비워두면 키가 필요 없는 OpenStreetMap으로 영화관을 찾습니다.
+        카카오를 쓰려면 developers.kakao.com에서 카카오맵 사용 설정과 플랫폼(Web) 도메인 <code id="originHint"></code> 등록이 필요합니다.</p>
+
+      <p class="form-hint">키는 이 브라우저(localStorage)에만 저장됩니다.</p>
+      <button type="submit" class="btn btn-primary">저장</button>
+    </form>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>로그인 없이 누구나 열람할 수 있습니다. 예매 기능은 제공하지 않습니다.</p>
+      <p>영화 정보: TMDB · 영화관 위치: OpenStreetMap 기여자 또는 카카오맵. 이 서비스는 TMDB API를 사용하지만 TMDB의 보증이나 인증을 받지 않았습니다.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
