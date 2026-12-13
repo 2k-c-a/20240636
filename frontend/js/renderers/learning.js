@@ -26,7 +26,13 @@ function table(root, title, headers, rows, active = () => false) {
     t.append(body); wrap.append(t); root.append(wrap);
 }
 
-function graph(root, input, { current = -1, done = [], distance = null } = {}) {
+/** 배열을 인덱스별 열로 보여 준다. marks(i)는 그 칸의 표시 글자, active(i)는 강조 여부다. */
+function arrayTable(root, title, values, marks, active) {
+    table(root, title, ['인덱스', ...values.map((_, i) => i)], [['값', ...values], ['표시', ...values.map((_, i) => marks(i) || '·')]], (_r, c) => c > 0 && active(c - 1));
+}
+const join = (parts) => parts.filter(Boolean).join(' · ');
+
+function graph(root, input, { current = -1, done = [], distance = null, undirected = false, edgeClass = () => '' } = {}) {
     const doc = root.ownerDocument, ns = 'http://www.w3.org/2000/svg';
     const svg = doc.createElementNS(ns, 'svg');
     svg.setAttribute('viewBox', '0 0 320 250'); svg.setAttribute('class', 'learning-graph'); svg.setAttribute('role', 'img');
@@ -34,27 +40,102 @@ function graph(root, input, { current = -1, done = [], distance = null } = {}) {
     const positions = Array.from({ length: input.n }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI * 2 / input.n; return { x: 160 + 108 * Math.cos(a), y: 120 + 88 * Math.sin(a) }; });
     const defs = doc.createElementNS(ns, 'defs'), marker = doc.createElementNS(ns, 'marker'), arrow = doc.createElementNS(ns, 'path');
     for (const [name, value] of Object.entries({ id: 'learning-arrow', viewBox: '0 0 10 10', refX: '8', refY: '5', markerWidth: '6', markerHeight: '6', orient: 'auto-start-reverse' })) marker.setAttribute(name, value);
-    arrow.setAttribute('d', 'M 0 0 L 10 5 L 0 10 z'); arrow.setAttribute('fill', '#526476'); marker.append(arrow); defs.append(marker); svg.append(defs);
-    for (const [a, b, weight] of input.edges) {
+    arrow.setAttribute('d', 'M 0 0 L 10 5 L 0 10 z'); arrow.setAttribute('fill', '#526476'); arrow.setAttribute('class', 'learning-arrow-head'); marker.append(arrow); defs.append(marker); svg.append(defs);
+    input.edges.forEach(([a, b, weight], index) => {
         const from = positions[a], to = positions[b], dx = to.x - from.x, dy = to.y - from.y, len = Math.hypot(dx, dy) || 1;
         const line = doc.createElementNS(ns, 'line');
-        for (const [name, value] of Object.entries({ x1: from.x + dx / len * 21, y1: from.y + dy / len * 21, x2: to.x - dx / len * 24, y2: to.y - dy / len * 24, stroke: '#526476', 'stroke-width': '2', 'marker-end': 'url(#learning-arrow)' })) line.setAttribute(name, String(value));
+        const extra = edgeClass(index);
+        const attributes = { x1: from.x + dx / len * 21, y1: from.y + dy / len * 21, x2: to.x - dx / len * (undirected ? 21 : 24), y2: to.y - dy / len * (undirected ? 21 : 24), stroke: '#526476', 'stroke-width': '2', class: extra ? `learning-edge ${extra}` : 'learning-edge' };
+        if (!undirected) attributes['marker-end'] = 'url(#learning-arrow)';
+        for (const [name, value] of Object.entries(attributes)) line.setAttribute(name, String(value));
         svg.append(line);
         if (weight !== undefined) { const text = doc.createElementNS(ns, 'text'); text.setAttribute('x', String((from.x + to.x) / 2)); text.setAttribute('y', String((from.y + to.y) / 2 - 5)); text.setAttribute('class', 'learning-edge-label'); text.textContent = String(weight); svg.append(text); }
-    }
+    });
     positions.forEach(({ x, y }, i) => {
         const circle = doc.createElementNS(ns, 'circle');
-        for (const [name, value] of Object.entries({ cx: x, cy: y, r: 20, fill: i === current ? '#fff0a8' : done.includes(i) ? '#d7e8f5' : '#fff', stroke: '#25435b', 'stroke-width': i === current ? 4 : 2 })) circle.setAttribute(name, String(value));
+        for (const [name, value] of Object.entries({ cx: x, cy: y, r: 20, fill: i === current ? '#fff0a8' : done.includes(i) ? '#d7e8f5' : '#fff', stroke: '#25435b', 'stroke-width': i === current ? 4 : 2, class: i === current ? 'learning-node learning-node--current' : done.includes(i) ? 'learning-node learning-node--done' : 'learning-node' })) circle.setAttribute(name, String(value));
         svg.append(circle);
         const text = doc.createElementNS(ns, 'text'); text.setAttribute('x', String(x)); text.setAttribute('y', String(y + 5)); text.setAttribute('text-anchor', 'middle'); text.textContent = `${i === current ? '▶' : ''}${i}`; svg.append(text);
         if (distance) { const label = doc.createElementNS(ns, 'text'); label.setAttribute('x', String(x)); label.setAttribute('y', String(y + 36)); label.setAttribute('text-anchor', 'middle'); label.setAttribute('class', 'learning-edge-label'); label.textContent = `거리 ${distance[i] === INF ? '∞' : distance[i]}`; svg.append(label); }
     });
+    if (undirected) svg.setAttribute('aria-label', '무방향 그래프. 간선과 선택 여부는 아래 표에도 표시됩니다.');
     root.append(svg);
-    paragraph(root, `방향 간선: ${input.edges.map(([a, b, w]) => `${a} → ${b}${w === undefined ? '' : ` (가중치 ${w})`}`).join(' · ') || '없음'}`);
+    if (!undirected) paragraph(root, `방향 간선: ${input.edges.map(([a, b, w]) => `${a} → ${b}${w === undefined ? '' : ` (가중치 ${w})`}`).join(' · ') || '없음'}`);
+}
+
+const SORT_NOTES = {
+    'selection-sort': '매 회 남은 구간에서 가장 작은 값을 찾아 앞자리와 한 번만 교환합니다. 비교 횟수는 입력과 관계없이 n(n−1)/2번입니다.',
+    'insertion-sort': '왼쪽의 정렬된 구간에 새 값을 끼워 넣습니다. 거의 정렬된 입력에서는 밀어내기가 적어 빠릅니다.',
+    'merge-sort': '크기 1인 구간부터 두 개씩 병합합니다. 병합에는 원래 배열과 같은 크기의 temp 배열이 필요합니다.',
+    'quick-sort': '피벗보다 작은 값은 왼쪽, 크거나 같은 값은 오른쪽으로 모읍니다. 남은 구간은 스택에 쌓아 두고 하나씩 꺼냅니다.',
+};
+
+/** 새 알고리즘(정렬 4종, 크루스칼, LIS, LCS)의 상태 화면. 처리하면 true. */
+function renderMore(root, id, input, s, context) {
+    const finished = context.operation === 'finish';
+    if (id === 'selection-sort') {
+        arrayTable(root, '배열 (왼쪽부터 정렬이 끝남)', s.values,
+            (k) => join([finished || k < s.i ? '정렬됨' : '', !finished && k === s.i ? 'i(채울 자리)' : '', !finished && k === s.minIndex ? '최솟값 후보' : '', !finished && k === s.j && context.operation === 'compare' ? 'j(비교)' : '']),
+            (k) => !finished && (k === s.minIndex || (k === s.j && context.operation === 'compare')));
+        paragraph(root, finished ? `정렬 완료: ${s.values.join(', ') || '빈 배열'}` : `i=${s.i}, j=${s.j}, 최솟값 후보 minIndex=${s.minIndex} (값 ${s.values[s.minIndex] ?? '없음'})`);
+    } else if (id === 'insertion-sort') {
+        arrayTable(root, '배열 (0~i-1번은 정렬된 구간)', s.values,
+            (k) => join([finished || k < s.i ? '정렬 구간' : '', !finished && k === s.j && context.operation !== 'insert' ? 'j(비교)' : '', !finished && k === s.j + 1 ? (context.operation === 'insert' ? '삽입' : '빈 자리') : '']),
+            (k) => !finished && (k === s.j + 1 || (k === s.j && context.operation !== 'insert')));
+        paragraph(root, finished ? `정렬 완료: ${s.values.join(', ') || '빈 배열'}` : `꺼낸 값 key=${s.key}, i=${s.i}, j=${s.j}`);
+    } else if (id === 'merge-sort') {
+        const merging = !finished && context.operation !== 'next-width' && context.operation !== 'initial';
+        arrayTable(root, 'values (원래 배열)', s.values,
+            (k) => join([merging && k >= s.left && k < s.mid ? '왼쪽 구간' : '', merging && k >= s.mid && k < s.right ? '오른쪽 구간' : '', merging && k === s.i && s.i < s.mid ? 'i' : '', merging && k === s.j && s.j < s.right ? 'j' : '']),
+            (k) => merging && ((k === s.i && s.i < s.mid) || (k === s.j && s.j < s.right) || (context.operation === 'write-back' && k === s.k)));
+        arrayTable(root, 'temp (병합 결과를 모으는 배열)', s.temp, (k) => (merging && k === s.k ? 'k' : ''), (k) => merging && k === s.k);
+        paragraph(root, finished ? `정렬 완료: ${s.values.join(', ') || '빈 배열'}` : `현재 구간 크기 width=${s.width}${merging ? `, 병합 구간 [${s.left}, ${s.mid}) + [${s.mid}, ${s.right})` : ''}`);
+    } else if (id === 'quick-sort') {
+        const working = !finished && context.operation !== 'initial' && context.operation !== 'push-all';
+        arrayTable(root, 'values', s.values,
+            (k) => join([working && k >= s.low && k <= s.high ? '구간' : '', working && k === s.high && context.operation !== 'place-pivot' ? '피벗' : '', working && context.operation === 'place-pivot' && k === s.i ? '피벗(제자리)' : '', working && k === s.i && context.operation !== 'place-pivot' ? 'i(작은 값 끝)' : '', working && k === s.j && context.operation === 'compare' ? 'j(비교)' : '']),
+            (k) => working && (k === s.i || (k === s.j && context.operation === 'compare')));
+        const pending = [];
+        for (let k = 0; k + 1 < s.top; k += 2) pending.push(`[${s.stack[k]}, ${s.stack[k + 1]}]`);
+        paragraph(root, `남은 구간 스택 (아래 → 위): ${pending.join(', ') || '비어 있음'}`);
+        paragraph(root, finished ? `정렬 완료: ${s.values.join(', ') || '빈 배열'}` : working ? `구간 [${s.low}, ${s.high}], 피벗=${s.pivot}, i=${s.i}, j=${s.j}` : '아직 분할을 시작하지 않았습니다.');
+    } else if (id === 'kruskal') {
+        const edges = s.ea.map((a, k) => [a, s.eb[k], s.ew[k]]);
+        graph(root, { n: s.n, edges }, { undirected: true, done: [], edgeClass: (k) => (s.chosen[k] === 1 ? 'learning-edge--chosen' : s.chosen[k] === -1 ? 'learning-edge--rejected' : '') });
+        table(root, '간선 (정렬 후 순서)', ['순서', '간선', '가중치', '상태'], edges.map(([a, b, w], k) => [k, `${a} – ${b}`, w, s.chosen[k] === 1 ? '선택(굵은 선)' : s.chosen[k] === -1 ? '건너뜀(점선)' : '대기']), (r) => !finished && r === (context.operation === 'sort-swap' ? s.j : s.i));
+        table(root, '부모 포인터 (같은 루트 = 이미 연결됨)', ['노드', '부모'], s.parent.map((p, k) => [k, p === k ? `${p} (루트)` : p]), (r) => !finished && (r === s.x || r === s.y) && ['find-a', 'find-b', 'union', 'consider'].includes(context.operation));
+        paragraph(root, `선택한 간선 ${s.count}개 / 필요한 간선 ${Math.max(0, s.n - 1)}개 · 가중치 합 ${s.total}`);
+        if (finished && s.count < s.n - 1) paragraph(root, '그래프가 연결되어 있지 않아 모든 노드를 잇는 트리 대신 연결 요소마다 최소 신장 트리(최소 신장 숲)를 만들었습니다.');
+    } else if (id === 'lis') {
+        table(root, 'dp[i]: i번에서 끝나는 가장 긴 증가 부분 수열의 길이', ['인덱스', '값', 'dp', 'prev'], s.values.map((v, k) => [k, v, s.dp[k], s.prev[k] < 0 ? '—' : s.prev[k]]), (r) => !finished && (r === s.i || (r === s.j && ['compare', 'extend', 'link'].includes(context.operation))));
+        const sequence = [];
+        for (let k = s.bestEnd; k >= 0 && sequence.length <= s.n; k = s.prev[k]) sequence.unshift(s.values[k]);
+        paragraph(root, finished ? `최장 증가 부분 수열의 길이 ${s.best}${sequence.length ? `: ${sequence.join(' → ')} (prev를 따라 복원)` : ''}` : `i=${s.i}, j=${s.j}, 지금까지 최장 길이 best=${s.best}`);
+    } else if (id === 'lcs') {
+        const ch = (code) => String.fromCharCode(code);
+        const rows = Array.from({ length: s.n + 1 }, (_, i) => [i === 0 ? '∅' : `${i}: ${ch(s.a[i - 1])}`, ...s.dp.slice(i * s.width, (i + 1) * s.width)]);
+        table(root, 'dp[i][j]: a의 앞 i글자와 b의 앞 j글자의 LCS 길이', ['a \\ b', '∅', ...s.b.map((code, j) => `${j + 1}: ${ch(code)}`)], rows, (r, c) => !finished && context.operation !== 'initial' && r === s.i && c === s.j + 1);
+        let i = s.n, j = s.m;
+        const common = [];
+        if (finished) {
+            while (i > 0 && j > 0) {
+                if (s.a[i - 1] === s.b[j - 1]) { common.unshift(ch(s.a[i - 1])); i -= 1; j -= 1; }
+                else if (s.dp[(i - 1) * s.width + j] >= s.dp[i * s.width + j - 1]) i -= 1;
+                else j -= 1;
+            }
+        }
+        paragraph(root, `a = "${s.a.map(ch).join('')}", b = "${s.b.map(ch).join('')}"`);
+        paragraph(root, finished ? `LCS 길이 ${s.result}${common.length ? `, 표를 거꾸로 따라가 찾은 예: ${common.join('')}` : ''}` : `현재 칸 i=${s.i}, j=${s.j}`);
+    } else {
+        return false;
+    }
+    if (SORT_NOTES[id]) paragraph(root, SORT_NOTES[id]);
+    return true;
 }
 
 export function renderLearning(root, id, input, state, context = {}) {
     const s = state.vars; root.replaceChildren();
+    if (renderMore(root, id, input, s, context)) return;
     if (id === 'union-find') {
         paragraph(root, 'parent[x]를 따라가 자기 자신이 부모인 노드가 집합의 루트입니다. result의 1은 같은 집합, 0은 다른 집합입니다.');
         table(root, '부모 포인터와 랭크', ['노드', '부모', '랭크', '표시'], s.parent.map((p, i) => [i, p, s.rank[i], `${p === i ? '루트' : '부모로 연결'}${i === s.x ? ' · x' : ''}${i === s.y ? ' · y' : ''}`]), r => r === s.x || r === s.y);

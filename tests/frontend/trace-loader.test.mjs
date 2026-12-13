@@ -61,7 +61,7 @@ test('withObjectParticle: 받침 유무에 따라 을/를을 고른다', () => {
 test('loadBundle: 등록된 예제를 읽어 검증하고 bundle을 돌려준다', async () => {
     const opts = options();
     const bundle = await loadBundle('bfs', 'diamond', opts);
-    assert.equal(bundle.contentVersion, 'bfs-diamond-v4');
+    assert.equal(bundle.contentVersion, 'bfs-diamond-v5');
     assert.equal(bundle.steps.length, 22);
     assert.deepEqual(opts.fetch.calls.map((call) => call.url), [
         'http://127.0.0.1:8000/web/js/data/catalog.json',
@@ -104,7 +104,7 @@ test('loadBundle: 넘겨받은 catalog도 검증하고, 잘못되었으면 파�
         '폴더 밖': withPath('../bfs/diamond.json'),
         '외부 주소': withPath('https://example.com/bfs/diamond.json'),
         '다른 예제의 경로': withPath('bfs/other.json'),
-        '알 수 없는 알고리즘': { ...readJson('catalog.json'), algorithms: [{ ...readJson('catalog.json').algorithms[0], id: 'quick-sort' }] },
+        '알 수 없는 알고리즘': { ...readJson('catalog.json'), algorithms: [{ ...readJson('catalog.json').algorithms[0], id: 'heap-sort' }] },
         '빈 객체': {},
         '배열': [],
         '문자열': 'catalog',
@@ -137,7 +137,7 @@ test('loadBundle: 넘겨받은 catalog를 복사해 쓰므로, 검증 뒤 요청
     };
     const fetchImpl = makeFetch(routes);
     const bundle = await loadBundle('bfs', 'diamond', { baseUrl: BASE, fetch: fetchImpl, catalog });
-    assert.equal(bundle.contentVersion, 'bfs-diamond-v4');
+    assert.equal(bundle.contentVersion, 'bfs-diamond-v5');
     assert.deepEqual(fetchImpl.calls.map((call) => new URL(call.url).pathname), ['/web/js/data/bfs/diamond.json']);
     // 호출자의 객체는 얼리거나 바꾸지 않는다(바꾼 값 그대로다).
     assert.equal(Object.isFrozen(catalog), false);
@@ -268,12 +268,12 @@ test('catalog와 bundle의 내용이 다르면 거부한다', async () => {
     const languageRoutes = goodRoutes();
     languageRoutes['catalog.json'] = JSON.stringify(catalog);
     const wrongLanguages = await assertLoadError(loadBundle('bfs', 'diamond', { baseUrl: BASE, fetch: makeFetch(languageRoutes) }), 'mismatch');
-    assert.ok(wrongLanguages.details.some((message) => /언어: catalog는 c,python, bundle은 c,cpp,java,javascript,kotlin,python,rust/.test(message)));
+    assert.ok(wrongLanguages.details.some((message) => /언어: catalog는 c,python, bundle은 c,cpp,csharp,go,java,javascript,kotlin,python,rust/.test(message)));
 });
 
 test('catalog 구조가 잘못되면 invalid-catalog로 거부한다', async () => {
     const catalog = readJson('catalog.json');
-    catalog.algorithms[0].id = 'quick-sort';
+    catalog.algorithms[0].id = 'heap-sort';
     const fetchImpl = makeFetch({ 'catalog.json': JSON.stringify(catalog) });
     const error = await assertLoadError(loadCatalog({ baseUrl: BASE, fetch: fetchImpl }), 'invalid-catalog');
     assert.ok(error.details.length > 0);
@@ -342,5 +342,5 @@ test('나중에 시작한 요청의 결과가 먼저 끝난 오래된 요청의 
     const second = loadBundle('bfs', 'diamond', { ...options(), signal: fresh.signal });
     stale.abort();
     assert.equal((await rejection(first)).name, 'AbortError');
-    assert.equal((await second).contentVersion, 'bfs-diamond-v4');
+    assert.equal((await second).contentVersion, 'bfs-diamond-v5');
 });

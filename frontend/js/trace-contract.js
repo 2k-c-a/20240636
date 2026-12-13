@@ -5,7 +5,7 @@ import { EXTENDED_IDS, EXTENDED_LABELS } from './learning-programs.js';
 export const SCHEMA_VERSION = 1;
 
 // 최종 표시 순서. 아직 콘텐츠가 없는 언어는 선택 목록에 넣지 않는다.
-export const LANGUAGE_ORDER = Object.freeze(['python', 'cpp', 'java', 'kotlin', 'rust', 'c', 'javascript']);
+export const LANGUAGE_ORDER = Object.freeze(['python', 'cpp', 'java', 'kotlin', 'rust', 'c', 'javascript', 'go', 'csharp']);
 export const LANGUAGE_IDS = LANGUAGE_ORDER;
 export const ALGORITHM_IDS = Object.freeze(['bfs', 'dfs', 'binary-search', 'bubble-sort', ...EXTENDED_IDS]);
 
@@ -50,6 +50,8 @@ export const CATALOG_EXAMPLE_KEYS = Object.freeze(['id', 'title', 'path', 'langu
 
 export const INPUT_KEYS = Object.freeze({
     'union-find': Object.freeze(['n', 'operations']), dijkstra: Object.freeze(['n', 'edges', 'start']), knapsack: Object.freeze(['weights', 'values', 'capacity']), 'topological-sort': Object.freeze(['n', 'edges']), 'two-pointers': Object.freeze(['values', 'target']),
+    'selection-sort': Object.freeze(['values']), 'insertion-sort': Object.freeze(['values']), 'merge-sort': Object.freeze(['values']), 'quick-sort': Object.freeze(['values']),
+    kruskal: Object.freeze(['n', 'edges']), lis: Object.freeze(['values']), lcs: Object.freeze(['a', 'b']),
     bfs: Object.freeze(['directed', 'graph', 'start', 'layout']),
     dfs: Object.freeze(['directed', 'graph', 'start', 'layout']),
     'binary-search': Object.freeze(['values', 'target']),
@@ -73,7 +75,7 @@ export const OPERATIONS = Object.freeze({
 });
 
 /** 화면에 보이는 언어 이름. */
-export const LANGUAGE_LABELS = Object.freeze({ python: 'Python', cpp: 'C++', java: 'Java', kotlin: 'Kotlin', rust: 'Rust', c: 'C', javascript: 'JavaScript' });
+export const LANGUAGE_LABELS = Object.freeze({ python: 'Python', cpp: 'C++', java: 'Java', kotlin: 'Kotlin', rust: 'Rust', c: 'C', javascript: 'JavaScript', go: 'Go', csharp: 'C#' });
 
 /**
  * 화면에 보이는 operation 이름(한국어). OPERATIONS의 모든 operation에 이름이 있어야 하며 테스트가 확인한다.

@@ -30,7 +30,7 @@ test('renderer 목록: 계약의 모든 알고리즘에 상태·범례 renderer�
 });
 
 test('getRenderer: 등록되지 않은 알고리즘(경로·프로토타입 이름 포함)은 예외로 거부한다', () => {
-    for (const id of ['quick-sort', '', '__proto__', 'constructor', 'toString', 'hasOwnProperty', undefined, null, 7, '../bfs']) {
+    for (const id of ['heap-sort', '', '__proto__', 'constructor', 'toString', 'hasOwnProperty', undefined, null, 7, '../bfs']) {
         assert.throws(() => getRenderer(id), /화면이 아직 없습니다/, String(id));
     }
 });

@@ -13,8 +13,11 @@ import { ACTIONS, DEFAULT_SPEED, SPEEDS, createPlayerState, reducePlayer, resolv
 import { createRequestGate } from './request-gate.js';
 import { renderCode } from './renderers/code.js';
 import { getRenderer } from './renderers/index.js';
-import { syncSelect } from './select-options.js';
+import { groupByCategory } from './algorithm-categories.js';
+import { syncGroupedSelect, syncSelect } from './select-options.js';
 import { TraceLoadError, loadBundle, loadCatalog } from './trace-loader.js';
+import { shortcutFor } from './keyboard-shortcuts.js';
+import { defaultStorage, markDone, progressKey, readProgress } from './learning-progress.js';
 
 const byId = (id) => document.getElementById(id);
 
@@ -23,7 +26,7 @@ function collectElements() {
         'viz-status', 'viz-status-text', 'viz-retry', 'viz-error-details', 'viz-notices', 'viz-body', 'viz-title',
         'viz-sr-progress', 'viz-operation-prefix', 'viz-operation', 'viz-message', 'code-root', 'code-notes', 'graph-root', 'legend-root',
         'btn-reset', 'btn-prev', 'btn-next', 'viz-progress', 'viz-phase', 'lang-select', 'algo-select', 'example-select',
-        'viz-state-heading', 'viz-legend-title', 'viz-live', 'btn-play', 'viz-slider', 'speed-select', 'algorithm-info',
+        'viz-state-heading', 'viz-legend-title', 'viz-live', 'btn-play', 'viz-slider', 'speed-select', 'algorithm-info', 'viz-done',
     ];
     const elements = {};
     for (const name of names) {
@@ -95,11 +98,20 @@ async function start() {
     // 자동 재생: advance는 재생 상태의 TICK 전이다. 재생 중이 아닐 때 늦게 도착한 callback은 전이가 무시한다.
     const playback = createPlayback({ advance: () => dispatch({ type: ACTIONS.TICK }), getState: () => state });
     let speedPreference = DEFAULT_SPEED; // 예제를 바꿔도 사용자가 고른 속도를 이어받는다
+    // 학습 진도: 마지막 단계까지 본 예제. 저장소를 쓸 수 없으면 이번 화면에서만 기억한다.
+    const storage = defaultStorage();
+    const done = readProgress(storage);
+    const exampleLabel = (algorithmId, item) => (done.has(progressKey(algorithmId, item.id)) ? `${item.title} ✓` : item.title);
 
     const syncPickers = () => {
         const chosen = catalog.algorithms.find((item) => item.id === current.algorithmId);
-        syncSelect(document, els['algo-select'], catalog.algorithms.map((item) => ({ value: item.id, label: item.title })), current.algorithmId);
-        syncSelect(document, els['example-select'], chosen.examples.map((item) => ({ value: item.id, label: item.title })), current.exampleId);
+        // 알고리즘은 카테고리별 묶음(<optgroup>)으로 보여 준다. 묶음 순서는 algorithm-categories.js가 정한다.
+        const groups = groupByCategory(catalog).map(({ category, algorithms }) => ({
+            label: category.title,
+            items: algorithms.map((item) => ({ value: item.id, label: item.title })),
+        }));
+        syncGroupedSelect(document, els['algo-select'], groups, current.algorithmId);
+        syncSelect(document, els['example-select'], chosen.examples.map((item) => ({ value: item.id, label: exampleLabel(chosen.id, item) })), current.exampleId);
     };
 
     /**
@@ -123,6 +135,7 @@ async function start() {
         els['viz-sr-progress'].textContent = `${announcement}${view.progress.label}. `;
         els['viz-progress'].textContent = view.progress.label;
         els['viz-phase'].textContent = view.progress.phase;
+        els['viz-done'].hidden = !done.has(progressKey(bundle.algorithmId, bundle.exampleId));
 
         // 버튼 상태 갱신과 포커스 이동(포커스를 가진 버튼이 비활성이 되면 활성인 버튼으로 옮긴다).
         updateControls(document, buttons, state);
@@ -217,6 +230,12 @@ async function start() {
         const previous = state;
         state = next;
         speedPreference = state.speed;
+        // 마지막 단계에 처음 도착하면 끝까지 본 예제로 기록하고, 예제 선택 상자에 ✓를 붙인다.
+        if (state.stepIndex === state.lastStepIndex && !done.has(progressKey(bundle.algorithmId, bundle.exampleId))) {
+            done.add(progressKey(bundle.algorithmId, bundle.exampleId));
+            markDone(storage, bundle.algorithmId, bundle.exampleId);
+            syncPickers();
+        }
         const languageChanged = state.languageId !== previous.languageId;
         if (languageChanged) current = Object.freeze({ ...current, languageId: state.languageId });
         render({ languageChanged, announcement: announcementFor(previous, state, action) });
@@ -246,6 +265,17 @@ async function start() {
         dispatch({ type: ACTIONS.PAUSE });
         playback.pause();
         if (!event.persisted) playback.destroy();
+    });
+    // 키보드 단축키(← → Space Home). 입력 요소에 포커스가 있으면 keyboard-shortcuts.js가 null을 돌려줘 기본 동작을 그대로 둔다.
+    document.addEventListener('keydown', (event) => {
+        if (state === null || els['viz-body'].hidden) return;
+        const shortcut = shortcutFor(event);
+        if (shortcut === null) return;
+        event.preventDefault();
+        if (shortcut === 'previous') dispatch({ type: ACTIONS.PREVIOUS });
+        else if (shortcut === 'next') dispatch({ type: ACTIONS.NEXT });
+        else if (shortcut === 'reset') dispatch({ type: ACTIONS.RESET });
+        else dispatch({ type: state.playing ? ACTIONS.PAUSE : ACTIONS.PLAY });
     });
     els['lang-select'].addEventListener('change', () => {
         dispatch({ type: ACTIONS.SWITCH_LANGUAGE, languageId: els['lang-select'].value });

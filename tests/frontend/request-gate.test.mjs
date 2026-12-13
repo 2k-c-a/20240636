@@ -85,7 +85,7 @@ test('selectionAfterChange: 새 예제에 현재 언어가 없으면 Python, Pyt
 test('selectionAfterChange: 같은 선택이거나 목록에 없는 값이면 현재 선택 객체를 그대로 돌려준다', async () => {
     const { catalog } = await loadFixture();
     const now = current('dfs', 'cycle', 'javascript');
-    for (const change of [{}, { algorithmId: 'dfs' }, { exampleId: 'cycle' }, { algorithmId: 'dfs', exampleId: 'cycle' }, { algorithmId: 'quick-sort' }, { algorithmId: '__proto__' },
+    for (const change of [{}, { algorithmId: 'dfs' }, { exampleId: 'cycle' }, { algorithmId: 'dfs', exampleId: 'cycle' }, { algorithmId: 'heap-sort' }, { algorithmId: '__proto__' },
         { algorithmId: 'constructor' }, { exampleId: 'nope' }, { exampleId: '' }, { exampleId: '__proto__' }, { algorithmId: undefined }, { algorithmId: null }, { algorithmId: 7 }, { exampleId: 7 }, { exampleId: ['basic'] }]) {
         assert.equal(selectionAfterChange(catalog, now, change), now, JSON.stringify(change));
     }

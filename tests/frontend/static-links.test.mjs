@@ -10,7 +10,7 @@ const FRONTEND_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '../../fro
 const HTML_DIR = join(FRONTEND_DIR, 'html');
 
 // 메뉴(주 메뉴 `nav`)가 가리키는 페이지. 마지막이 로그인 항목이다.
-const MENU_PAGES = ['index.html', 'visualizer.html', 'board.html', 'info.html', 'map.html'];
+const MENU_PAGES = ['index.html', 'algorithms.html', 'visualizer.html', 'board.html', 'info.html', 'map.html'];
 // 메뉴에는 없고 회원 화면에서 링크로 이동하는 페이지.
 const AUTH_ONLY_PAGES = ['login.html', 'signup.html', 'reset-password.html', 'auth-callback.html', 'profile.html', 'post.html', 'write.html'];
 const GITHUB_URL = 'https://github.com/2k-c-a';
@@ -188,10 +188,10 @@ test('모든 페이지의 헤더·메뉴·푸터 마크업이 같다', () => {
     }
 });
 
-test('하위 메뉴는 학습·커뮤니티·사이트 안내로 연결된다', () => {
+test('하위 메뉴는 학습(학습 목록·시각화·가이드)·커뮤니티·사이트 안내로 연결된다', () => {
     const nav = parseTags(blockOf(pages['index.html'], 'nav'));
     const hrefs = nav.filter((t) => t.name === 'a').map((t) => t.attrs.href);
-    assert.deepEqual(hrefs, ['index.html','visualizer.html','info.html#guide','board.html','write.html','info.html','map.html','visualizer.html']);
+    assert.deepEqual(hrefs, ['index.html','algorithms.html','visualizer.html','info.html#guide','board.html','write.html','info.html','map.html','visualizer.html']);
     for (const href of hrefs) assert.ok(pageFiles.includes(href.split('#')[0]), `${href} 페이지가 없습니다`);
 });
 
@@ -296,7 +296,7 @@ test('시각화 페이지: 실행 기록 재생 안내, 조작 버튼, 상태 �
 });
 
 test('존재 확인용: 대표 자산이 실제로 있다', () => {
-    for (const file of ['css/style.css', 'css/visualizer.css', 'js/visualizer.js', 'js/player-state.js', 'js/controls.js', 'js/language-select.js', 'js/select-options.js', 'js/focus-guard.js', 'js/playback.js', 'js/request-gate.js', 'js/renderers/code.js', 'js/renderers/graph.js', 'js/renderers/array.js', 'js/renderers/index.js', 'js/site.js', 'js/map.js', 'js/comments.js', 'js/compose.js', 'img/favicon.svg']) {
+    for (const file of ['css/style.css', 'css/visualizer.css', 'js/visualizer.js', 'js/player-state.js', 'js/controls.js', 'js/language-select.js', 'js/select-options.js', 'js/focus-guard.js', 'js/playback.js', 'js/request-gate.js', 'js/renderers/code.js', 'js/renderers/graph.js', 'js/renderers/array.js', 'js/renderers/index.js', 'js/site.js', 'js/map.js', 'js/comments.js', 'js/compose.js', 'js/theme.js', 'js/catalog-summary.js', 'js/algorithms-page.js', 'js/keyboard-shortcuts.js', 'js/learning-progress.js', 'css/learning.css', 'img/favicon.svg']) {
         assert.ok(existsSync(join(FRONTEND_DIR, file)), file);
     }
 });

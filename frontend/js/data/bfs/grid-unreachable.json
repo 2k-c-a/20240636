@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "bfs-grid-unreachable-v1",
+  "contentVersion": "bfs-grid-unreachable-v2",
   "algorithmId": "bfs",
   "exampleId": "grid-unreachable",
   "input": {
@@ -160,114 +160,159 @@
         "}"
       ],
       "notes": "격자의 이동 가능한 칸을 A, B, … 순서의 노드로 바꾼 BFS 응용입니다. 거리·경로는 발견 상태에서 유도한 학습 표시이며 코드 변수는 아닙니다. 도착점 발견 뒤에도 전체 탐색을 계속합니다. visited는 Set이며 trace의 discovered와 대응합니다. queue는 배열이고 shift()를 쓰지 않습니다. 대신 head 인덱스가 맨 앞 원소를 가리키며 queue[head++]로 읽고 head만 늘리므로 꺼낼 때 원소를 옮기지 않습니다. 꺼낸 원소도 배열에 남으므로 화면의 큐는 queue 전체가 아니라 head부터 끝까지입니다. processed는 학습용 보조 상태라서 코드에 변수가 없으며, for…of 반복이 끝나는 지점(7번 줄)에서 처리 완료로 표시합니다."
+    },
+    "go": {
+      "lines": [
+        "package main",
+        "func bfs(graph [][]int, start int) {",
+        "    visited := make([]bool, len(graph))",
+        "    visited[start] = true",
+        "    queue := []int{start}",
+        "    head := 0",
+        "    for head < len(queue) {",
+        "        node := queue[head]",
+        "        head++",
+        "        for _, nxt := range graph[node] {",
+        "            if !visited[nxt] {",
+        "                visited[nxt] = true",
+        "                queue = append(queue, nxt)",
+        "            }",
+        "        }",
+        "    }",
+        "}"
+      ],
+      "notes": "격자의 이동 가능한 칸을 A, B, … 순서의 노드로 바꾼 BFS 응용입니다. 거리·경로는 발견 상태에서 유도한 학습 표시이며 코드 변수는 아닙니다. 도착점 발견 뒤에도 전체 탐색을 계속합니다. 노드 A, B, C, …는 입력 순서의 정수 인덱스 0, 1, 2, …로 나타냅니다. 인접 리스트의 이웃 순서대로 방문합니다. processed와 호출 스택은 학습용 표시입니다. 슬라이스 queue와 맨 앞을 가리키는 head로 큐를 표현합니다. 꺼낼 때 원소를 지우지 않고 head만 옮겨 O(1)입니다."
+    },
+    "csharp": {
+      "lines": [
+        "using System.Collections.Generic;",
+        "static class Algorithm {",
+        "    public static void Bfs(int[][] graph, int start) {",
+        "        bool[] visited = new bool[graph.Length];",
+        "        visited[start] = true;",
+        "        var queue = new Queue<int>();",
+        "        queue.Enqueue(start);",
+        "        while (queue.Count > 0) {",
+        "            int node = queue.Dequeue();",
+        "            foreach (int nxt in graph[node]) {",
+        "                if (!visited[nxt]) {",
+        "                    visited[nxt] = true;",
+        "                    queue.Enqueue(nxt);",
+        "                }",
+        "            }",
+        "        }",
+        "    }",
+        "}"
+      ],
+      "notes": "격자의 이동 가능한 칸을 A, B, … 순서의 노드로 바꾼 BFS 응용입니다. 거리·경로는 발견 상태에서 유도한 학습 표시이며 코드 변수는 아닙니다. 도착점 발견 뒤에도 전체 탐색을 계속합니다. 노드 A, B, C, …는 입력 순서의 정수 인덱스 0, 1, 2, …로 나타냅니다. 인접 리스트의 이웃 순서대로 방문합니다. processed와 호출 스택은 학습용 표시입니다. Queue<int>의 Enqueue·Dequeue로 큐의 뒤에 넣고 앞에서 꺼냅니다."
     }
   },
   "steps": [
     {
       "index": 0, "eventId": "initial", "operation": "initial",
-      "lines": {"python": [], "cpp": [], "java": [], "kotlin": [], "rust": [], "c": [], "javascript": []},
+      "lines": {"python": [], "cpp": [], "java": [], "kotlin": [], "rust": [], "c": [], "javascript": [], "go": [], "csharp": []},
       "state": {"discovered": [], "processed": [], "queue": [], "current": null, "neighbor": null},
       "message": "실행 전 상태입니다."
     },
     {
       "index": 1, "eventId": "mark-start", "operation": "discover",
-      "lines": {"python": [3], "cpp": [4, 5], "java": [4, 5], "kotlin": [3, 4], "rust": [3, 4], "c": [3, 4], "javascript": [2]},
+      "lines": {"python": [3], "cpp": [4, 5], "java": [4, 5], "kotlin": [3, 4], "rust": [3, 4], "c": [3, 4], "javascript": [2], "go": [3, 4], "csharp": [4, 5]},
       "state": {"discovered": ["A"], "processed": [], "queue": [], "current": null, "neighbor": null},
       "message": "시작 노드 A를 발견한 노드로 기록합니다."
     },
     {
       "index": 2, "eventId": "enqueue-start", "operation": "enqueue",
-      "lines": {"python": [4], "cpp": [6, 7], "java": [6, 7], "kotlin": [5, 6], "rust": [5, 6], "c": [5, 6], "javascript": [3, 4]},
+      "lines": {"python": [4], "cpp": [6, 7], "java": [6, 7], "kotlin": [5, 6], "rust": [5, 6], "c": [5, 6], "javascript": [3, 4], "go": [5, 6], "csharp": [6, 7]},
       "state": {"discovered": ["A"], "processed": [], "queue": ["A"], "current": null, "neighbor": null},
       "message": "발견한 A를 큐에 넣습니다."
     },
     {
       "index": 3, "eventId": "dequeue-node", "operation": "dequeue",
-      "lines": {"python": [5, 6], "cpp": [8, 9, 10], "java": [8, 9], "kotlin": [7, 8], "rust": [7], "c": [7, 8], "javascript": [5, 6]},
+      "lines": {"python": [5, 6], "cpp": [8, 9, 10], "java": [8, 9], "kotlin": [7, 8], "rust": [7], "c": [7, 8], "javascript": [5, 6], "go": [7, 8, 9], "csharp": [8, 9]},
       "state": {"discovered": ["A"], "processed": [], "queue": [], "current": "A", "neighbor": null},
       "message": "큐 앞에서 A를 꺼내 현재 노드로 삼습니다."
     },
     {
       "index": 4, "eventId": "check-neighbor", "operation": "check-neighbor",
-      "lines": {"python": [7, 8], "cpp": [11, 12], "java": [10, 11], "kotlin": [9, 10], "rust": [8, 9], "c": [9, 10, 11], "javascript": [7, 8]},
+      "lines": {"python": [7, 8], "cpp": [11, 12], "java": [10, 11], "kotlin": [9, 10], "rust": [8, 9], "c": [9, 10, 11], "javascript": [7, 8], "go": [10, 11], "csharp": [10, 11]},
       "state": {"discovered": ["A"], "processed": [], "queue": [], "current": "A", "neighbor": "C"},
       "message": "A의 첫 이웃 C를 검사합니다. 아직 발견하지 않은 노드입니다."
     },
     {
       "index": 5, "eventId": "mark-neighbor", "operation": "discover",
-      "lines": {"python": [9], "cpp": [13], "java": [12], "kotlin": [11], "rust": [10], "c": [12], "javascript": [9]},
+      "lines": {"python": [9], "cpp": [13], "java": [12], "kotlin": [11], "rust": [10], "c": [12], "javascript": [9], "go": [12], "csharp": [12]},
       "state": {"discovered": ["A", "C"], "processed": [], "queue": [], "current": "A", "neighbor": "C"},
       "message": "C를 발견한 노드로 기록합니다."
     },
     {
       "index": 6, "eventId": "enqueue-neighbor", "operation": "enqueue",
-      "lines": {"python": [10], "cpp": [14], "java": [13], "kotlin": [12], "rust": [11], "c": [13], "javascript": [10]},
+      "lines": {"python": [10], "cpp": [14], "java": [13], "kotlin": [12], "rust": [11], "c": [13], "javascript": [10], "go": [13], "csharp": [13]},
       "state": {"discovered": ["A", "C"], "processed": [], "queue": ["C"], "current": "A", "neighbor": "C"},
       "message": "발견한 C를 큐 뒤에 넣습니다."
     },
     {
       "index": 7, "eventId": "process-node", "operation": "process",
-      "lines": {"python": [7], "cpp": [11], "java": [10], "kotlin": [9], "rust": [8], "c": [9], "javascript": [7]},
+      "lines": {"python": [7], "cpp": [11], "java": [10], "kotlin": [9], "rust": [8], "c": [9], "javascript": [7], "go": [10], "csharp": [10]},
       "state": {"discovered": ["A", "C"], "processed": ["A"], "queue": ["C"], "current": null, "neighbor": null},
       "message": "A의 이웃을 모두 검사했습니다. A의 처리를 마칩니다."
     },
     {
       "index": 8, "eventId": "dequeue-node", "operation": "dequeue",
-      "lines": {"python": [5, 6], "cpp": [8, 9, 10], "java": [8, 9], "kotlin": [7, 8], "rust": [7], "c": [7, 8], "javascript": [5, 6]},
+      "lines": {"python": [5, 6], "cpp": [8, 9, 10], "java": [8, 9], "kotlin": [7, 8], "rust": [7], "c": [7, 8], "javascript": [5, 6], "go": [7, 8, 9], "csharp": [8, 9]},
       "state": {"discovered": ["A", "C"], "processed": ["A"], "queue": [], "current": "C", "neighbor": null},
       "message": "큐 앞에서 C를 꺼내 현재 노드로 삼습니다."
     },
     {
       "index": 9, "eventId": "check-neighbor", "operation": "check-neighbor",
-      "lines": {"python": [7, 8], "cpp": [11, 12], "java": [10, 11], "kotlin": [9, 10], "rust": [8, 9], "c": [9, 10, 11], "javascript": [7, 8]},
+      "lines": {"python": [7, 8], "cpp": [11, 12], "java": [10, 11], "kotlin": [9, 10], "rust": [8, 9], "c": [9, 10, 11], "javascript": [7, 8], "go": [10, 11], "csharp": [10, 11]},
       "state": {"discovered": ["A", "C"], "processed": ["A"], "queue": [], "current": "C", "neighbor": "E"},
       "message": "C의 첫 이웃 E를 검사합니다. 아직 발견하지 않은 노드입니다."
     },
     {
       "index": 10, "eventId": "mark-neighbor", "operation": "discover",
-      "lines": {"python": [9], "cpp": [13], "java": [12], "kotlin": [11], "rust": [10], "c": [12], "javascript": [9]},
+      "lines": {"python": [9], "cpp": [13], "java": [12], "kotlin": [11], "rust": [10], "c": [12], "javascript": [9], "go": [12], "csharp": [12]},
       "state": {"discovered": ["A", "C", "E"], "processed": ["A"], "queue": [], "current": "C", "neighbor": "E"},
       "message": "E를 발견한 노드로 기록합니다."
     },
     {
       "index": 11, "eventId": "enqueue-neighbor", "operation": "enqueue",
-      "lines": {"python": [10], "cpp": [14], "java": [13], "kotlin": [12], "rust": [11], "c": [13], "javascript": [10]},
+      "lines": {"python": [10], "cpp": [14], "java": [13], "kotlin": [12], "rust": [11], "c": [13], "javascript": [10], "go": [13], "csharp": [13]},
       "state": {"discovered": ["A", "C", "E"], "processed": ["A"], "queue": ["E"], "current": "C", "neighbor": "E"},
       "message": "발견한 E를 큐 뒤에 넣습니다."
     },
     {
       "index": 12, "eventId": "check-neighbor", "operation": "check-neighbor",
-      "lines": {"python": [7, 8], "cpp": [11, 12], "java": [10, 11], "kotlin": [9, 10], "rust": [8, 9], "c": [9, 10, 11], "javascript": [7, 8]},
+      "lines": {"python": [7, 8], "cpp": [11, 12], "java": [10, 11], "kotlin": [9, 10], "rust": [8, 9], "c": [9, 10, 11], "javascript": [7, 8], "go": [10, 11], "csharp": [10, 11]},
       "state": {"discovered": ["A", "C", "E"], "processed": ["A"], "queue": ["E"], "current": "C", "neighbor": "A"},
       "message": "C의 다음 이웃 A를 검사합니다. 이미 발견한 노드라서 건너뜁니다."
     },
     {
       "index": 13, "eventId": "process-node", "operation": "process",
-      "lines": {"python": [7], "cpp": [11], "java": [10], "kotlin": [9], "rust": [8], "c": [9], "javascript": [7]},
+      "lines": {"python": [7], "cpp": [11], "java": [10], "kotlin": [9], "rust": [8], "c": [9], "javascript": [7], "go": [10], "csharp": [10]},
       "state": {"discovered": ["A", "C", "E"], "processed": ["A", "C"], "queue": ["E"], "current": null, "neighbor": null},
       "message": "C의 이웃을 모두 검사했습니다. C의 처리를 마칩니다."
     },
     {
       "index": 14, "eventId": "dequeue-node", "operation": "dequeue",
-      "lines": {"python": [5, 6], "cpp": [8, 9, 10], "java": [8, 9], "kotlin": [7, 8], "rust": [7], "c": [7, 8], "javascript": [5, 6]},
+      "lines": {"python": [5, 6], "cpp": [8, 9, 10], "java": [8, 9], "kotlin": [7, 8], "rust": [7], "c": [7, 8], "javascript": [5, 6], "go": [7, 8, 9], "csharp": [8, 9]},
       "state": {"discovered": ["A", "C", "E"], "processed": ["A", "C"], "queue": [], "current": "E", "neighbor": null},
       "message": "큐 앞에서 E를 꺼내 현재 노드로 삼습니다."
     },
     {
       "index": 15, "eventId": "check-neighbor", "operation": "check-neighbor",
-      "lines": {"python": [7, 8], "cpp": [11, 12], "java": [10, 11], "kotlin": [9, 10], "rust": [8, 9], "c": [9, 10, 11], "javascript": [7, 8]},
+      "lines": {"python": [7, 8], "cpp": [11, 12], "java": [10, 11], "kotlin": [9, 10], "rust": [8, 9], "c": [9, 10, 11], "javascript": [7, 8], "go": [10, 11], "csharp": [10, 11]},
       "state": {"discovered": ["A", "C", "E"], "processed": ["A", "C"], "queue": [], "current": "E", "neighbor": "C"},
       "message": "E의 첫 이웃 C를 검사합니다. 이미 발견한 노드라서 건너뜁니다."
     },
     {
       "index": 16, "eventId": "process-node", "operation": "process",
-      "lines": {"python": [7], "cpp": [11], "java": [10], "kotlin": [9], "rust": [8], "c": [9], "javascript": [7]},
+      "lines": {"python": [7], "cpp": [11], "java": [10], "kotlin": [9], "rust": [8], "c": [9], "javascript": [7], "go": [10], "csharp": [10]},
       "state": {"discovered": ["A", "C", "E"], "processed": ["A", "C", "E"], "queue": [], "current": null, "neighbor": null},
       "message": "E의 이웃을 모두 검사했습니다. E의 처리를 마칩니다."
     },
     {
       "index": 17, "eventId": "finish", "operation": "finish",
-      "lines": {"python": [5], "cpp": [8], "java": [8], "kotlin": [7], "rust": [7], "c": [7], "javascript": [5]},
+      "lines": {"python": [5], "cpp": [8], "java": [8], "kotlin": [7], "rust": [7], "c": [7], "javascript": [5], "go": [7], "csharp": [8]},
       "state": {"discovered": ["A", "C", "E"], "processed": ["A", "C", "E"], "queue": [], "current": null, "neighbor": null},
       "message": "큐가 비었으므로 반복을 끝냅니다. 시작 노드에서 갈 수 있는 모든 노드를 처리했습니다."
     }

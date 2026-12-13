@@ -18,7 +18,8 @@ const resultOf = (id, input) => {
     return Array.isArray(value) ? value : [value];
 };
 
-test('새 알고리즘 17예제는 독립 정답 계산과 일치하며 저장된 파일과 같다', () => {
+test('학습 연산 알고리즘의 모든 예제는 독립 정답 계산과 일치하며 저장된 파일과 같다', () => {
+    assert.equal(LEARNING_EXAMPLES.length, 45);
     for (const example of LEARNING_EXAMPLES) {
         const bundle = buildLearningBundle(example);
         assert.deepEqual(resultOf(example.algorithmId, example.input), learningAnswer(example.algorithmId, example.input), `${example.algorithmId}/${example.id}`);
@@ -40,6 +41,9 @@ test('시드 고정 작은 무작위 입력을 독립 정답과 비교한다', (
             ['topological-sort', { n, edges: edges.map(([a,b]) => [a,b]) }],
             ['knapsack', { weights, values: weights.map(() => random(20)), capacity: random(13) }],
             ['two-pointers', { values: Array.from({ length: random(13) }, () => 1 + random(10)), target: 1 + random(30) }],
+            ...['selection-sort', 'insertion-sort', 'merge-sort', 'quick-sort', 'lis'].map((sortId) => [sortId, { values: Array.from({ length: random(11) }, () => random(21) - 10) }]),
+            ['kruskal', { n, edges: edges.filter(([a, b]) => a < b).slice(0, 10) }],
+            ['lcs', { a: Array.from({ length: random(8) }, () => 'ABC'[random(3)]).join(''), b: Array.from({ length: random(8) }, () => 'ABCD'[random(4)]).join('') }],
         ];
         for (const [id, input] of cases) assert.deepEqual(resultOf(id, input), learningAnswer(id, input), `${id} seed case ${run}`);
     }
@@ -67,6 +71,18 @@ test('음수 가중치·0/음수 슬라이딩 원소·과대 입력·잘못된 �
         ['knapsack', { weights: [0], values: [2], capacity: 4 }],
         ['two-pointers', { values: [1,0,2], target: 3 }],
         ['two-pointers', { values: [1,-1,2], target: 2 }],
+        ['quick-sort', { values: Array(11).fill(1) }],
+        ['merge-sort', { values: [1000] }],
+        ['selection-sort', { values: [1.5] }],
+        ['insertion-sort', { values: [1], extra: 1 }],
+        ['lis', { values: '123' }],
+        ['kruskal', { n: 3, edges: [[0,0,1]] }],
+        ['kruskal', { n: 3, edges: [[0,1,1],[1,0,2]] }],
+        ['kruskal', { n: 3, edges: [[0,3,1]] }],
+        ['kruskal', { n: 3, edges: [[0,1,-1]] }],
+        ['lcs', { a: 'abc', b: 'ABC' }],
+        ['lcs', { a: 'ABCDEFGH', b: 'A' }],
+        ['lcs', { a: 'AB' }],
     ]) assert.throws(() => checkLearningInput(id, input), /input:/);
 });
 

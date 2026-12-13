@@ -1,0 +1,339 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "insertion-sort-negative-v2",
+  "algorithmId": "insertion-sort",
+  "exampleId": "negative",
+  "input": {
+    "values": [0, -3, 2, -3, 1]
+  },
+  "codes": {
+    "python": {
+      "lines": [
+        "values = [",
+        "    0, -3, 2, -3, 1,",
+        "]",
+        "n = 5",
+        "i = 0",
+        "j = 0",
+        "key = 0",
+        "i = 1",
+        "while (i < n):",
+        "    key = values[i]",
+        "    j = (i - 1)",
+        "    while ((0 <= j) and (key < values[j])):",
+        "        values[(j + 1)] = values[j]",
+        "        j = (j - 1)",
+        "    values[(j + 1)] = key",
+        "    i = (i + 1)",
+        "print(*values)"
+      ],
+      "notes": "Python 리스트를 사용합니다. 현재 예제의 입력을 선언부에 담은 실행 가능한 프로그램입니다. 초기화 선언은 0단계에서 준비하고 강조 연산 뒤의 상태를 보여 줍니다. 인덱스는 0부터 시작하며 마지막 출력은 결과 확인용입니다."
+    },
+    "cpp": {
+      "lines": [
+        "#include <iostream>",
+        "int main() {",
+        "    int values[5] = {",
+        "        0, -3, 2, -3, 1,",
+        "    };",
+        "    int n = 5;",
+        "    int i = 0;",
+        "    int j = 0;",
+        "    int key = 0;",
+        "    i = 1;",
+        "    while ((i < n)) {",
+        "        key = values[i];",
+        "        j = (i - 1);",
+        "        while (((0 <= j) && (key < values[j]))) {",
+        "            values[(j + 1)] = values[j];",
+        "            j = (j - 1);",
+        "        }",
+        "        values[(j + 1)] = key;",
+        "        i = (i + 1);",
+        "    }",
+        "    for (int j = 0; j < 5; j++) std::cout << values[j] << \" \";",
+        "    std::cout << \"\\n\";",
+        "    return 0;",
+        "}"
+      ],
+      "notes": "C++ 고정 길이 배열을 사용합니다. 현재 예제의 입력을 선언부에 담은 실행 가능한 프로그램입니다. 초기화 선언은 0단계에서 준비하고 강조 연산 뒤의 상태를 보여 줍니다. 인덱스는 0부터 시작하며 마지막 출력은 결과 확인용입니다."
+    },
+    "java": {
+      "lines": [
+        "public class Main {",
+        "    public static void main(String[] args) {",
+        "        int[] values = new int[] {",
+        "            0, -3, 2, -3, 1,",
+        "        };",
+        "        int n = 5;",
+        "        int i = 0;",
+        "        int j = 0;",
+        "        int key = 0;",
+        "        i = 1;",
+        "        while ((i < n)) {",
+        "            key = values[i];",
+        "            j = (i - 1);",
+        "            while (((0 <= j) && (key < values[j]))) {",
+        "                values[(j + 1)] = values[j];",
+        "                j = (j - 1);",
+        "            }",
+        "            values[(j + 1)] = key;",
+        "            i = (i + 1);",
+        "        }",
+        "        for (int outputValue : values) System.out.print(outputValue + \" \");",
+        "        System.out.println();",
+        "    }",
+        "}"
+      ],
+      "notes": "Java int 배열을 사용합니다. 현재 예제의 입력을 선언부에 담은 실행 가능한 프로그램입니다. 초기화 선언은 0단계에서 준비하고 강조 연산 뒤의 상태를 보여 줍니다. 인덱스는 0부터 시작하며 마지막 출력은 결과 확인용입니다."
+    },
+    "kotlin": {
+      "lines": [
+        "fun main() {",
+        "    val values = intArrayOf(",
+        "        0, -3, 2, -3, 1,",
+        "    )",
+        "    var n = 5",
+        "    var i = 0",
+        "    var j = 0",
+        "    var key = 0",
+        "    i = 1",
+        "    while ((i < n)) {",
+        "        key = values[i]",
+        "        j = (i - 1)",
+        "        while (((0 <= j) && (key < values[j]))) {",
+        "            values[(j + 1)] = values[j]",
+        "            j = (j - 1)",
+        "        }",
+        "        values[(j + 1)] = key",
+        "        i = (i + 1)",
+        "    }",
+        "    println(values.joinToString(\" \"))",
+        "}"
+      ],
+      "notes": "Kotlin IntArray를 사용합니다. 현재 예제의 입력을 선언부에 담은 실행 가능한 프로그램입니다. 초기화 선언은 0단계에서 준비하고 강조 연산 뒤의 상태를 보여 줍니다. 인덱스는 0부터 시작하며 마지막 출력은 결과 확인용입니다."
+    },
+    "rust": {
+      "lines": [
+        "fn main() {",
+        "    let mut values: Vec<i32> = vec![",
+        "        0, -3, 2, -3, 1,",
+        "    ];",
+        "    let mut n: i32 = 5;",
+        "    let mut i: i32 = 0;",
+        "    let mut j: i32 = 0;",
+        "    let mut key: i32 = 0;",
+        "    i = 1;",
+        "    while (i < n) {",
+        "        key = values[(i) as usize];",
+        "        j = (i - 1);",
+        "        while ((0 <= j) && (key < values[(j) as usize])) {",
+        "            values[((j + 1)) as usize] = values[(j) as usize];",
+        "            j = (j - 1);",
+        "        }",
+        "        values[((j + 1)) as usize] = key;",
+        "        i = (i + 1);",
+        "    }",
+        "    println!(\"{}\", values.iter().map(|x| x.to_string()).collect::<Vec<_>>().join(\" \"));",
+        "}"
+      ],
+      "notes": "Rust Vec<i32>를 사용하며 배열 인덱스를 usize로 바꿉니다. 현재 예제의 입력을 선언부에 담은 실행 가능한 프로그램입니다. 초기화 선언은 0단계에서 준비하고 강조 연산 뒤의 상태를 보여 줍니다. 인덱스는 0부터 시작하며 마지막 출력은 결과 확인용입니다."
+    },
+    "c": {
+      "lines": [
+        "#include <stdio.h>",
+        "int main(void) {",
+        "    int values[5] = {",
+        "        0, -3, 2, -3, 1,",
+        "    };",
+        "    int n = 5;",
+        "    int i = 0;",
+        "    int j = 0;",
+        "    int key = 0;",
+        "    i = 1;",
+        "    while ((i < n)) {",
+        "        key = values[i];",
+        "        j = (i - 1);",
+        "        while (((0 <= j) && (key < values[j]))) {",
+        "            values[(j + 1)] = values[j];",
+        "            j = (j - 1);",
+        "        }",
+        "        values[(j + 1)] = key;",
+        "        i = (i + 1);",
+        "    }",
+        "    for (int j = 0; j < 5; j++) printf(\"%d \", values[j]);",
+        "    printf(\"\\n\");",
+        "    return 0;",
+        "}"
+      ],
+      "notes": "C 고정 길이 배열을 사용합니다. 빈 배열은 자리 한 칸을 확보하되 논리적 길이는 0입니다. 현재 예제의 입력을 선언부에 담은 실행 가능한 프로그램입니다. 초기화 선언은 0단계에서 준비하고 강조 연산 뒤의 상태를 보여 줍니다. 인덱스는 0부터 시작하며 마지막 출력은 결과 확인용입니다."
+    },
+    "javascript": {
+      "lines": [
+        "let values = [",
+        "    0, -3, 2, -3, 1,",
+        "];",
+        "let n = 5;",
+        "let i = 0;",
+        "let j = 0;",
+        "let key = 0;",
+        "i = 1;",
+        "while ((i < n)) {",
+        "    key = values[i];",
+        "    j = (i - 1);",
+        "    while (((0 <= j) && (key < values[j]))) {",
+        "        values[(j + 1)] = values[j];",
+        "        j = (j - 1);",
+        "    }",
+        "    values[(j + 1)] = key;",
+        "    i = (i + 1);",
+        "}",
+        "console.log(values.join(' '));"
+      ],
+      "notes": "JavaScript 배열을 사용하며 예제 값은 정확히 표현되는 작은 정수입니다. 현재 예제의 입력을 선언부에 담은 실행 가능한 프로그램입니다. 초기화 선언은 0단계에서 준비하고 강조 연산 뒤의 상태를 보여 줍니다. 인덱스는 0부터 시작하며 마지막 출력은 결과 확인용입니다."
+    },
+    "go": {
+      "lines": [
+        "package main",
+        "import \"fmt\"",
+        "var values = []int{",
+        "    0, -3, 2, -3, 1,",
+        "}",
+        "var n = 5",
+        "var i = 0",
+        "var j = 0",
+        "var key = 0",
+        "func main() {",
+        "    i = 1",
+        "    for (i < n) {",
+        "        key = values[i]",
+        "        j = (i - 1)",
+        "        for ((0 <= j) && (key < values[j])) {",
+        "            values[(j + 1)] = values[j]",
+        "            j = (j - 1)",
+        "        }",
+        "        values[(j + 1)] = key",
+        "        i = (i + 1)",
+        "    }",
+        "    fmt.Println(values)",
+        "}"
+      ],
+      "notes": "Go 슬라이스([]int)를 사용합니다. 변수는 패키지 수준에 선언하고 main에서 바꿉니다. Go에는 while이 없어 조건만 있는 for를 씁니다. 배열 결과는 [1 2 3] 모양으로 출력합니다. 현재 예제의 입력을 선언부에 담은 실행 가능한 프로그램입니다. 초기화 선언은 0단계에서 준비하고 강조 연산 뒤의 상태를 보여 줍니다. 인덱스는 0부터 시작하며 마지막 출력은 결과 확인용입니다."
+    },
+    "csharp": {
+      "lines": [
+        "using System;",
+        "public class Program {",
+        "    public static void Main() {",
+        "        int[] values = new int[] {",
+        "            0, -3, 2, -3, 1,",
+        "        };",
+        "        int n = 5;",
+        "        int i = 0;",
+        "        int j = 0;",
+        "        int key = 0;",
+        "        i = 1;",
+        "        while ((i < n)) {",
+        "            key = values[i];",
+        "            j = (i - 1);",
+        "            while (((0 <= j) && (key < values[j]))) {",
+        "                values[(j + 1)] = values[j];",
+        "                j = (j - 1);",
+        "            }",
+        "            values[(j + 1)] = key;",
+        "            i = (i + 1);",
+        "        }",
+        "        Console.WriteLine(string.Join(\" \", values));",
+        "    }",
+        "}"
+      ],
+      "notes": "C# int 배열을 사용합니다. 현재 예제의 입력을 선언부에 담은 실행 가능한 프로그램입니다. 초기화 선언은 0단계에서 준비하고 강조 연산 뒤의 상태를 보여 줍니다. 인덱스는 0부터 시작하며 마지막 출력은 결과 확인용입니다."
+    }
+  },
+  "steps": [
+    {
+      "index": 0, "eventId": "initial", "operation": "initial",
+      "lines": {"python": [], "cpp": [], "java": [], "kotlin": [], "rust": [], "c": [], "javascript": [], "go": [], "csharp": []},
+      "state": {"vars": {"values": [0, -3, 2, -3, 1], "n": 5, "i": 0, "j": 0, "key": 0}},
+      "message": "예제 데이터와 작업 배열을 준비한 실행 전 상태입니다. 코드의 초기화 선언은 별도 단계로 재생하지 않습니다."
+    },
+    {
+      "index": 1, "eventId": "pick", "operation": "pick",
+      "lines": {"python": [10], "cpp": [12], "java": [12], "kotlin": [11], "rust": [11], "c": [12], "javascript": [10], "go": [13], "csharp": [13]},
+      "state": {"vars": {"values": [0, -3, 2, -3, 1], "n": 5, "i": 1, "j": 0, "key": -3}},
+      "message": "values[1]=-3를 꺼냅니다. 왼쪽 0~0번은 이미 정렬되어 있습니다."
+    },
+    {
+      "index": 2, "eventId": "shift", "operation": "shift",
+      "lines": {"python": [13], "cpp": [15], "java": [15], "kotlin": [14], "rust": [14], "c": [15], "javascript": [13], "go": [16], "csharp": [16]},
+      "state": {"vars": {"values": [0, 0, 2, -3, 1], "n": 5, "i": 1, "j": 0, "key": -3}},
+      "message": "0가 -3보다 커서 한 칸 뒤(1번)로 밀었습니다."
+    },
+    {
+      "index": 3, "eventId": "insert", "operation": "insert",
+      "lines": {"python": [15], "cpp": [18], "java": [18], "kotlin": [17], "rust": [17], "c": [18], "javascript": [16], "go": [19], "csharp": [19]},
+      "state": {"vars": {"values": [-3, 0, 2, -3, 1], "n": 5, "i": 1, "j": -1, "key": -3}},
+      "message": "-3를 0번 자리에 넣었습니다. 이제 0~1번이 정렬되었습니다."
+    },
+    {
+      "index": 4, "eventId": "pick", "operation": "pick",
+      "lines": {"python": [10], "cpp": [12], "java": [12], "kotlin": [11], "rust": [11], "c": [12], "javascript": [10], "go": [13], "csharp": [13]},
+      "state": {"vars": {"values": [-3, 0, 2, -3, 1], "n": 5, "i": 2, "j": -1, "key": 2}},
+      "message": "values[2]=2를 꺼냅니다. 왼쪽 0~1번은 이미 정렬되어 있습니다."
+    },
+    {
+      "index": 5, "eventId": "insert", "operation": "insert",
+      "lines": {"python": [15], "cpp": [18], "java": [18], "kotlin": [17], "rust": [17], "c": [18], "javascript": [16], "go": [19], "csharp": [19]},
+      "state": {"vars": {"values": [-3, 0, 2, -3, 1], "n": 5, "i": 2, "j": 1, "key": 2}},
+      "message": "2를 2번 자리에 넣었습니다. 이제 0~2번이 정렬되었습니다."
+    },
+    {
+      "index": 6, "eventId": "pick", "operation": "pick",
+      "lines": {"python": [10], "cpp": [12], "java": [12], "kotlin": [11], "rust": [11], "c": [12], "javascript": [10], "go": [13], "csharp": [13]},
+      "state": {"vars": {"values": [-3, 0, 2, -3, 1], "n": 5, "i": 3, "j": 1, "key": -3}},
+      "message": "values[3]=-3를 꺼냅니다. 왼쪽 0~2번은 이미 정렬되어 있습니다."
+    },
+    {
+      "index": 7, "eventId": "shift", "operation": "shift",
+      "lines": {"python": [13], "cpp": [15], "java": [15], "kotlin": [14], "rust": [14], "c": [15], "javascript": [13], "go": [16], "csharp": [16]},
+      "state": {"vars": {"values": [-3, 0, 2, 2, 1], "n": 5, "i": 3, "j": 2, "key": -3}},
+      "message": "2가 -3보다 커서 한 칸 뒤(3번)로 밀었습니다."
+    },
+    {
+      "index": 8, "eventId": "shift", "operation": "shift",
+      "lines": {"python": [13], "cpp": [15], "java": [15], "kotlin": [14], "rust": [14], "c": [15], "javascript": [13], "go": [16], "csharp": [16]},
+      "state": {"vars": {"values": [-3, 0, 0, 2, 1], "n": 5, "i": 3, "j": 1, "key": -3}},
+      "message": "0가 -3보다 커서 한 칸 뒤(2번)로 밀었습니다."
+    },
+    {
+      "index": 9, "eventId": "insert", "operation": "insert",
+      "lines": {"python": [15], "cpp": [18], "java": [18], "kotlin": [17], "rust": [17], "c": [18], "javascript": [16], "go": [19], "csharp": [19]},
+      "state": {"vars": {"values": [-3, -3, 0, 2, 1], "n": 5, "i": 3, "j": 0, "key": -3}},
+      "message": "-3를 1번 자리에 넣었습니다. 이제 0~3번이 정렬되었습니다."
+    },
+    {
+      "index": 10, "eventId": "pick", "operation": "pick",
+      "lines": {"python": [10], "cpp": [12], "java": [12], "kotlin": [11], "rust": [11], "c": [12], "javascript": [10], "go": [13], "csharp": [13]},
+      "state": {"vars": {"values": [-3, -3, 0, 2, 1], "n": 5, "i": 4, "j": 0, "key": 1}},
+      "message": "values[4]=1를 꺼냅니다. 왼쪽 0~3번은 이미 정렬되어 있습니다."
+    },
+    {
+      "index": 11, "eventId": "shift", "operation": "shift",
+      "lines": {"python": [13], "cpp": [15], "java": [15], "kotlin": [14], "rust": [14], "c": [15], "javascript": [13], "go": [16], "csharp": [16]},
+      "state": {"vars": {"values": [-3, -3, 0, 2, 2], "n": 5, "i": 4, "j": 3, "key": 1}},
+      "message": "2가 1보다 커서 한 칸 뒤(4번)로 밀었습니다."
+    },
+    {
+      "index": 12, "eventId": "insert", "operation": "insert",
+      "lines": {"python": [15], "cpp": [18], "java": [18], "kotlin": [17], "rust": [17], "c": [18], "javascript": [16], "go": [19], "csharp": [19]},
+      "state": {"vars": {"values": [-3, -3, 0, 1, 2], "n": 5, "i": 4, "j": 2, "key": 1}},
+      "message": "1를 3번 자리에 넣었습니다. 이제 0~4번이 정렬되었습니다."
+    },
+    {
+      "index": 13, "eventId": "finish", "operation": "finish",
+      "lines": {"python": [17], "cpp": [21], "java": [21], "kotlin": [20], "rust": [20], "c": [21], "javascript": [19], "go": [22], "csharp": [22]},
+      "state": {"vars": {"values": [-3, -3, 0, 1, 2], "n": 5, "i": 5, "j": 2, "key": 1}},
+      "message": "모든 학습 연산을 마쳤습니다. 결과와 남은 상태를 확인하세요."
+    }
+  ]
+}

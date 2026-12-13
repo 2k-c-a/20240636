@@ -6,20 +6,20 @@ main.wide {
 
 .viz h3 {
     margin: 0 0 12px;
-    color: #24587e;
+    color: var(--accent-text);
     font-size: 1.1rem;
 }
 
 .viz h4 {
     margin: 0 0 8px;
-    color: #24587e;
+    color: var(--accent-text);
     font-size: 1rem;
 }
 
 .viz-status {
     padding: 12px 16px;
-    background-color: #f5f9fc;
-    border: 1px solid #cfe0ee;
+    background-color: var(--surface-alt);
+    border: 1px solid var(--border-soft);
     border-radius: 8px;
 }
 
@@ -36,14 +36,14 @@ main.wide {
 .viz-message {
     margin-bottom: 16px;
     padding: 12px 16px;
-    background-color: #f5f9fc;
-    border-left: 4px solid #2f6f9f;
+    background-color: var(--surface-alt);
+    border-left: 4px solid var(--brand);
     border-radius: 4px;
 }
 
 .viz-operation {
     margin: 0 0 4px;
-    color: #24587e;
+    color: var(--accent-text);
 }
 
 .viz-text {
@@ -89,23 +89,23 @@ main.wide {
 }
 
 .viz-lang label {
-    color: #24587e;
+    color: var(--accent-text);
     font-size: 0.9rem;
 }
 
 .viz-lang select {
     min-height: 44px;
     padding: 6px 12px;
-    color: #1f2933;
+    color: var(--control-text);
     font: inherit;
-    background-color: #fff;
-    border: 1px solid #5b7f9a;
+    background-color: var(--control-bg);
+    border: 1px solid var(--control-border);
     border-radius: 6px;
 }
 
 .viz-lang select:disabled {
-    color: #4b5563;
-    background-color: #eceff1;
+    color: var(--viz-muted-ink);
+    background-color: var(--control-disabled-bg);
 }
 
 /* 코드 영역: 강조된 줄은 색 + 왼쪽 막대 + ▶ 표시로 구분한다 */
@@ -159,8 +159,8 @@ main.wide {
     width: 100%;
     height: auto;
     max-height: 420px;
-    background-color: #fff;
-    border: 1px solid #cfe0ee;
+    background-color: var(--viz-canvas);
+    border: 1px solid var(--border-soft);
     border-radius: 8px;
 }
 
@@ -172,21 +172,21 @@ main.wide {
 
 .edge {
     fill: none;
-    stroke: #6b7280;
+    stroke: var(--viz-line);
     stroke-width: 0.9;
 }
 
 .edge--active {
-    stroke: #c2410c;
+    stroke: var(--viz-active);
     stroke-width: 1.8;
 }
 
 .arrow path {
-    fill: #6b7280;
+    fill: var(--viz-line);
 }
 
 .arrow--active path {
-    fill: #c2410c;
+    fill: var(--viz-active);
 }
 
 .node .base {
@@ -194,26 +194,26 @@ main.wide {
 }
 
 .node--undiscovered .base {
-    fill: #fff;
-    stroke: #6b7280;
+    fill: var(--viz-canvas);
+    stroke: var(--viz-line);
     stroke-dasharray: 2.2 1.6;
 }
 
 .node--discovered .base {
-    fill: #e0f2fe;
-    stroke: #0369a1;
+    fill: var(--viz-discovered-fill);
+    stroke: var(--viz-discovered-line);
 }
 
 .node--queued .base,
 .node--stacked .base {
-    fill: #bfdbfe;
-    stroke: #1d4ed8;
+    fill: var(--viz-stacked-fill);
+    stroke: var(--viz-stacked-line);
     stroke-width: 1.8;
 }
 
 .node--current .base {
-    fill: #fde68a;
-    stroke: #92400e;
+    fill: var(--viz-current-fill);
+    stroke: var(--viz-current-line);
     stroke-width: 2;
 }
 
@@ -222,45 +222,45 @@ main.wide {
 }
 
 .node .ring--current {
-    stroke: #92400e;
+    stroke: var(--viz-current-line);
     stroke-width: 0.9;
 }
 
 .node .ring--neighbor {
-    stroke: #c2410c;
+    stroke: var(--viz-active);
     stroke-width: 1.4;
     stroke-dasharray: 1.3 1.3;
 }
 
 .node--processed .base {
-    fill: #374151;
-    stroke: #111827;
+    fill: var(--viz-processed-fill);
+    stroke: var(--viz-processed-line);
 }
 
 .node .label {
-    fill: #111827;
+    fill: var(--viz-ink);
     font-size: 6.5px;
     font-weight: 700;
     text-anchor: middle;
 }
 
 .node--processed .label {
-    fill: #fff;
+    fill: var(--viz-processed-ink);
 }
 
 /* 글자가 간선과 겹쳐도 읽히도록 흰 테두리를 두른다(글자를 칠하기 전에 테두리를 먼저 칠한다). */
 .node .tag {
-    fill: #111827;
+    fill: var(--viz-ink);
     font-size: 4.4px;
     text-anchor: middle;
     paint-order: stroke;
-    stroke: #fff;
+    stroke: var(--viz-canvas);
     stroke-width: 2.4px;
     stroke-linejoin: round;
 }
 
 .node .tag--neighbor {
-    fill: #9a3412;
+    fill: var(--viz-neighbor-ink);
     font-weight: 700;
 }
 
@@ -272,7 +272,7 @@ main.wide {
 .queue-caption {
     margin: 0 0 6px;
     font-weight: 700;
-    color: #24587e;
+    color: var(--accent-text);
 }
 
 .queue-row {
@@ -284,8 +284,8 @@ main.wide {
 .queue-end {
     padding: 2px 10px;
     font-size: 0.85rem;
-    background-color: #f1f5f9;
-    border: 1px solid #cbd5e1;
+    background-color: var(--viz-queue-end-bg);
+    border: 1px solid var(--viz-queue-end-line);
     border-radius: 12px;
 }
 
@@ -306,16 +306,16 @@ main.wide {
     padding: 8px 10px;
     font-weight: 700;
     text-align: center;
-    background-color: #bfdbfe;
-    border: 2px solid #1d4ed8;
+    background-color: var(--viz-stacked-fill);
+    border: 2px solid var(--viz-stacked-line);
     border-radius: 6px;
 }
 
 .queue-item--empty {
     font-weight: 400;
-    color: #374151;
-    background-color: #fff;
-    border: 2px dashed #6b7280;
+    color: var(--viz-empty-ink);
+    background-color: var(--viz-canvas);
+    border: 2px dashed var(--viz-line);
 }
 
 /* 알고리즘·예제 선택 */
@@ -335,7 +335,7 @@ main.wide {
 }
 
 .viz-pick label {
-    color: #24587e;
+    color: var(--accent-text);
     font-size: 0.9rem;
 }
 
@@ -343,16 +343,16 @@ main.wide {
     width: 100%;
     min-height: 44px;
     padding: 6px 12px;
-    color: #1f2933;
+    color: var(--control-text);
     font: inherit;
-    background-color: #fff;
-    border: 1px solid #5b7f9a;
+    background-color: var(--control-bg);
+    border: 1px solid var(--control-border);
     border-radius: 6px;
 }
 
 .viz-pick select:disabled {
-    color: #4b5563;
-    background-color: #eceff1;
+    color: var(--viz-muted-ink);
+    background-color: var(--control-disabled-bg);
 }
 
 /* DFS 호출 스택: 꼭대기를 맨 위에 둔다 */
@@ -363,7 +363,7 @@ main.wide {
 .stack-caption {
     margin: 0 0 6px;
     font-weight: 700;
-    color: #24587e;
+    color: var(--accent-text);
 }
 
 .stack-items {
@@ -377,21 +377,21 @@ main.wide {
 
 .stack-item {
     padding: 8px 12px;
-    background-color: #bfdbfe;
-    border: 2px solid #1d4ed8;
+    background-color: var(--viz-stacked-fill);
+    border: 2px solid var(--viz-stacked-line);
     border-radius: 6px;
     overflow-wrap: anywhere;
 }
 
 .stack-item--top {
-    background-color: #fde68a;
-    border: 3px solid #92400e;
+    background-color: var(--viz-current-fill);
+    border: 3px solid var(--viz-current-line);
 }
 
 .stack-item--empty {
-    color: #374151;
-    background-color: #fff;
-    border: 2px dashed #6b7280;
+    color: var(--viz-empty-ink);
+    background-color: var(--viz-canvas);
+    border: 2px dashed var(--viz-line);
 }
 
 .stack-detail {
@@ -406,15 +406,15 @@ main.wide {
 .array-target {
     margin: 0 0 8px;
     font-weight: 700;
-    color: #24587e;
+    color: var(--accent-text);
 }
 
 .array-empty {
     margin: 0 0 8px;
     padding: 12px;
-    color: #374151;
-    background-color: #fff;
-    border: 2px dashed #6b7280;
+    color: var(--viz-empty-ink);
+    background-color: var(--viz-canvas);
+    border: 2px dashed var(--viz-line);
     border-radius: 6px;
 }
 
@@ -433,16 +433,16 @@ main.wide {
     align-items: center;
     min-width: 0;
     padding: 4px 2px 6px;
-    color: #111827;
+    color: var(--viz-ink);
     text-align: center;
-    background-color: #fff;
-    border: 2px solid #6b7280;
+    background-color: var(--viz-canvas);
+    border: 2px solid var(--viz-line);
     border-radius: 6px;
     font-variant-numeric: tabular-nums;
 }
 
 .cell-index {
-    color: #4b5563;
+    color: var(--viz-muted-ink);
     font-size: 0.75rem;
 }
 
@@ -463,31 +463,31 @@ main.wide {
 
 .cell--mid,
 .cell--compare {
-    background-color: #dbeafe;
-    border: 3px solid #1d4ed8;
+    background-color: var(--viz-compare-fill);
+    border: 3px solid var(--viz-stacked-line);
 }
 
 .cell--out {
-    color: #4b5563;
-    background-color: #f3f4f6;
+    color: var(--viz-muted-ink);
+    background-color: var(--viz-out-fill);
     border-style: dashed;
 }
 
 .cell--swapped {
-    background-color: #fde68a;
-    border: 3px solid #92400e;
+    background-color: var(--viz-current-fill);
+    border: 3px solid var(--viz-current-line);
 }
 
 .cell--found,
 .cell--sorted {
-    color: #fff;
-    background-color: #374151;
-    border-color: #111827;
+    color: var(--viz-processed-ink);
+    background-color: var(--viz-processed-fill);
+    border-color: var(--viz-processed-line);
 }
 
 .cell--found .cell-index,
 .cell--sorted .cell-index {
-    color: #e5e7eb;
+    color: var(--viz-processed-sub);
 }
 
 .legend-cell {
@@ -502,8 +502,8 @@ main.wide {
     gap: 4px 12px;
     margin: 0;
     padding: 10px 12px;
-    background-color: #f5f9fc;
-    border: 1px solid #cfe0ee;
+    background-color: var(--surface-alt);
+    border: 1px solid var(--border-soft);
     border-radius: 8px;
 }
 
@@ -519,8 +519,8 @@ main.wide {
 .viz-legend {
     margin-top: 16px;
     padding: 8px 12px;
-    background-color: #f5f9fc;
-    border: 1px solid #cfe0ee;
+    background-color: var(--surface-alt);
+    border: 1px solid var(--border-soft);
     border-radius: 8px;
 }
 
@@ -558,8 +558,8 @@ main.wide {
     gap: 6px;
     margin-top: 16px;
     padding: 8px 12px 10px;
-    background-color: #fff;
-    border-top: 2px solid #cfe0ee;
+    background-color: var(--card);
+    border-top: 2px solid var(--border-soft);
     box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.06);
 }
 
@@ -586,7 +586,7 @@ main.wide {
 
 .viz-speed-label {
     flex: none;
-    color: #24587e;
+    color: var(--accent-text);
     font-size: 0.9rem;
 }
 
@@ -594,16 +594,16 @@ main.wide {
     flex: none;
     min-height: 44px;
     padding: 4px 8px;
-    color: #1f2933;
+    color: var(--control-text);
     font: inherit;
-    background-color: #fff;
-    border: 1px solid #5b7f9a;
+    background-color: var(--control-bg);
+    border: 1px solid var(--control-border);
     border-radius: 6px;
 }
 
 .viz-scrub select:disabled {
-    color: #4b5563;
-    background-color: #eceff1;
+    color: var(--viz-muted-ink);
+    background-color: var(--control-disabled-bg);
 }
 
 .viz-buttons {
@@ -613,7 +613,7 @@ main.wide {
 
 .viz-phase {
     margin-left: 6px;
-    color: #4b5563;
+    color: var(--viz-muted-ink);
     font-weight: 400;
 }
 
@@ -625,7 +625,7 @@ main.wide {
     color: #fff;
     font: inherit;
     font-size: min(1rem, 4vw); /* 아주 좁은 화면에서도 네 버튼이 한 줄에 들어오게 글자를 줄인다 */
-    background-color: #2f6f9f;
+    background-color: var(--brand);
     border: 0;
     border-radius: 6px;
     cursor: pointer;
@@ -637,8 +637,8 @@ main.wide {
 }
 
 .viz-controls button:disabled {
-    color: #4b5563;
-    background-color: #d1d5db;
+    color: var(--viz-muted-ink);
+    background-color: var(--button-disabled-bg);
     cursor: not-allowed;
 }
 
@@ -707,7 +707,7 @@ main.wide {
 
 
 /* 알고리즘 비용과 확장 학습 화면 */
-.algorithm-info { padding: 12px 16px; margin: 12px 0; border-left: 4px solid #2f6f9f; background: #edf5fa; overflow-wrap: anywhere; }
+.algorithm-info { padding: 12px 16px; margin: 12px 0; border-left: 4px solid var(--brand); background: var(--surface-alt); overflow-wrap: anywhere; }
 .algorithm-info h4 { margin: 0 0 8px; }
 .algorithm-info p { margin: 5px 0; }
 .learning-scroll { max-width: 100%; overflow-x: auto; margin: 12px 0; }
@@ -716,14 +716,49 @@ main.wide {
 .learning-table th, .learning-table td { border: 1px solid #8b9ba8; padding: 7px; text-align: center; min-width: 35px; }
 .learning-active { background: #fff0a8; color: #172e40; outline: 2px solid #725300; outline-offset: -2px; font-weight: bold; }
 .learning-graph { display: block; width: 100%; max-height: 300px; }
-.learning-graph text { font: 13px sans-serif; fill: #172e40; }
-.learning-edge-label { stroke: white; stroke-width: 4px; paint-order: stroke; }
+.learning-graph text { font: 13px sans-serif; fill: var(--viz-ink); }
+.learning-edge-label { stroke: var(--viz-canvas); stroke-width: 4px; paint-order: stroke; }
 .learning-grid { display: grid; gap: 6px; margin: 12px 0; }
 .grid-cols-1 { grid-template-columns: 1fr; }
 .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.learning-cell { border: 2px solid #456179; padding: 9px 4px; font-size: .8rem; overflow-wrap: anywhere; text-align: center; min-width: 0; }
+.learning-cell { border: 2px solid var(--viz-cell-line); padding: 9px 4px; font-size: .8rem; overflow-wrap: anywhere; text-align: center; min-width: 0; }
 .learning-cell.wall { background: #35424c; color: white; border-style: dashed; }
-.learning-cell.path { border-style: double; border-width: 4px; background: #e8f2fc; }
+.learning-cell.path { border-style: double; border-width: 4px; background: var(--tint); }
 .viz-graph { min-width: 0; }
+
+/* 학습 그래프(SVG): fill·stroke 속성은 예전 색을 기본값으로 남기고, 테마 색은 CSS가 덮어쓴다(CSS가 표시 속성보다 우선한다). */
+.learning-edge { stroke: var(--viz-edge); }
+.learning-arrow-head { fill: var(--viz-edge); }
+.learning-node { fill: var(--viz-canvas); stroke: var(--viz-node-line); }
+.learning-node--done { fill: var(--viz-done-fill); }
+.learning-node--current { fill: #fff0a8; }
+:root[data-theme="dark"] .learning-node--current { fill: var(--viz-current-fill); }
+.learning-edge--chosen { stroke: var(--viz-current-line); stroke-width: 5; }
+.learning-edge--rejected { stroke-dasharray: 6 5; opacity: 0.7; }
+
+/* 키보드 단축키 안내와 학습 진도 표시 */
+.viz-shortcuts {
+    margin: 8px 0 0;
+    font-size: 0.85rem;
+    color: var(--viz-muted-ink);
+}
+
+.viz-shortcuts kbd {
+    display: inline-block;
+    min-width: 1.6em;
+    padding: 0 4px;
+    border: 1px solid var(--control-border);
+    border-radius: 4px;
+    background-color: var(--surface-alt);
+    color: var(--text);
+    font-family: inherit;
+    text-align: center;
+}
+
+.viz-done {
+    margin: 8px 0 0;
+    font-weight: 700;
+    color: var(--ok-strong);
+}

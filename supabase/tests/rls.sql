@@ -273,7 +273,7 @@ select t.run('authenticated', :'uid_a', format($q$insert into public.posts (auth
 select t.run('authenticated', :'uid_a', format($q$insert into public.posts (author_id, title, body) values (%L, '제목', %L)$q$, :'uid_a', repeat('가', 10000)), 'ok', '본문: 10000자 허용');
 select t.run('authenticated', :'uid_a', format($q$insert into public.posts (author_id, title, body) values (%L, '줄바꿈 보존', %L)$q$, :'uid_a', E'\n앞뒤 줄바꿈\n'), 'ok', '본문: 앞뒤 줄바꿈이 있어도 허용');
 select t.eq((select body from public.posts where title = '줄바꿈 보존'), E'\n앞뒤 줄바꿈\n', '본문: 줄바꿈이 그대로 보존된다');
-select t.run('authenticated', :'uid_a', format($q$insert into public.posts (author_id, title, body, algorithm_id) values (%L, '알고리즘', '본문', 'quick-sort')$q$, :'uid_a'), '23514:posts_algorithm_id_allowed', '알고리즘 ID: 허용 목록에 없으면 거부');
+select t.run('authenticated', :'uid_a', format($q$insert into public.posts (author_id, title, body, algorithm_id) values (%L, '알고리즘', '본문', 'heap-sort')$q$, :'uid_a'), '23514:posts_algorithm_id_allowed', '알고리즘 ID: 허용 목록에 없으면 거부');
 select t.run('authenticated', :'uid_a', format($q$insert into public.posts (author_id, title, body, algorithm_id) values (%L, '알고리즘', '본문', 'BFS')$q$, :'uid_a'), '23514:posts_algorithm_id_allowed', '알고리즘 ID: 대소문자가 다르면 거부');
 select t.run('authenticated', :'uid_a', format($q$insert into public.posts (author_id, title, body, algorithm_id) values (%L, '알고리즘', '본문', '')$q$, :'uid_a'), '23514:posts_algorithm_id_allowed', '알고리즘 ID: 빈 문자열 거부');
 select t.run('authenticated', :'uid_a', format($q$insert into public.posts (author_id, title, body, algorithm_id) values (%L, '알고리즘 dfs', '본문', 'dfs')$q$, :'uid_a'), 'ok', '알고리즘 ID: dfs 허용');
@@ -414,6 +414,13 @@ select t.run('authenticated', :'uid_a', format($q$insert into public.posts (auth
 select t.run('authenticated', :'uid_a', format($q$insert into public.posts (author_id, title, body, algorithm_id) values (%L, '학습 확장', '본문', 'knapsack')$q$, :'uid_a'), 'ok', '새 알고리즘 태그 knapsack 허용');
 select t.run('authenticated', :'uid_a', format($q$insert into public.posts (author_id, title, body, algorithm_id) values (%L, '학습 확장', '본문', 'topological-sort')$q$, :'uid_a'), 'ok', '새 알고리즘 태그 topological-sort 허용');
 select t.run('authenticated', :'uid_a', format($q$insert into public.posts (author_id, title, body, algorithm_id) values (%L, '학습 확장', '본문', 'two-pointers')$q$, :'uid_a'), 'ok', '새 알고리즘 태그 two-pointers 허용');
+select t.run('authenticated', :'uid_a', format($q$insert into public.posts (author_id, title, body, algorithm_id) values (%L, '알고리즘 추가', '본문', 'selection-sort')$q$, :'uid_a'), 'ok', '추가 알고리즘 태그 selection-sort 허용');
+select t.run('authenticated', :'uid_a', format($q$insert into public.posts (author_id, title, body, algorithm_id) values (%L, '알고리즘 추가', '본문', 'insertion-sort')$q$, :'uid_a'), 'ok', '추가 알고리즘 태그 insertion-sort 허용');
+select t.run('authenticated', :'uid_a', format($q$insert into public.posts (author_id, title, body, algorithm_id) values (%L, '알고리즘 추가', '본문', 'merge-sort')$q$, :'uid_a'), 'ok', '추가 알고리즘 태그 merge-sort 허용');
+select t.run('authenticated', :'uid_a', format($q$insert into public.posts (author_id, title, body, algorithm_id) values (%L, '알고리즘 추가', '본문', 'quick-sort')$q$, :'uid_a'), 'ok', '추가 알고리즘 태그 quick-sort 허용');
+select t.run('authenticated', :'uid_a', format($q$insert into public.posts (author_id, title, body, algorithm_id) values (%L, '알고리즘 추가', '본문', 'kruskal')$q$, :'uid_a'), 'ok', '추가 알고리즘 태그 kruskal 허용');
+select t.run('authenticated', :'uid_a', format($q$insert into public.posts (author_id, title, body, algorithm_id) values (%L, '알고리즘 추가', '본문', 'lis')$q$, :'uid_a'), 'ok', '추가 알고리즘 태그 lis 허용');
+select t.run('authenticated', :'uid_a', format($q$insert into public.posts (author_id, title, body, algorithm_id) values (%L, '알고리즘 추가', '본문', 'lcs')$q$, :'uid_a'), 'ok', '추가 알고리즘 태그 lcs 허용');
 
 rollback to savepoint learning_algorithm_tags;
 

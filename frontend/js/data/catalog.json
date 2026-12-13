@@ -9,37 +9,37 @@
           "id": "diamond",
           "title": "마름모 그래프 (A→B, A→C, B→D, C→D)",
           "path": "bfs/diamond.json",
-          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript"]
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
         },
         {
           "id": "cycle",
           "title": "순환이 있는 그래프 (C→A로 되돌아감)",
           "path": "bfs/cycle.json",
-          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript"]
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
         },
         {
           "id": "disconnected",
           "title": "도달할 수 없는 노드가 있는 그래프",
           "path": "bfs/disconnected.json",
-          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript"]
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
         },
         {
           "id": "grid-maze",
           "title": "응용: 벽이 있는 격자 미로와 최단 거리",
           "path": "bfs/grid-maze.json",
-          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript"]
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
         },
         {
           "id": "grid-open",
           "title": "응용: 여러 최단 경로가 있는 격자",
           "path": "bfs/grid-open.json",
-          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript"]
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
         },
         {
           "id": "grid-unreachable",
           "title": "응용: 벽으로 막힌 도착점",
           "path": "bfs/grid-unreachable.json",
-          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript"]
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
         }
       ]
     },
@@ -51,19 +51,19 @@
           "id": "basic",
           "title": "트리 모양 그래프 (A→B, C / B→D, E / C→F)",
           "path": "dfs/basic.json",
-          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript"]
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
         },
         {
           "id": "cycle",
           "title": "순환이 있는 그래프 (C→A로 되돌아감)",
           "path": "dfs/cycle.json",
-          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript"]
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
         },
         {
           "id": "disconnected",
           "title": "도달할 수 없는 노드가 있는 그래프",
           "path": "dfs/disconnected.json",
-          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript"]
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
         }
       ]
     },
@@ -75,31 +75,31 @@
           "id": "basic",
           "title": "기본: 값을 찾는 경우",
           "path": "binary-search/basic.json",
-          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript"]
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
         },
         {
           "id": "empty",
           "title": "빈 배열",
           "path": "binary-search/empty.json",
-          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript"]
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
         },
         {
           "id": "single",
           "title": "원소가 하나",
           "path": "binary-search/single.json",
-          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript"]
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
         },
         {
           "id": "not-found",
           "title": "찾는 값이 없는 경우",
           "path": "binary-search/not-found.json",
-          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript"]
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
         },
         {
           "id": "duplicates",
           "title": "같은 값이 여러 개",
           "path": "binary-search/duplicates.json",
-          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript"]
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
         }
       ]
     },
@@ -111,31 +111,31 @@
           "id": "basic",
           "title": "기본 (5, 1, 4, 2, 8)",
           "path": "bubble-sort/basic.json",
-          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript"]
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
         },
         {
           "id": "empty",
           "title": "빈 배열",
           "path": "bubble-sort/empty.json",
-          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript"]
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
         },
         {
           "id": "single",
           "title": "원소가 하나",
           "path": "bubble-sort/single.json",
-          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript"]
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
         },
         {
           "id": "sorted",
           "title": "이미 정렬된 배열",
           "path": "bubble-sort/sorted.json",
-          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript"]
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
         },
         {
           "id": "negative-duplicates",
           "title": "음수와 같은 값이 있는 배열",
           "path": "bubble-sort/negative-duplicates.json",
-          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript"]
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
         }
       ]
     },
@@ -147,19 +147,19 @@
           "id": "basic",
           "title": "집합 합치기와 같은 집합 조회",
           "path": "union-find/basic.json",
-          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript"]
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
         },
         {
           "id": "compression",
           "title": "균형 트리에서 경로 반감",
           "path": "union-find/compression.json",
-          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript"]
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
         },
         {
           "id": "single",
           "title": "원소 하나와 자기 자신 조회",
           "path": "union-find/single.json",
-          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript"]
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
         }
       ]
     },
@@ -171,19 +171,19 @@
           "id": "basic",
           "title": "간선 수보다 가중치 합이 중요한 경로",
           "path": "dijkstra/basic.json",
-          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript"]
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
         },
         {
           "id": "unreachable",
           "title": "0 가중치와 도달 불가 노드",
           "path": "dijkstra/unreachable.json",
-          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript"]
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
         },
         {
           "id": "single",
           "title": "노드 하나",
           "path": "dijkstra/single.json",
-          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript"]
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
         }
       ]
     },
@@ -195,25 +195,25 @@
           "id": "basic",
           "title": "한 물건을 한 번만 고르는 배낭",
           "path": "knapsack/basic.json",
-          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript"]
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
         },
         {
           "id": "ties",
           "title": "같은 무게·가치와 최댓값 동률",
           "path": "knapsack/ties.json",
-          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript"]
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
         },
         {
           "id": "too-heavy",
           "title": "어떤 물건도 담을 수 없는 용량",
           "path": "knapsack/too-heavy.json",
-          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript"]
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
         },
         {
           "id": "empty",
           "title": "물건 없음·용량 0",
           "path": "knapsack/empty.json",
-          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript"]
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
         }
       ]
     },
@@ -225,19 +225,19 @@
           "id": "basic",
           "title": "선행 작업을 만족하는 처리 순서",
           "path": "topological-sort/basic.json",
-          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript"]
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
         },
         {
           "id": "cycle",
           "title": "방향 사이클로 전체 순서를 만들 수 없음",
           "path": "topological-sort/cycle.json",
-          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript"]
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
         },
         {
           "id": "independent",
           "title": "간선 없는 독립 작업",
           "path": "topological-sort/independent.json",
-          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript"]
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
         }
       ]
     },
@@ -249,25 +249,235 @@
           "id": "basic",
           "title": "목표 합 5인 양의 정수 연속 구간",
           "path": "two-pointers/basic.json",
-          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript"]
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
         },
         {
           "id": "not-found",
           "title": "합을 만들 수 없는 경우",
           "path": "two-pointers/not-found.json",
-          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript"]
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
         },
         {
           "id": "empty",
           "title": "빈 배열",
           "path": "two-pointers/empty.json",
-          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript"]
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
         },
         {
           "id": "single",
           "title": "원소 하나가 목표 합",
           "path": "two-pointers/single.json",
-          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript"]
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        }
+      ]
+    },
+    {
+      "id": "selection-sort",
+      "title": "선택 정렬",
+      "examples": [
+        {
+          "id": "basic",
+          "title": "기본: 버블 정렬과 같은 입력 (5, 1, 4, 2, 8)",
+          "path": "selection-sort/basic.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "duplicates",
+          "title": "같은 값이 여러 번 있는 배열",
+          "path": "selection-sort/duplicates.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "sorted",
+          "title": "이미 정렬된 배열(교환 없음)",
+          "path": "selection-sort/sorted.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "single",
+          "title": "원소 하나",
+          "path": "selection-sort/single.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        }
+      ]
+    },
+    {
+      "id": "insertion-sort",
+      "title": "삽입 정렬",
+      "examples": [
+        {
+          "id": "basic",
+          "title": "기본: 버블 정렬과 같은 입력 (5, 1, 4, 2, 8)",
+          "path": "insertion-sort/basic.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "nearly-sorted",
+          "title": "거의 정렬된 배열(이동이 적음)",
+          "path": "insertion-sort/nearly-sorted.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "reversed",
+          "title": "거꾸로 정렬된 배열(최악)",
+          "path": "insertion-sort/reversed.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "negative",
+          "title": "음수와 중복 값",
+          "path": "insertion-sort/negative.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        }
+      ]
+    },
+    {
+      "id": "merge-sort",
+      "title": "병합 정렬 (상향식)",
+      "examples": [
+        {
+          "id": "basic",
+          "title": "기본: 원소 6개 병합",
+          "path": "merge-sort/basic.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "odd",
+          "title": "길이가 2의 거듭제곱이 아닌 배열",
+          "path": "merge-sort/odd.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "duplicates",
+          "title": "같은 값의 순서를 지키는 병합",
+          "path": "merge-sort/duplicates.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "empty",
+          "title": "빈 배열",
+          "path": "merge-sort/empty.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        }
+      ]
+    },
+    {
+      "id": "quick-sort",
+      "title": "퀵 정렬 (Lomuto 분할)",
+      "examples": [
+        {
+          "id": "basic",
+          "title": "기본: 원소 6개 분할",
+          "path": "quick-sort/basic.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "sorted",
+          "title": "이미 정렬된 배열(마지막 값 피벗의 최악)",
+          "path": "quick-sort/sorted.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "duplicates",
+          "title": "피벗과 같은 값이 많은 배열",
+          "path": "quick-sort/duplicates.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "single",
+          "title": "원소 하나",
+          "path": "quick-sort/single.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        }
+      ]
+    },
+    {
+      "id": "kruskal",
+      "title": "크루스칼 최소 신장 트리",
+      "examples": [
+        {
+          "id": "basic",
+          "title": "노드 5개를 최소 비용으로 연결",
+          "path": "kruskal/basic.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "ties",
+          "title": "가중치가 같은 간선이 여러 개",
+          "path": "kruskal/ties.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "disconnected",
+          "title": "연결되지 않은 그래프(최소 신장 숲)",
+          "path": "kruskal/disconnected.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "single",
+          "title": "노드 하나",
+          "path": "kruskal/single.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        }
+      ]
+    },
+    {
+      "id": "lis",
+      "title": "최장 증가 부분 수열 (LIS)",
+      "examples": [
+        {
+          "id": "basic",
+          "title": "기본: 10, 9, 2, 5, 3, 7, 101, 18",
+          "path": "lis/basic.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "decreasing",
+          "title": "계속 줄어드는 배열(길이 1)",
+          "path": "lis/decreasing.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "duplicates",
+          "title": "같은 값은 증가로 보지 않음",
+          "path": "lis/duplicates.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "empty",
+          "title": "빈 배열",
+          "path": "lis/empty.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        }
+      ]
+    },
+    {
+      "id": "lcs",
+      "title": "최장 공통 부분 수열 (LCS)",
+      "examples": [
+        {
+          "id": "basic",
+          "title": "기본: ABCBDAB와 BDCABA",
+          "path": "lcs/basic.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "no-common",
+          "title": "공통 문자가 없는 두 문자열",
+          "path": "lcs/no-common.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "same",
+          "title": "같은 문자열",
+          "path": "lcs/same.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "empty",
+          "title": "한쪽이 빈 문자열",
+          "path": "lcs/empty.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
         }
       ]
     }

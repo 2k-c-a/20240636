@@ -29,7 +29,7 @@ test('처음 화면: Python 코드와 설명이 보이고 선택 상자에는 �
     assert.deepEqual(view.lines, bundle.codes.python.lines);
     assert.equal(view.notes, bundle.codes.python.notes);
     assert.equal(view.progress, '단계 0 / 21');
-    assert.deepEqual(page.el('lang-select').children.map((option) => [option.value, option.textContent]), [['python', 'Python'], ['cpp', 'C++'], ['java', 'Java'], ['kotlin', 'Kotlin'], ['rust', 'Rust'], ['c', 'C'], ['javascript', 'JavaScript']]);
+    assert.deepEqual(page.el('lang-select').children.map((option) => [option.value, option.textContent]), [['python', 'Python'], ['cpp', 'C++'], ['java', 'Java'], ['kotlin', 'Kotlin'], ['rust', 'Rust'], ['c', 'C'], ['javascript', 'JavaScript'], ['go', 'Go'], ['csharp', 'C#']]);
     assert.equal(view.select, 'python');
     assert.equal(page.el('lang-select').disabled, false);
 });
@@ -183,7 +183,9 @@ test('HTML의 언어 선택 상자에는 연결된 <label>이 있다(접근 가�
 // 알고리즘·예제 선택 (06단계)
 // ============================================================================
 
-const optionTexts = (select) => select.children.map((option) => [option.value, option.textContent]);
+// option이 <optgroup> 안에 있으면 묶음을 풀어 순서대로 돌려준다.
+const optionTexts = (select) => select.children.flatMap((child) => (child.localName === 'optgroup' ? child.children : [child])).map((option) => [option.value, option.textContent]);
+const groupLabels = (select) => select.children.map((child) => [child.getAttribute('label'), child.children.map((option) => option.value)]);
 const choosePicker = (page, id, value) => { page.el(id).value = value; page.el(id).fire('change'); page.doc.settle(); };
 /** 불러오기(비동기)가 끝나 화면에 반영될 때까지 기다린다. */
 async function settled(page) {
@@ -195,12 +197,23 @@ async function settled(page) {
 }
 const stepAll = (page) => { for (let i = 0; i < 60 && !page.el('btn-next').disabled; i += 1) page.el('btn-next').click(); };
 
-test('선택 상자: 알고리즘 9개와 그 알고리즘의 예제를 보여 주고, 처음에는 BFS의 첫 예제이다', async () => {
+test('선택 상자: 알고리즘을 카테고리 묶음으로 보여 주고, 처음에는 BFS의 첫 예제이다', async () => {
     const page = await bootPage();
-    assert.deepEqual(optionTexts(page.el('algo-select')), [
+    assert.deepEqual(groupLabels(page.el('algo-select')), [
+        ['탐색과 투 포인터', ['binary-search', 'two-pointers']],
+        ['정렬', ['bubble-sort', 'selection-sort', 'insertion-sort', 'merge-sort', 'quick-sort']],
+        ['그래프 탐색', ['bfs', 'dfs']],
+        ['최단 경로', ['dijkstra']],
+        ['그래프 응용', ['topological-sort', 'union-find', 'kruskal']],
+        ['동적 계획법 (DP)', ['knapsack', 'lis', 'lcs']],
+    ]);
+    assert.ok(page.el('algo-select').children.every((child) => child.localName === 'optgroup'), '모든 option이 묶음 안에 있다');
+    assert.deepEqual(new Map(optionTexts(page.el('algo-select'))), new Map([
         ['bfs', '너비 우선 탐색 (BFS)'], ['dfs', '깊이 우선 탐색 (DFS, 재귀)'], ['binary-search', '이분 탐색'], ['bubble-sort', '버블 정렬'],
         ['union-find', '유니온 파인드'], ['dijkstra', '다익스트라 (배열 기반)'], ['knapsack', '0/1 배낭 DP'], ['topological-sort', '위상 정렬 (Kahn)'], ['two-pointers', '투 포인터 (연속 구간 합)'],
-    ]);
+        ['selection-sort', '선택 정렬'], ['insertion-sort', '삽입 정렬'], ['merge-sort', '병합 정렬 (상향식)'], ['quick-sort', '퀵 정렬 (Lomuto 분할)'],
+        ['kruskal', '크루스칼 최소 신장 트리'], ['lis', '최장 증가 부분 수열 (LIS)'], ['lcs', '최장 공통 부분 수열 (LCS)'],
+    ]));
     assert.equal(page.el('algo-select').value, 'bfs');
     assert.deepEqual(optionTexts(page.el('example-select')).map(([id]) => id), ['diamond', 'cycle', 'disconnected', 'grid-maze', 'grid-open', 'grid-unreachable']);
     assert.equal(page.el('example-select').value, 'diamond');
@@ -287,7 +300,8 @@ test('모든 알고리즘·예제·언어를 선택 상자로 열어 처음부�
             }
         }
     }
-    assert.equal(opened, 36 * 7);
+    assert.equal(opened, catalog.algorithms.reduce((sum, algorithm) => sum + algorithm.examples.reduce((count, example) => count + example.languages.length, 0), 0));
+    assert.ok(opened >= 64 * 7);
     assert.deepEqual(page.errors, []);
 });
 
@@ -296,7 +310,7 @@ test('선택 상자에서 같은 값이나 목록에 없는 값이 오면 화면
     const page = await bootPage({ route: async (url, init, disk) => { requests += 1; return disk(); } });
     const before = requests;
     click(page, 'btn-next', 4);
-    for (const [id, value] of [['algo-select', 'bfs'], ['algo-select', 'quick-sort'], ['algo-select', '__proto__'], ['example-select', 'diamond'], ['example-select', 'nope'], ['example-select', '']]) {
+    for (const [id, value] of [['algo-select', 'bfs'], ['algo-select', 'heap-sort'], ['algo-select', '__proto__'], ['example-select', 'diamond'], ['example-select', 'nope'], ['example-select', '']]) {
         choosePicker(page, id, value);
         await settled(page);
         assert.equal(snapshot(page).progress, '단계 4 / 21', `${id}=${value}: 화면이 그대로다`);
@@ -584,7 +598,7 @@ for (const [label, lazyBlur] of FOCUS_MODES) {
     });
 
     test(`[${label}] 선택할 수 있는 예제가 하나뿐이어도(선택 상자가 비활성) 다시 시도 뒤 포커스가 사라지지 않는다`, async () => {
-        const single = { schemaVersion: 1, algorithms: [{ id: 'bfs', title: '너비 우선 탐색 (BFS)', examples: [{ id: 'diamond', title: '마름모 그래프', path: 'bfs/diamond.json', languages: ['python', 'cpp', 'java', 'kotlin', 'rust', 'c', 'javascript'] }] }] };
+        const single = { schemaVersion: 1, algorithms: [{ id: 'bfs', title: '너비 우선 탐색 (BFS)', examples: [{ id: 'diamond', title: '마름모 그래프', path: 'bfs/diamond.json', languages: ['python', 'cpp', 'java', 'kotlin', 'rust', 'c', 'javascript', 'go', 'csharp'] }] }] };
         let failing = true;
         const route = (url, init, disk) => {
             if (url.endsWith('catalog.json')) return Promise.resolve(new Response(JSON.stringify(single), { status: 200 }));

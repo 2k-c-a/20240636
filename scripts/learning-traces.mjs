@@ -2,8 +2,8 @@ import { LANGUAGE_IDS } from '../frontend/js/trace-contract.js';
 import { compileLearning, executeLearning, learningProgram } from '../frontend/js/learning-programs.js';
 import { gridInput } from '../frontend/js/grid-bfs.js';
 
-export const LEARNING_TITLES = Object.freeze({ 'union-find': '유니온 파인드', dijkstra: '다익스트라 (배열 기반)', knapsack: '0/1 배낭 DP', 'topological-sort': '위상 정렬 (Kahn)', 'two-pointers': '투 포인터 (연속 구간 합)' });
-const example = (algorithmId, id, title, input) => ({ algorithmId, id, title, input, version: 1 });
+export const LEARNING_TITLES = Object.freeze({ 'union-find': '유니온 파인드', dijkstra: '다익스트라 (배열 기반)', knapsack: '0/1 배낭 DP', 'topological-sort': '위상 정렬 (Kahn)', 'two-pointers': '투 포인터 (연속 구간 합)', 'selection-sort': '선택 정렬', 'insertion-sort': '삽입 정렬', 'merge-sort': '병합 정렬 (상향식)', 'quick-sort': '퀵 정렬 (Lomuto 분할)', kruskal: '크루스칼 최소 신장 트리', lis: '최장 증가 부분 수열 (LIS)', lcs: '최장 공통 부분 수열 (LCS)' });
+const example = (algorithmId, id, title, input) => ({ algorithmId, id, title, input, version: 2 });
 export const LEARNING_EXAMPLES = Object.freeze([
     example('union-find', 'basic', '집합 합치기와 같은 집합 조회', { n: 6, operations: [[0,0,1],[0,2,3],[0,0,2],[0,4,5],[1,0,3],[1,0,5],[0,3,5],[1,1,4]] }),
     example('union-find', 'compression', '균형 트리에서 경로 반감', { n: 8, operations: [[0,0,1],[0,2,3],[0,4,5],[0,6,7],[0,0,2],[0,4,6],[0,0,4],[1,7,1]] }),
@@ -22,6 +22,34 @@ export const LEARNING_EXAMPLES = Object.freeze([
     example('two-pointers', 'not-found', '합을 만들 수 없는 경우', { values: [2,4,6], target: 3 }),
     example('two-pointers', 'empty', '빈 배열', { values: [], target: 1 }),
     example('two-pointers', 'single', '원소 하나가 목표 합', { values: [5], target: 5 }),
+    example('selection-sort', 'basic', '기본: 버블 정렬과 같은 입력 (5, 1, 4, 2, 8)', { values: [5, 1, 4, 2, 8] }),
+    example('selection-sort', 'duplicates', '같은 값이 여러 번 있는 배열', { values: [3, 1, 3, 2, 1] }),
+    example('selection-sort', 'sorted', '이미 정렬된 배열(교환 없음)', { values: [1, 2, 3, 4] }),
+    example('selection-sort', 'single', '원소 하나', { values: [7] }),
+    example('insertion-sort', 'basic', '기본: 버블 정렬과 같은 입력 (5, 1, 4, 2, 8)', { values: [5, 1, 4, 2, 8] }),
+    example('insertion-sort', 'nearly-sorted', '거의 정렬된 배열(이동이 적음)', { values: [1, 2, 4, 3, 5, 6] }),
+    example('insertion-sort', 'reversed', '거꾸로 정렬된 배열(최악)', { values: [5, 4, 3, 2, 1] }),
+    example('insertion-sort', 'negative', '음수와 중복 값', { values: [0, -3, 2, -3, 1] }),
+    example('merge-sort', 'basic', '기본: 원소 6개 병합', { values: [5, 1, 4, 2, 8, 3] }),
+    example('merge-sort', 'odd', '길이가 2의 거듭제곱이 아닌 배열', { values: [7, 3, 9, 1, 5] }),
+    example('merge-sort', 'duplicates', '같은 값의 순서를 지키는 병합', { values: [2, 2, 1, 1] }),
+    example('merge-sort', 'empty', '빈 배열', { values: [] }),
+    example('quick-sort', 'basic', '기본: 원소 6개 분할', { values: [5, 1, 4, 2, 8, 3] }),
+    example('quick-sort', 'sorted', '이미 정렬된 배열(마지막 값 피벗의 최악)', { values: [1, 2, 3, 4, 5] }),
+    example('quick-sort', 'duplicates', '피벗과 같은 값이 많은 배열', { values: [3, 3, 1, 3, 2] }),
+    example('quick-sort', 'single', '원소 하나', { values: [4] }),
+    example('kruskal', 'basic', '노드 5개를 최소 비용으로 연결', { n: 5, edges: [[0, 1, 4], [0, 2, 1], [1, 2, 2], [1, 3, 5], [2, 3, 8], [3, 4, 3], [2, 4, 9]] }),
+    example('kruskal', 'ties', '가중치가 같은 간선이 여러 개', { n: 4, edges: [[0, 1, 1], [1, 2, 1], [2, 3, 1], [3, 0, 1], [0, 2, 2]] }),
+    example('kruskal', 'disconnected', '연결되지 않은 그래프(최소 신장 숲)', { n: 5, edges: [[0, 1, 3], [1, 2, 1], [3, 4, 2]] }),
+    example('kruskal', 'single', '노드 하나', { n: 1, edges: [] }),
+    example('lis', 'basic', '기본: 10, 9, 2, 5, 3, 7, 101, 18', { values: [10, 9, 2, 5, 3, 7, 101, 18] }),
+    example('lis', 'decreasing', '계속 줄어드는 배열(길이 1)', { values: [5, 4, 3, 2] }),
+    example('lis', 'duplicates', '같은 값은 증가로 보지 않음', { values: [2, 2, 3, 3, 4] }),
+    example('lis', 'empty', '빈 배열', { values: [] }),
+    example('lcs', 'basic', '기본: ABCBDAB와 BDCABA', { a: 'ABCBDAB', b: 'BDCABA' }),
+    example('lcs', 'no-common', '공통 문자가 없는 두 문자열', { a: 'ABC', b: 'XYZ' }),
+    example('lcs', 'same', '같은 문자열', { a: 'ABCA', b: 'ABCA' }),
+    example('lcs', 'empty', '한쪽이 빈 문자열', { a: '', b: 'ABC' }),
 ]);
 export const GRID_EXAMPLES = Object.freeze([
     example('bfs', 'grid-maze', '응용: 벽이 있는 격자 미로와 최단 거리', gridInput({ rows: 3, cols: 4, walls: [[0,2],[1,0],[2,2]], start: [0,0], goal: [2,3] })),

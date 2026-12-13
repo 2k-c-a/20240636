@@ -13,6 +13,13 @@ export const ALGORITHMS = Object.freeze([
     { id: 'knapsack', label: '0/1 배낭 DP' },
     { id: 'topological-sort', label: '위상 정렬' },
     { id: 'two-pointers', label: '투 포인터' },
+    { id: 'selection-sort', label: '선택 정렬' },
+    { id: 'insertion-sort', label: '삽입 정렬' },
+    { id: 'merge-sort', label: '병합 정렬' },
+    { id: 'quick-sort', label: '퀵 정렬' },
+    { id: 'kruskal', label: '크루스칼' },
+    { id: 'lis', label: 'LIS' },
+    { id: 'lcs', label: 'LCS' },
 ]);
 
 export function algorithmLabel(id) {

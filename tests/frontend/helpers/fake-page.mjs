@@ -68,7 +68,7 @@ export function deferred() {
  *   route: 요청마다 응답을 직접 정한다(지연, 실패 등). 생략하면 디스크의 파일을 바로 돌려준다.
  * @returns {Promise<{doc: FakeDocument, el: (id: string) => any, errors: any[]}>}
  */
-export async function bootPage({ search = '', lazyBlur = false, route = null } = {}) {
+export async function bootPage({ search = '', lazyBlur = false, route = null, storage = undefined } = {}) {
     const doc = buildPage({ lazyBlur });
     const errors = [];
     // 페이지의 스크립트는 클릭 같은 이벤트를 처리할 때도 전역 document를 읽으므로, 테스트가 끝날 때까지 이 값들을 유지한다.
@@ -77,6 +77,7 @@ export async function bootPage({ search = '', lazyBlur = false, route = null } =
     const windowListeners = new Map();
     globalThis.window = {
         location: { search, reload() {} },
+        ...(storage === undefined ? {} : { localStorage: storage }),
         addEventListener(type, listener) { windowListeners.set(type, [...(windowListeners.get(type) ?? []), listener]); },
         /** 창에 이벤트를 보낸다(예: pagehide). */
         fire(type, event = {}) { for (const listener of windowListeners.get(type) ?? []) listener({ type, ...event }); },

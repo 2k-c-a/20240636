@@ -165,9 +165,9 @@ export class FakeDocument {
         this._listeners.set(type, [...(this._listeners.get(type) ?? []), listener]);
     }
 
-    /** 문서에 이벤트를 보낸다(예: visibilitychange). */
-    fire(type) {
-        for (const listener of this._listeners?.get(type) ?? []) listener({ type, target: this });
+    /** 문서에 이벤트를 보낸다(예: visibilitychange, keydown). event의 값(key, target 등)을 덧붙일 수 있다. */
+    fire(type, event = {}) {
+        for (const listener of this._listeners?.get(type) ?? []) listener({ type, target: this, ...event });
     }
 
     /** lazyBlur 모드에서 "다음 렌더링"을 흉내 낸다: 비활성이 되거나 숨겨진 요소가 아직 포커스를 가지고 있으면 body로 넘긴다. */

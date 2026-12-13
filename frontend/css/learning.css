@@ -1,0 +1,44 @@
+/* 학습 목록 화면(algorithms.html). 리뉴얼 디자인(style.css)의 색 변수와 카드 모양을 따른다. */
+
+.learning-overview { padding:26px 32px; }
+
+.learning-summary { margin:0 0 6px; font-weight:750; color:var(--ink); }
+.learning-summary:empty { display:none; }
+#learning-status { color:var(--muted); font-size:14px; }
+#learning-status:empty { display:none; }
+
+.learning-progress-bar { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin:4px 0 18px; }
+.learning-progress-bar p { margin:0; color:var(--muted); font-size:14px; }
+button.learning-progress-reset { padding:5px 12px; font-size:12px; }
+
+.learning-tools { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin:0 0 16px; }
+.learning-tools label { font-size:14px; font-weight:650; }
+.learning-tools input { flex:1 1 240px; min-height:44px; padding:10px 14px; color:var(--ink); background:var(--card); border:1px solid #cbd5e3; border-radius:8px; font:inherit; }
+:root[data-theme="dark"] .learning-tools input { background:var(--control-bg); border-color:#475566; }
+
+.learning-category-nav ul { display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0; list-style:none; }
+.learning-category-nav a { display:inline-block; padding:6px 12px; font-size:13px; color:var(--accent-dark); text-decoration:none; background:var(--card); border:1px solid var(--line); border-radius:999px; }
+.learning-category-nav a:hover,
+.learning-category-nav a:focus-visible { color:#fff; background:var(--accent-fill); border-color:var(--accent-fill); }
+
+.learning-category { scroll-margin-top:24px; }
+.learning-category h3 { margin:0 0 6px; font-size:21px; color:var(--ink); }
+.learning-category-desc { margin:0 0 18px; color:var(--muted); font-size:14px; }
+
+.learning-cards { display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:14px; margin:0; padding:0; list-style:none; }
+.learning-card { display:flex; flex-direction:column; gap:7px; padding:20px; color:var(--ink); background:var(--card); border:1px solid var(--line); border-top:3px solid var(--accent); border-radius:12px; transition:border-color .15s; }
+.learning-card:hover { border-color:#8aa9ee; border-top-color:var(--accent); }
+.learning-card h4 { margin:0; font-size:17px; letter-spacing:-.4px; }
+.learning-card p { margin:0; }
+.learning-time { font-family:Consolas, "D2Coding", monospace; font-size:13px; color:var(--accent-dark); }
+.learning-meta,
+.learning-progress { font-size:13px; color:var(--muted); }
+.learning-progress-done { font-weight:700; color:var(--ok-strong); }
+.learning-card .button { align-self:flex-start; margin-top:6px; padding:8px 14px; font-size:13px; }
+.learning-examples { font-size:13px; }
+.learning-examples summary { color:var(--accent-dark); font-weight:600; }
+.learning-examples ul { margin:6px 0 0; padding-left:20px; }
+.learning-examples li { padding:2px 0; }
+.learning-done-mark { font-weight:700; color:var(--ok-strong); }
+
+@media(max-width:700px) { .learning-overview { padding:22px; } .learning-cards { grid-template-columns:1fr; } }

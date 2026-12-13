@@ -16,8 +16,8 @@
 .board-message {
     margin: 0 0 12px;
     padding: 10px 14px;
-    background-color: #e8f1f8;
-    border-left: 4px solid #2f6f9f;
+    background-color: var(--tint);
+    border-left: 4px solid var(--brand);
     border-radius: 4px;
 }
 
@@ -43,20 +43,20 @@
 }
 
 .board-error {
-    color: #7a1212;
-    background-color: #fdecea;
-    border-left-color: #c62828;
+    color: var(--error-text);
+    background-color: var(--error-bg);
+    border-left-color: var(--error-border);
 }
 
 .board-ok {
-    color: #1b4d1f;
-    background-color: #e8f5e9;
-    border-left-color: #2e7d32;
+    color: var(--ok-text);
+    background-color: var(--ok-bg);
+    border-left-color: var(--ok-border);
 }
 
 .board-field-error {
     margin: 4px 0 0;
-    color: #7a1212;
+    color: var(--error-text);
     font-size: 0.9rem;
 }
 
@@ -68,7 +68,7 @@
 
 .board-item {
     padding: 12px 0;
-    border-top: 1px solid #d5e3ee;
+    border-top: 1px solid var(--border-soft);
 }
 
 .board-item h3 {
@@ -82,14 +82,14 @@
     flex-wrap: wrap;
     gap: 4px 12px;
     margin: 0;
-    color: #555;
+    color: var(--soft-text);
     font-size: 0.9rem;
 }
 
 .board-tag {
     padding: 0 8px;
-    color: #24587e;
-    background-color: #e8f1f8;
+    color: var(--accent-text);
+    background-color: var(--tint);
     border-radius: 10px;
 }
 
@@ -104,7 +104,7 @@
     white-space: pre-wrap;
     overflow-wrap: anywhere;
     padding: 12px;
-    background-color: #f7fafc;
+    background-color: var(--surface-alt);
     border-radius: 4px;
 }
 
@@ -122,7 +122,7 @@
 
 .board-confirm {
     padding: 12px;
-    background-color: #fdecea;
+    background-color: var(--error-bg);
     border-radius: 4px;
 }
 
@@ -134,7 +134,7 @@
 .board-conflict {
     margin: 16px 0;
     padding: 12px;
-    background-color: #fff8e1;
+    background-color: var(--notice-bg);
     border-left: 4px solid #f0a500;
     border-radius: 4px;
 }
@@ -162,7 +162,7 @@ form button.board-danger:hover,
 .board-relogin {
     margin-top: 16px;
     padding: 12px;
-    background-color: #fff8e1;
+    background-color: var(--notice-bg);
     border-radius: 4px;
 }
 
@@ -214,3 +214,8 @@ button:disabled {
 
 button.board-danger { background:#b3261e; color:#fff; }
 button.board-danger:not(:disabled):hover { background:#8c1d18; }
+
+/* 다크 모드: 위 리뉴얼 규칙에 직접 적힌 밝은 바탕을 덮어쓴다 */
+:root[data-theme="dark"] .board-tag { background:#22324a; }
+:root[data-theme="dark"] .comment-meta .comment-delete:hover { color:var(--error-text); background:var(--error-bg); }
+:root[data-theme="dark"] .comment-confirm { background:var(--error-bg); }

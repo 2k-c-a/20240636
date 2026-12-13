@@ -55,7 +55,7 @@ function makePage(stepIndex, languageId = 'python', options = {}, pageBundle = b
 
 test('updateLanguageSelect: 코드가 있는 언어를 bundle 순서대로 보여 주고 현재 언어를 선택한다', () => {
     const page = makePage(0, 'javascript');
-    assert.deepEqual(page.select.children.map((option) => [option.value, option.textContent]), [['python', 'Python'], ['cpp', 'C++'], ['java', 'Java'], ['kotlin', 'Kotlin'], ['rust', 'Rust'], ['c', 'C'], ['javascript', 'JavaScript']]);
+    assert.deepEqual(page.select.children.map((option) => [option.value, option.textContent]), [['python', 'Python'], ['cpp', 'C++'], ['java', 'Java'], ['kotlin', 'Kotlin'], ['rust', 'Rust'], ['c', 'C'], ['javascript', 'JavaScript'], ['go', 'Go'], ['csharp', 'C#']]);
     assert.equal(page.select.value, 'javascript');
     assert.equal(page.select.disabled, false);
 });

@@ -60,7 +60,7 @@ def test_empty_list(auth_client):
     assert response.headers["cache-control"] == "no-store"
 
 
-@pytest.mark.parametrize("algorithm", ["union-find", "dijkstra", "knapsack", "topological-sort", "two-pointers"])
+@pytest.mark.parametrize("algorithm", ["union-find", "dijkstra", "knapsack", "topological-sort", "two-pointers", "selection-sort", "insertion-sort", "merge-sort", "quick-sort", "kruskal", "lis", "lcs"])
 def test_new_learning_algorithm_can_be_tagged_and_filtered(auth_client, store, algorithm):
     make_profile(store)
     response = create(auth_client, {"title": "새 알고리즘", "body": "학습 질문", "algorithm_id": algorithm})
@@ -192,7 +192,7 @@ def test_limit_bounds(auth_client, post_store):
 
 
 def test_unknown_algorithm_filter_is_422(auth_client):
-    error = error_of(auth_client.get(f"{POSTS}?algorithm=quick-sort"), 422, "validation_error")
+    error = error_of(auth_client.get(f"{POSTS}?algorithm=heap-sort"), 422, "validation_error")
     assert "algorithm" in error["fields"]
 
 
@@ -273,7 +273,7 @@ def test_create_rejects_server_controlled_fields(auth_client, store, field):
         ({"title": "t", "body": ["b"]}, "body"),
         ({"title": "t", "body": None}, "body"),
         ({"title": "t", "body": "a\x00b"}, "body"),
-        ({"title": "t", "body": "b", "algorithm_id": "quick-sort"}, "algorithm_id"),
+        ({"title": "t", "body": "b", "algorithm_id": "heap-sort"}, "algorithm_id"),
         ({"title": "t", "body": "b", "algorithm_id": 3}, "algorithm_id"),
         ({"title": "t", "body": "b", "algorithm_id": ""}, "algorithm_id"),
     ],

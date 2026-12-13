@@ -19,8 +19,8 @@ const SOURCE = {
  'bubble-sort': {initial:[],'first-compare':['int n = static_cast<int>(values.size());','for (int i = 0; i < n - 1; i++) {','for (int j = 0; j < n - 1 - i; j++) {','if (values[j] > values[j + 1]) {'],'pass-compare':['for (int i = 0; i < n - 1; i++) {','for (int j = 0; j < n - 1 - i; j++) {','if (values[j] > values[j + 1]) {'],compare:['for (int j = 0; j < n - 1 - i; j++) {','if (values[j] > values[j + 1]) {'],swap:['std::swap(values[j], values[j + 1]);'],'mark-sorted':['for (int j = 0; j < n - 1 - i; j++) {'],finish:['for (int i = 0; i < n - 1; i++) {'],'finish-empty':['int n = static_cast<int>(values.size());','for (int i = 0; i < n - 1; i++) {']}
 };
 test('언어 우선순위와 C++ 전환: 모든 예제의 모든 단계에서 상태 유지·매핑 의미 일치',()=>{
- assert.deepEqual(LANGUAGE_ORDER,['python','cpp','java','kotlin','rust','c','javascript']);
- assert.deepEqual(LANGUAGE_IDS,['python','cpp','java','kotlin','rust','c','javascript']);
+ assert.deepEqual(LANGUAGE_ORDER,['python','cpp','java','kotlin','rust','c','javascript','go','csharp']);
+ assert.deepEqual(LANGUAGE_IDS,['python','cpp','java','kotlin','rust','c','javascript','go','csharp']);
  for(const ex of EXAMPLES){const b=buildBundle(ex);assert.deepEqual(Object.keys(b.codes),LANGUAGE_IDS);
   for(const step of b.steps){assert.deepEqual(step.lines.cpp.map(n=>b.codes.cpp.lines[n-1].trim()),SOURCE[ex.algorithmId][step.eventId]);
    const s=reducePlayer(createPlayerState(b,'python'),{type:ACTIONS.SEEK,index:step.index});

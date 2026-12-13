@@ -33,7 +33,7 @@ function assertRejected(bundle, pattern, label = '') {
 /** eventId가 가리키는 줄을 모든 언어에 대해 만든다(예제의 세 언어와 같은 매핑). */
 const linesOf = (eventId) => Object.fromEntries(Object.entries(EVENT_LINES_BY_LANGUAGE).map(([language, table]) => [language, [...table[eventId]]]));
 /** 모든 언어가 같은 줄 번호를 갖는 매핑(구조 검사용으로 operation 의미와 상관없는 step을 만들 때 쓴다). */
-const sameLines = (lines) => ({ python: [...lines], javascript: [...lines], c: [...lines], cpp: [...lines], java: [...lines], kotlin: [...lines], rust: [...lines] });
+const sameLines = (lines) => ({ python: [...lines], javascript: [...lines], c: [...lines], cpp: [...lines], java: [...lines], kotlin: [...lines], rust: [...lines], go: [...lines], csharp: [...lines] });
 
 function renumber(bundle) {
     bundle.steps.forEach((step, i) => { step.index = i; });
@@ -51,9 +51,9 @@ test('fixture: bfs/diamond.json이 검증을 통과한다', () => {
 
 test('fixture: 코드·매핑·trace가 한 파일, 하나의 contentVersion으로 묶인다', () => {
     const bundle = fixture();
-    assert.equal(bundle.contentVersion, `${bundle.algorithmId}-${bundle.exampleId}-v4`);
-    assert.deepEqual(Object.keys(bundle.codes), ['python', 'cpp', 'java', 'kotlin', 'rust', 'c', 'javascript']);
-    for (const step of bundle.steps) assert.deepEqual(Object.keys(step.lines), ['python', 'cpp', 'java', 'kotlin', 'rust', 'c', 'javascript']);
+    assert.equal(bundle.contentVersion, `${bundle.algorithmId}-${bundle.exampleId}-v5`);
+    assert.deepEqual(Object.keys(bundle.codes), ['python', 'cpp', 'java', 'kotlin', 'rust', 'c', 'javascript', 'go', 'csharp']);
+    for (const step of bundle.steps) assert.deepEqual(Object.keys(step.lines), ['python', 'cpp', 'java', 'kotlin', 'rust', 'c', 'javascript', 'go', 'csharp']);
 });
 
 test('fixture: 독립 계산한 BFS 결과와 최종 상태가 같다', () => {
@@ -66,7 +66,7 @@ test('fixture: 독립 계산한 BFS 결과와 최종 상태가 같다', () => {
 
 test('fixture: 생성기가 만든 trace와 operation·상태·줄이 일치한다', () => {
     const bundle = fixture();
-    const expected = makeBfsBundle(bundle.input.graph, bundle.input.start, bundle.input.layout, ['python', 'cpp', 'java', 'kotlin', 'rust', 'c', 'javascript']);
+    const expected = makeBfsBundle(bundle.input.graph, bundle.input.start, bundle.input.layout, ['python', 'cpp', 'java', 'kotlin', 'rust', 'c', 'javascript', 'go', 'csharp']);
     const core = (steps) => steps.map(({ eventId, operation, lines, state }) => ({ eventId, operation, lines, state }));
     assert.deepEqual(core(bundle.steps), core(expected.steps));
     for (const language of ['python', 'javascript', 'c']) assert.deepEqual(bundle.codes[language].lines, expected.codes[language].lines, language);
@@ -132,7 +132,7 @@ test('최상위 키가 빠지거나 더 있으면 거부한다', () => {
 test('schemaVersion, algorithmId, exampleId, contentVersion 오류를 거부한다', () => {
     const cases = [
         [(b) => { b.schemaVersion = 2; }, /schemaVersion/],
-        [(b) => { b.algorithmId = 'quick-sort'; }, /algorithmId: 알 수 없는 알고리즘/],
+        [(b) => { b.algorithmId = 'heap-sort'; }, /algorithmId: 알 수 없는 알고리즘/],
         [(b) => { b.exampleId = 'Diamond'; }, /exampleId/],
         [(b) => { b.exampleId = 'a'.repeat(33); }, /exampleId/],
         [(b) => { b.contentVersion = 'bfs-diamond-v0'; }, /contentVersion/],
@@ -645,7 +645,7 @@ test('BFS: 시작 노드만 발견하고 큐에 넣지 않거나, 탐색 없이 
 });
 
 test('BFS: 이웃이 없는 시작 노드 하나만 있는 그래프는 정상 trace로 통과한다(빈 탐색과 구분)', () => {
-    const bundle = makeBfsBundle({ A: [] }, 'A', undefined, ['python', 'cpp', 'java', 'kotlin', 'rust', 'c', 'javascript']);
+    const bundle = makeBfsBundle({ A: [] }, 'A', undefined, ['python', 'cpp', 'java', 'kotlin', 'rust', 'c', 'javascript', 'go', 'csharp']);
     assert.deepEqual(bundle.steps.map((step) => step.operation), ['initial', 'discover', 'enqueue', 'dequeue', 'process', 'finish']);
     assert.deepEqual(validateBundle(bundle), { valid: true, errors: [] });
     // 같은 그래프에서 시작 노드를 발견하지 않은 trace는 거부한다.
@@ -856,7 +856,7 @@ test('catalog: 구조 오류를 거부한다', () => {
         [(c) => { c.schemaVersion = 2; }, /catalog\.schemaVersion/],
         [(c) => { c.extra = 1; }, /catalog: 허용되지 않은 키/],
         [(c) => { c.algorithms = {}; }, /catalog\.algorithms: 배열이어야/],
-        [(c) => { c.algorithms[0].id = 'quick-sort'; }, /알 수 없는 알고리즘/],
+        [(c) => { c.algorithms[0].id = 'heap-sort'; }, /알 수 없는 알고리즘/],
         [(c) => { c.algorithms.push(structuredClone(c.algorithms[0])); }, /bfs가 중복되었습니다/],
         [(c) => { c.algorithms[0].title = ' '; }, /title: 제목이 필요/],
         [(c) => { c.algorithms[0].examples = []; }, /예제가 하나 이상 필요/],
@@ -909,15 +909,18 @@ function copyDataDir() {
     return dir;
 }
 
-const sameLanguages = (languages) => JSON.stringify([...languages].sort()) === JSON.stringify(['c', 'cpp', 'java', 'javascript', 'kotlin', 'python', 'rust']);
+// catalog에 등록된 예제 수(알고리즘을 추가해도 숫자를 손으로 고치지 않는다).
+const TOTAL_EXAMPLES = JSON.parse(readFileSync(join(DATA_DIR, 'catalog.json'), 'utf8')).algorithms.reduce((sum, algorithm) => sum + algorithm.examples.length, 0);
+const sameLanguages = (languages) => JSON.stringify([...languages].sort()) === JSON.stringify(['c', 'cpp', 'csharp', 'go', 'java', 'javascript', 'kotlin', 'python', 'rust']);
 
 test('validateDataDir: 실제 data 폴더의 등록된 예제가 모두 통과한다', async () => {
     const { errors, checked } = await validateDataDir(DATA_DIR);
     assert.deepEqual(errors, []);
-    // catalog에 등록된 모든 예제(알고리즘 4개, 예제 16개)가 세 언어를 가지고 통과한다.
-    assert.equal(checked.length, 36);
-    assert.ok(checked.every((item) => sameLanguages(item.languages)), '모든 예제가 세 언어를 가진다');
-    assert.deepEqual(checked.find((item) => item.path === 'bfs/diamond.json'), { path: 'bfs/diamond.json', contentVersion: 'bfs-diamond-v4', steps: 22, languages: ['c', 'cpp', 'java', 'javascript', 'kotlin', 'python', 'rust'] });
+    // catalog에 등록된 모든 예제가 모든 언어를 가지고 통과한다.
+    assert.ok(TOTAL_EXAMPLES >= 64);
+    assert.equal(checked.length, TOTAL_EXAMPLES);
+    assert.ok(checked.every((item) => sameLanguages(item.languages)), '모든 예제가 아홉 언어를 가진다');
+    assert.deepEqual(checked.find((item) => item.path === 'bfs/diamond.json'), { path: 'bfs/diamond.json', contentVersion: 'bfs-diamond-v5', steps: 22, languages: ['c', 'cpp', 'csharp', 'go', 'java', 'javascript', 'kotlin', 'python', 'rust'] });
     for (const algorithmId of ['bfs', 'dfs', 'binary-search', 'bubble-sort']) assert.ok(checked.some((item) => item.path.startsWith(`${algorithmId}/`)), algorithmId);
 });
 
@@ -945,7 +948,7 @@ test('validateDataDir: catalog와 bundle의 언어가 다르면 오류로 본다
     catalog.algorithms[0].examples[0].languages = ['python', 'javascript'];
     writeFileSync(join(dir, 'catalog.json'), JSON.stringify(catalog));
     const { errors } = await validateDataDir(dir);
-    assert.deepEqual(errors, ['bfs/diamond.json: 언어가 catalog와 다릅니다 (catalog javascript,python, bundle c,cpp,java,javascript,kotlin,python,rust)']);
+    assert.deepEqual(errors, ['bfs/diamond.json: 언어가 catalog와 다릅니다 (catalog javascript,python, bundle c,cpp,csharp,go,java,javascript,kotlin,python,rust)']);
 });
 
 test('validateDataDir: bundle이 잘못되면 오류 이유와 함께 보고한다', async () => {
@@ -954,7 +957,7 @@ test('validateDataDir: bundle이 잘못되면 오류 이유와 함께 보고한�
     bundle.steps[3].lines.python = [11];
     writeFileSync(join(dir, 'bfs/diamond.json'), JSON.stringify(bundle));
     const { errors, checked } = await validateDataDir(dir);
-    assert.equal(checked.length, 35, '고장 난 예제 하나만 빠지고 나머지 15개는 통과로 센다');
+    assert.equal(checked.length, TOTAL_EXAMPLES - 1, '고장 난 예제 하나만 빠지고 나머지는 통과로 센다');
     assert.ok(errors.length >= 1 && errors.every((message) => message.startsWith('bfs/diamond.json: ')), '오류는 모두 고장 난 파일의 것이다');
     assert.match(errors[0], /^bfs\/diamond\.json: steps\[3\]\.lines\.python\[0\]: 줄 번호 11가/);
 });
@@ -976,8 +979,8 @@ test('validate-traces CLI: 통과하면 종료 코드 0, 실패하면 1이다', 
 
     const ok = run();
     assert.equal(ok.status, 0, ok.stdout + ok.stderr);
-    assert.match(ok.stdout, /✔ bfs\/diamond\.json - bfs-diamond-v4, 22 steps, 언어: c, cpp, java, javascript, kotlin, python, rust/);
-    assert.match(ok.stdout, /결과: 통과 36개, 오류 0개/);
+    assert.match(ok.stdout, /✔ bfs\/diamond\.json - bfs-diamond-v5, 22 steps, 언어: c, cpp, csharp, go, java, javascript, kotlin, python, rust/);
+    assert.match(ok.stdout, new RegExp(`결과: 통과 ${TOTAL_EXAMPLES}개, 오류 0개`));
 
     const dir = copyDataDir();
     const bundle = fixture();
@@ -986,5 +989,5 @@ test('validate-traces CLI: 통과하면 종료 코드 0, 실패하면 1이다', 
     const bad = run(dir);
     assert.equal(bad.status, 1);
     assert.match(bad.stdout, /✖ bfs\/diamond\.json: steps\[2\]\.operation: 알 수 없는 operation "teleport"/);
-    assert.match(bad.stdout, /통과 35개, 오류 1개/);
+    assert.match(bad.stdout, new RegExp(`통과 ${TOTAL_EXAMPLES - 1}개, 오류 1개`));
 });

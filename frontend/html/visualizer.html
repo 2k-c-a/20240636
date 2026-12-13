@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>시각화 | 알고리즘 실행 시각화</title>
     <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/theme.js"></script>
     <link rel="stylesheet" href="../css/visualizer.css">
     <link rel="icon" type="image/svg+xml" href="../img/favicon.svg?v=20261026-play">
     <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png?v=20261026-play">
@@ -16,12 +17,12 @@
     <header class="site-header">
         <div class="header-row">
             <a class="brand" href="index.html" aria-label="알고리즘 실행 시각화 홈"><img class="brand-mark" src="../img/favicon.svg?v=20261026-play" alt="" aria-hidden="true" width="42" height="42"><span class="brand-text">알고리즘 실행 시각화<span class="brand-caption">코드의 흐름을 이해하는 시간</span></span></a>
-            <div class="account-area" data-auth-menu><a class="account-login" href="login.html">로그인</a><a class="account-signup" href="signup.html">회원가입</a></div>
+            <div class="header-tools"><button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false"><span aria-hidden="true">◐</span><span class="theme-toggle-text">다크 모드</span></button><div class="account-area" data-auth-menu><a class="account-login" href="login.html">로그인</a><a class="account-signup" href="signup.html">회원가입</a></div></div>
         </div>
         <nav class="site-nav" aria-label="주 메뉴">
             <ul class="nav-root">
                 <li><a href="index.html">홈</a></li>
-                <li><details class="nav-group"><summary>알고리즘 학습 <span aria-hidden="true">⌄</span></summary><ul class="nav-submenu"><li><a href="visualizer.html">실행 시각화<span>9개 알고리즘 · 36개 예제</span></a></li><li><a href="info.html#guide">학습 가이드<span>한 단계씩 따라가는 방법</span></a></li></ul></details></li>
+                <li><details class="nav-group"><summary>알고리즘 학습 <span aria-hidden="true">⌄</span></summary><ul class="nav-submenu"><li><a href="algorithms.html">학습 목록<span>분류별로 한눈에 보기 · 학습 진도</span></a></li><li><a href="visualizer.html">실행 시각화<span>16개 알고리즘 · 64개 예제</span></a></li><li><a href="info.html#guide">학습 가이드<span>한 단계씩 따라가는 방법</span></a></li></ul></details></li>
                 <li><details class="nav-group"><summary>커뮤니티 <span aria-hidden="true">⌄</span></summary><ul class="nav-submenu"><li><a href="board.html">질문 게시판<span>질문하고 함께 답하기</span></a></li><li><a href="write.html">게시글 작성<span>새 질문 남기기</span></a></li></ul></details></li>
                 <li><details class="nav-group"><summary>사이트 안내 <span aria-hidden="true">⌄</span></summary><ul class="nav-submenu"><li><a href="info.html">서비스 소개</a></li><li><a href="map.html">찾아오는 길 · 지도</a></li></ul></details></li>
             </ul>
@@ -34,7 +35,7 @@
             <p class="eyebrow">ALGORITHM WORKSPACE</p><h1>알고리즘 실행 과정 보기</h1>
             <p class="notice">준비된 예제의 실행 기록을 재생합니다. 입력한 코드를 실제로 실행하는 기능은 아닙니다.</p>
             <div id="viz-notices"></div>
-            <p>알고리즘과 예제를 선택하고, 다음 단계로 이동하며 코드와 자료구조의 변화를 살펴보세요. 언어를 바꿔도 현재 단계는 유지됩니다. <a href="info.html#guide">학습 가이드 보기 →</a></p>
+            <p>알고리즘과 예제를 선택하고, 다음 단계로 이동하며 코드와 자료구조의 변화를 살펴보세요. 언어를 바꿔도 현재 단계는 유지됩니다. 지금은 <span data-catalog-summary>여러 알고리즘의 예제</span>를 볼 수 있고, 분류별 전체 목록은 <a href="algorithms.html">학습 목록</a>에 있습니다. <a href="info.html#guide">학습 가이드 보기 →</a></p>
         </section>
 
         <section class="viz">
@@ -99,11 +100,13 @@
                     <select id="speed-select" disabled></select>
                 </div>
                 <div class="viz-buttons">
-                    <button type="button" id="btn-reset" disabled>처음으로</button>
-                    <button type="button" id="btn-prev" disabled>이전</button>
-                    <button type="button" id="btn-play" disabled>재생</button>
-                    <button type="button" id="btn-next" class="primary" disabled>다음</button>
+                    <button type="button" id="btn-reset" disabled aria-keyshortcuts="Home">처음으로</button>
+                    <button type="button" id="btn-prev" disabled aria-keyshortcuts="ArrowLeft">이전</button>
+                    <button type="button" id="btn-play" disabled aria-keyshortcuts="Space">재생</button>
+                    <button type="button" id="btn-next" class="primary" disabled aria-keyshortcuts="ArrowRight">다음</button>
                 </div>
+                <p class="viz-shortcuts">키보드: <kbd>←</kbd> 이전 · <kbd>→</kbd> 다음 · <kbd>Space</kbd> 재생/일시정지 · <kbd>Home</kbd> 처음으로 (입력란·선택 상자·슬라이더에 포커스가 있을 때는 그 요소가 키를 씁니다)</p>
+                <p id="viz-done" class="viz-done" hidden>✓ 이 예제를 끝까지 봤습니다. <a href="algorithms.html">학습 목록</a>에 완료로 표시됩니다(이 브라우저에만 저장).</p>
             </div>
         </section>
     </main>
@@ -111,5 +114,6 @@
     <footer class="site-footer"><div class="footer-inner"><div><strong>알고리즘 실행 시각화</strong><p>한 줄의 코드에서, 이해의 순간까지.</p></div><div class="footer-links"><a href="info.html">소개</a><a href="map.html">지도</a><a href="https://github.com/2k-c-a" target="_blank" rel="noopener">GitHub · SNS<span class="visually-hidden"> (새 창에서 열림)</span></a><a href="mailto:woohyeuk11@gmail.com">이메일</a></div><p class="footer-copy">© 2026 알고리즘 실행 시각화</p></div></footer>
     <script type="module" src="../js/site.js"></script>
     <script type="module" src="../js/visualizer.js"></script>
+    <script type="module" src="../js/catalog-summary.js"></script>
 </body>
 </html>

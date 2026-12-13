@@ -11,6 +11,7 @@
 import { LANGUAGE_IDS } from '../frontend/js/trace-contract.js';
 import { CPP_CODES, CPP_EVENT_LINES } from './cpp-traces.mjs';
 import { EXTRA_CODES, EXTRA_EVENT_LINES } from './extra-language-traces.mjs';
+import { GO_CSHARP_CODES, GO_CSHARP_EVENT_LINES } from './go-csharp-traces.mjs';
 import { GRID_EXAMPLES, LEARNING_EXAMPLES, LEARNING_TITLES } from './learning-traces.mjs';
 
 export const LANGUAGES = LANGUAGE_IDS;
@@ -481,6 +482,10 @@ for (const [id, codes, eventLines] of [
         codes[language] = EXTRA_CODES[language][id];
         eventLines[language] = EXTRA_EVENT_LINES[language][id];
     }
+    for (const language of ['go', 'csharp']) {
+        codes[language] = GO_CSHARP_CODES[language][id];
+        eventLines[language] = GO_CSHARP_EVENT_LINES[language][id];
+    }
 }
 
 export const ALGORITHMS = Object.freeze({
@@ -498,30 +503,30 @@ const SPLIT_LAYOUT = { A: { x: 25, y: 15 }, B: { x: 25, y: 70 }, C: { x: 75, y: 
 /** 등록할 예제. 순서가 catalog의 순서(화면의 선택 순서)이며 첫 예제가 그 알고리즘의 기본 예제다. contentVersion의 숫자만 여기서 올린다. */
 export const EXAMPLES = Object.freeze([
     {
-        algorithmId: 'bfs', id: 'diamond', version: 4, title: '마름모 그래프 (A→B, A→C, B→D, C→D)',
+        algorithmId: 'bfs', id: 'diamond', version: 5, title: '마름모 그래프 (A→B, A→C, B→D, C→D)',
         input: { directed: true, graph: { A: ['B', 'C'], B: ['D'], C: ['D'], D: [] }, start: 'A', layout: { A: { x: 50, y: 10 }, B: { x: 20, y: 50 }, C: { x: 80, y: 50 }, D: { x: 50, y: 90 } } },
     },
-    { algorithmId: 'bfs', id: 'cycle', version: 3, title: '순환이 있는 그래프 (C→A로 되돌아감)', input: { directed: true, graph: CYCLE_GRAPH, start: 'A', layout: CYCLE_LAYOUT } },
-    { algorithmId: 'bfs', id: 'disconnected', version: 3, title: '도달할 수 없는 노드가 있는 그래프', input: { directed: true, graph: SPLIT_GRAPH, start: 'A', layout: SPLIT_LAYOUT } },
+    { algorithmId: 'bfs', id: 'cycle', version: 4, title: '순환이 있는 그래프 (C→A로 되돌아감)', input: { directed: true, graph: CYCLE_GRAPH, start: 'A', layout: CYCLE_LAYOUT } },
+    { algorithmId: 'bfs', id: 'disconnected', version: 4, title: '도달할 수 없는 노드가 있는 그래프', input: { directed: true, graph: SPLIT_GRAPH, start: 'A', layout: SPLIT_LAYOUT } },
     {
-        algorithmId: 'dfs', id: 'basic', version: 3, title: '트리 모양 그래프 (A→B, C / B→D, E / C→F)',
+        algorithmId: 'dfs', id: 'basic', version: 4, title: '트리 모양 그래프 (A→B, C / B→D, E / C→F)',
         input: {
             directed: true, graph: { A: ['B', 'C'], B: ['D', 'E'], C: ['F'], D: [], E: [], F: [] }, start: 'A',
             layout: { A: { x: 50, y: 10 }, B: { x: 25, y: 42 }, C: { x: 75, y: 42 }, D: { x: 12, y: 80 }, E: { x: 38, y: 80 }, F: { x: 75, y: 80 } },
         },
     },
-    { algorithmId: 'dfs', id: 'cycle', version: 3, title: '순환이 있는 그래프 (C→A로 되돌아감)', input: { directed: true, graph: CYCLE_GRAPH, start: 'A', layout: CYCLE_LAYOUT } },
-    { algorithmId: 'dfs', id: 'disconnected', version: 3, title: '도달할 수 없는 노드가 있는 그래프', input: { directed: true, graph: SPLIT_GRAPH, start: 'A', layout: SPLIT_LAYOUT } },
-    { algorithmId: 'binary-search', id: 'basic', version: 3, title: '기본: 값을 찾는 경우', input: { values: [2, 5, 8, 12, 16, 23, 38, 56, 72, 91], target: 23 } },
-    { algorithmId: 'binary-search', id: 'empty', version: 3, title: '빈 배열', input: { values: [], target: 5 } },
-    { algorithmId: 'binary-search', id: 'single', version: 3, title: '원소가 하나', input: { values: [7], target: 7 } },
-    { algorithmId: 'binary-search', id: 'not-found', version: 3, title: '찾는 값이 없는 경우', input: { values: [1, 3, 5, 7, 9, 11], target: 4 } },
-    { algorithmId: 'binary-search', id: 'duplicates', version: 3, title: '같은 값이 여러 개', input: { values: [1, 2, 2, 2, 3, 4], target: 2 } },
-    { algorithmId: 'bubble-sort', id: 'basic', version: 3, title: '기본 (5, 1, 4, 2, 8)', input: { values: [5, 1, 4, 2, 8] } },
-    { algorithmId: 'bubble-sort', id: 'empty', version: 3, title: '빈 배열', input: { values: [] } },
-    { algorithmId: 'bubble-sort', id: 'single', version: 3, title: '원소가 하나', input: { values: [3] } },
-    { algorithmId: 'bubble-sort', id: 'sorted', version: 3, title: '이미 정렬된 배열', input: { values: [1, 2, 3, 4] } },
-    { algorithmId: 'bubble-sort', id: 'negative-duplicates', version: 3, title: '음수와 같은 값이 있는 배열', input: { values: [3, -1, 3, 0, -1] } },
+    { algorithmId: 'dfs', id: 'cycle', version: 4, title: '순환이 있는 그래프 (C→A로 되돌아감)', input: { directed: true, graph: CYCLE_GRAPH, start: 'A', layout: CYCLE_LAYOUT } },
+    { algorithmId: 'dfs', id: 'disconnected', version: 4, title: '도달할 수 없는 노드가 있는 그래프', input: { directed: true, graph: SPLIT_GRAPH, start: 'A', layout: SPLIT_LAYOUT } },
+    { algorithmId: 'binary-search', id: 'basic', version: 4, title: '기본: 값을 찾는 경우', input: { values: [2, 5, 8, 12, 16, 23, 38, 56, 72, 91], target: 23 } },
+    { algorithmId: 'binary-search', id: 'empty', version: 4, title: '빈 배열', input: { values: [], target: 5 } },
+    { algorithmId: 'binary-search', id: 'single', version: 4, title: '원소가 하나', input: { values: [7], target: 7 } },
+    { algorithmId: 'binary-search', id: 'not-found', version: 4, title: '찾는 값이 없는 경우', input: { values: [1, 3, 5, 7, 9, 11], target: 4 } },
+    { algorithmId: 'binary-search', id: 'duplicates', version: 4, title: '같은 값이 여러 개', input: { values: [1, 2, 2, 2, 3, 4], target: 2 } },
+    { algorithmId: 'bubble-sort', id: 'basic', version: 4, title: '기본 (5, 1, 4, 2, 8)', input: { values: [5, 1, 4, 2, 8] } },
+    { algorithmId: 'bubble-sort', id: 'empty', version: 4, title: '빈 배열', input: { values: [] } },
+    { algorithmId: 'bubble-sort', id: 'single', version: 4, title: '원소가 하나', input: { values: [3] } },
+    { algorithmId: 'bubble-sort', id: 'sorted', version: 4, title: '이미 정렬된 배열', input: { values: [1, 2, 3, 4] } },
+    { algorithmId: 'bubble-sort', id: 'negative-duplicates', version: 4, title: '음수와 같은 값이 있는 배열', input: { values: [3, -1, 3, 0, -1] } },
 ]);
 
 /** 입력에서 단계를 만들고 언어별 줄 번호를 붙인다. */

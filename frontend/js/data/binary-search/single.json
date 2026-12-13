@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "binary-search-single-v3",
+  "contentVersion": "binary-search-single-v4",
   "algorithmId": "binary-search",
   "exampleId": "single",
   "input": {
@@ -142,30 +142,71 @@
         "}"
       ],
       "notes": "left와 right는 양끝을 포함하는 구간입니다. JavaScript의 /는 실수 나눗셈이라서 Math.floor로 내림해 정수 인덱스를 만듭니다. 같은 값이 여러 개면 그중 하나의 인덱스를 돌려주며 첫 번째 위치라는 보장은 없습니다. 찾지 못하면 -1을 돌려줍니다. else 줄(9번)은 실행 중에 따로 멈추는 줄이 아니라서 강조하지 않고 right = mid - 1(10번)만 강조합니다."
+    },
+    "go": {
+      "lines": [
+        "package main",
+        "func binarySearch(values []int, target int) int {",
+        "    left, right := 0, len(values)-1",
+        "    for left <= right {",
+        "        mid := left + (right-left)/2",
+        "        if values[mid] == target {",
+        "            return mid",
+        "        } else if values[mid] < target {",
+        "            left = mid + 1",
+        "        } else {",
+        "            right = mid - 1",
+        "        }",
+        "    }",
+        "    return -1",
+        "}"
+      ],
+      "notes": "오름차순 int 슬라이스에서 양끝을 포함하는 구간을 탐색합니다. Go에는 while이 없어 조건만 있는 for를 씁니다. 빈 슬라이스면 right는 -1이고 반복하지 않습니다. 같은 값이 여러 개면 그중 하나의 인덱스, 없으면 -1을 반환합니다."
+    },
+    "csharp": {
+      "lines": [
+        "static class Algorithm {",
+        "    public static int BinarySearch(int[] values, int target) {",
+        "        int left = 0, right = values.Length - 1;",
+        "        while (left <= right) {",
+        "            int mid = left + (right - left) / 2;",
+        "            if (values[mid] == target) {",
+        "                return mid;",
+        "            } else if (values[mid] < target) {",
+        "                left = mid + 1;",
+        "            } else {",
+        "                right = mid - 1;",
+        "            }",
+        "        }",
+        "        return -1;",
+        "    }",
+        "}"
+      ],
+      "notes": "오름차순 int 배열에서 양끝을 포함하는 구간을 탐색합니다. 빈 배열이면 right는 -1이고 반복하지 않습니다. 같은 값이 여러 개면 그중 하나의 인덱스, 없으면 -1을 반환합니다."
     }
   },
   "steps": [
     {
       "index": 0, "eventId": "initial", "operation": "initial",
-      "lines": {"python": [], "cpp": [], "java": [], "kotlin": [], "rust": [], "c": [], "javascript": []},
+      "lines": {"python": [], "cpp": [], "java": [], "kotlin": [], "rust": [], "c": [], "javascript": [], "go": [], "csharp": []},
       "state": {"values": [7], "target": 7, "left": 0, "right": 0, "mid": null, "result": null},
       "message": "실행 전 상태입니다. 인덱스 0~0 전체에서 target = 7 찾기를 시작합니다."
     },
     {
       "index": 1, "eventId": "first-mid", "operation": "compute-mid",
-      "lines": {"python": [2, 3, 4], "cpp": [3, 4, 5], "java": [3, 4, 5], "kotlin": [2, 3, 4, 5], "rust": [2, 3, 4, 5], "c": [2, 3, 4], "javascript": [2, 3, 4]},
+      "lines": {"python": [2, 3, 4], "cpp": [3, 4, 5], "java": [3, 4, 5], "kotlin": [2, 3, 4, 5], "rust": [2, 3, 4, 5], "c": [2, 3, 4], "javascript": [2, 3, 4], "go": [3, 4, 5], "csharp": [3, 4, 5]},
       "state": {"values": [7], "target": 7, "left": 0, "right": 0, "mid": 0, "result": null},
       "message": "중간 위치를 계산합니다: mid = (0 + 0) // 2 = 0."
     },
     {
       "index": 2, "eventId": "compare-equal", "operation": "compare",
-      "lines": {"python": [5], "cpp": [6], "java": [6], "kotlin": [6], "rust": [6], "c": [5], "javascript": [5]},
+      "lines": {"python": [5], "cpp": [6], "java": [6], "kotlin": [6], "rust": [6], "c": [5], "javascript": [5], "go": [6], "csharp": [6]},
       "state": {"values": [7], "target": 7, "left": 0, "right": 0, "mid": 0, "result": null},
       "message": "values[0] = 7, target = 7: 두 값이 같습니다."
     },
     {
       "index": 3, "eventId": "found", "operation": "found",
-      "lines": {"python": [6], "cpp": [7], "java": [7], "kotlin": [7], "rust": [7], "c": [6], "javascript": [6]},
+      "lines": {"python": [6], "cpp": [7], "java": [7], "kotlin": [7], "rust": [7], "c": [6], "javascript": [6], "go": [7], "csharp": [7]},
       "state": {"values": [7], "target": 7, "left": 0, "right": 0, "mid": null, "result": 0},
       "message": "찾았습니다: values[0] = 7. result = 0."
     }

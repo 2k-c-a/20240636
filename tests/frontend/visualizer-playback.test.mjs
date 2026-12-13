@@ -459,7 +459,8 @@ test('모든 알고리즘·예제를 자동 재생으로 끝까지 볼 수 있�
             played += 1;
         }
     }
-    assert.equal(played, 36);
+    assert.equal(played, catalog.algorithms.reduce((sum, algorithm) => sum + algorithm.examples.length, 0));
+    assert.ok(played >= 64);
     assert.deepEqual(page.errors, []);
 });
 

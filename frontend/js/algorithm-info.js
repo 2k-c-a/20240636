@@ -8,6 +8,13 @@ const entries = {
     knapsack: { time: 'O(NW)', space: '현재 2차원 DP 표 O(NW)', symbols: 'N: 물건 수, W: 배낭 용량', reason: '각 물건과 각 용량의 조합을 계산하고, 선택·미선택 결과를 비교합니다. 0행·0열을 포함한 실제 표 크기는 (N+1)×(W+1)입니다.', caveat: 'W의 비트 수가 아니라 값에 비례하는 의사 다항 시간입니다. 한 물건은 최대 한 번 사용합니다. 1차원 최적화는 이 예제에 포함하지 않습니다.' },
     'topological-sort': { time: 'O(V + E)', space: '인접 리스트·큐·진입 차수·결과 O(V + E)', symbols: 'V: 노드 수, E: 선행 관계 수', reason: '각 노드는 큐에서 한 번 나오고 각 방향 간선은 한 번 처리됩니다.', caveat: '방향 사이클이 있으면 전체 순서를 만들 수 없습니다. starts[u]~starts[u+1]은 평탄화한 이웃 배열 edges에서 u의 이웃 범위입니다.' },
     'two-pointers': { time: 'O(n)', space: '배열 입력 제외 보조 공간 O(1)', symbols: 'n: 배열 원소 수', reason: '겹친 while문이어도 left와 right는 각각 최대 n번만 앞으로 움직입니다.', caveat: '양의 정수 배열의 연속 구간 합을 세는 예제입니다. 0·음수를 섞으면 이 이동 규칙으로 모든 구간을 셀 수 없어 입력에서 거부합니다.' },
+    'selection-sort': { time: '최선·평균·최악 모두 O(n²)', space: '보조 공간 O(1)', symbols: 'n: 배열 원소 수', reason: '매 회 남은 구간 전체를 훑어 최솟값을 찾으므로 비교는 항상 n(n−1)/2번입니다. 교환은 최대 n−1번으로 적습니다.', caveat: '같은 값의 원래 순서를 보장하지 않는 불안정 정렬입니다. 이미 정렬된 입력도 비교 횟수가 줄지 않습니다.' },
+    'insertion-sort': { time: '최선 O(n), 평균·최악 O(n²)', space: '보조 공간 O(1)', symbols: 'n: 배열 원소 수', reason: '이미 정렬된 입력은 값마다 한 번만 비교하고, 거꾸로 된 입력은 매번 앞쪽 전체를 한 칸씩 밉니다.', caveat: '같은 값은 밀지 않으므로 안정 정렬입니다. 거의 정렬된 작은 배열에서 실제로 빠르게 동작합니다.' },
+    'merge-sort': { time: '최선·평균·최악 모두 O(n log n)', space: 'temp 배열 O(n)', symbols: 'n: 배열 원소 수', reason: '구간 크기를 1, 2, 4, …로 두 배씩 늘리므로 단계가 약 log n번이고, 단계마다 n개를 한 번씩 옮깁니다.', caveat: '재귀 없는 상향식 구현입니다. 같은 값은 왼쪽을 먼저 가져와 안정 정렬입니다. 제자리 정렬이 아니어서 추가 메모리가 필요합니다.' },
+    'quick-sort': { time: '평균 O(n log n), 최악 O(n²)', space: '구간 스택 O(n) (이 구현의 최악)', symbols: 'n: 배열 원소 수', reason: '피벗이 구간을 고르게 나누면 깊이가 약 log n이고, 깊이마다 n번 비교합니다.', caveat: '피벗이 항상 마지막 값이라 이미 정렬된 입력에서 한쪽만 남아 O(n²)이 됩니다. 무작위·중앙값 피벗으로 완화합니다. 불안정 정렬입니다.' },
+    kruskal: { time: '이 구현 O(E² + E·V), 일반적 구현 O(E log E)', space: '간선 배열·parent O(V + E)', symbols: 'V: 노드 수, E: 간선 수', reason: '간선을 삽입 정렬(O(E²))로 정렬한 뒤, 간선마다 부모를 따라 루트를 찾습니다(이 구현은 랭크·경로 압축이 없어 최악 O(V)).', caveat: '실무에서는 O(E log E) 정렬과 경로 압축·랭크를 쓴 유니온 파인드로 O(E log E)가 됩니다. 연결되지 않은 그래프에서는 최소 신장 숲을 만듭니다.' },
+    lis: { time: 'O(n²)', space: 'dp·prev 배열 O(n)', symbols: 'n: 배열 원소 수', reason: '각 i마다 앞의 모든 j를 확인해 values[j] < values[i]인 경우 dp[j] + 1과 비교합니다.', caveat: '같은 값은 증가로 보지 않습니다(엄격한 증가). 이분 탐색을 쓰는 O(n log n) 방법도 있지만 이 예제는 표를 보기 쉬운 O(n²) DP입니다.' },
+    lcs: { time: 'O(nm)', space: 'DP 표 O(nm)', symbols: 'n: 첫 문자열 길이, m: 둘째 문자열 길이', reason: '표의 (n+1)×(m+1) 칸을 한 번씩 채우고, 각 칸은 대각선·위·왼쪽 칸만 봅니다.', caveat: '부분 수열은 연속하지 않아도 됩니다(부분 문자열과 다름). 길이가 같은 LCS가 여러 개일 수 있으며 화면은 그중 하나를 복원합니다.' },
 };
 export const ALGORITHM_INFO = Object.freeze(Object.fromEntries(Object.entries(entries).map(([id, value]) => [id, Object.freeze(value)])));
 export function algorithmInfo(bundle) {

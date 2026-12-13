@@ -1,4 +1,5 @@
 import { EXTRA_CODES, EXTRA_EVENT_LINES } from '../../../scripts/extra-language-traces.mjs';
+import { GO_CSHARP_CODES, GO_CSHARP_EVENT_LINES } from '../../../scripts/go-csharp-traces.mjs';
 // 테스트용 BFS trace 생성기. 계약 §4.1의 전이 규칙을 그대로 따라 "정답" trace를 만든다.
 // 이 파일은 테스트가 아니므로 node --test가 직접 실행하지 않는다.
 
@@ -94,6 +95,10 @@ export const EVENT_LINES_BY_LANGUAGE = {
 for (const language of ['java', 'kotlin', 'rust']) {
     BFS_CODE_LINES[language] = EXTRA_CODES[language].bfs.lines;
     EVENT_LINES_BY_LANGUAGE[language] = EXTRA_EVENT_LINES[language].bfs;
+}
+for (const language of ['go', 'csharp']) {
+    BFS_CODE_LINES[language] = GO_CSHARP_CODES[language].bfs.lines;
+    EVENT_LINES_BY_LANGUAGE[language] = GO_CSHARP_EVENT_LINES[language].bfs;
 }
 export const EVENT_LINES = EVENT_LINES_BY_LANGUAGE.python;
 

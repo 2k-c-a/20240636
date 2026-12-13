@@ -1,4 +1,126 @@
 :root { --ink:#18243b; --muted:#627086; --accent:#295de1; --accent-dark:#2049ae; --line:#e0e6ef; --surface:#f5f7fb; --focus-color:#295de1; }
+
+/* ===== 테마 변수 =====
+   첫 줄 :root는 리뉴얼 디자인의 기본 색이고, 아래 :root는 시각화·게시판·인증 화면(visualizer.css 등)이 쓰는 색이다.
+   라이트 값은 원래 화면 색 그대로이고, 다크 모드는 <html data-theme="dark">(theme.js가 정함)에서 같은 이름의 값을 덮어쓴다.
+   새 색 변수를 만들면 라이트(:root 두 곳 중 하나)와 다크 블록에 함께 추가한다(theme.test.mjs가 검사). */
+:root {
+    color-scheme: light;
+    --accent-fill: #295de1;
+    --accent-fill-hover: #2049ae;
+    --card: #fff;
+    --text: #333;
+    --soft-text: #555;
+    --accent-text: #24587e;
+    --surface-alt: #f5f9fc;
+    --tint: #e8f1f8;
+    --border-soft: #cfe0ee;
+    --heading: #2f6f9f;
+    --brand: #2f6f9f;
+    --brand-strong: #24587e;
+    --notice-bg: #fff8e1;
+    --error-text: #7a1212;
+    --error-bg: #fdecea;
+    --error-border: #c62828;
+    --ok-text: #1b4d1f;
+    --ok-bg: #e8f5e9;
+    --ok-border: #2e7d32;
+    --ok-strong: #1d7a3a;
+    --control-bg: #fff;
+    --control-text: #1f2933;
+    --control-border: #5b7f9a;
+    --control-disabled-bg: #eceff1;
+    --button-disabled-bg: #d1d5db;
+    /* 시각화(그래프·배열·표) */
+    --viz-canvas: #fff;
+    --viz-ink: #111827;
+    --viz-muted-ink: #4b5563;
+    --viz-empty-ink: #374151;
+    --viz-line: #6b7280;
+    --viz-active: #c2410c;
+    --viz-neighbor-ink: #9a3412;
+    --viz-discovered-fill: #e0f2fe;
+    --viz-discovered-line: #0369a1;
+    --viz-stacked-fill: #bfdbfe;
+    --viz-stacked-line: #1d4ed8;
+    --viz-current-fill: #fde68a;
+    --viz-current-line: #92400e;
+    --viz-processed-fill: #374151;
+    --viz-processed-line: #111827;
+    --viz-processed-ink: #fff;
+    --viz-processed-sub: #e5e7eb;
+    --viz-compare-fill: #dbeafe;
+    --viz-out-fill: #f3f4f6;
+    --viz-queue-end-bg: #f1f5f9;
+    --viz-queue-end-line: #cbd5e1;
+    --viz-cell-line: #456179;
+    --viz-edge: #526476;
+    --viz-node-line: #25435b;
+    --viz-done-fill: #d7e8f5;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    /* 리뉴얼 기본 색 */
+    --ink: #e3e8f0;
+    --muted: #a3afc0;
+    --accent: #8fb0ff;
+    --accent-dark: #a9c3ff;
+    --line: #2f3a48;
+    --surface: #10161d;
+    --focus-color: #9cc0ff;
+    --accent-fill: #3563d6;
+    --accent-fill-hover: #2a50b3;
+    --card: #1a222c;
+    /* 시각화·게시판·인증 화면 */
+    --text: #dde3ea;
+    --soft-text: #a7b3bf;
+    --accent-text: #9ccdf2;
+    --surface-alt: #212b37;
+    --tint: #22354a;
+    --border-soft: #34495e;
+    --heading: #8cc4ef;
+    --brand: #2b6595;
+    --brand-strong: #1f4d71;
+    --notice-bg: #3b3115;
+    --error-text: #ffb4ab;
+    --error-bg: #4a1f1c;
+    --error-border: #ef7b72;
+    --ok-text: #a8dcae;
+    --ok-bg: #1c3a21;
+    --ok-border: #6cc070;
+    --ok-strong: #7bd88f;
+    --control-bg: #111922;
+    --control-text: #e3e8ee;
+    --control-border: #6b8aa3;
+    --control-disabled-bg: #2a323c;
+    --button-disabled-bg: #3a4350;
+    --viz-canvas: #151c24;
+    --viz-ink: #e5e7eb;
+    --viz-muted-ink: #a3adb8;
+    --viz-empty-ink: #cbd5e1;
+    --viz-line: #9aa5b1;
+    --viz-active: #fb923c;
+    --viz-neighbor-ink: #fdba74;
+    --viz-discovered-fill: #0c3a55;
+    --viz-discovered-line: #38bdf8;
+    --viz-stacked-fill: #1e3a8a;
+    --viz-stacked-line: #7aa7ff;
+    --viz-current-fill: #6b4f00;
+    --viz-current-line: #fcd34d;
+    --viz-processed-fill: #cbd5e1;
+    --viz-processed-line: #f8fafc;
+    --viz-processed-ink: #111827;
+    --viz-processed-sub: #374151;
+    --viz-compare-fill: #1e3a8a;
+    --viz-out-fill: #2a313b;
+    --viz-queue-end-bg: #222c38;
+    --viz-queue-end-line: #475569;
+    --viz-cell-line: #7d9bb5;
+    --viz-edge: #9aa5b1;
+    --viz-node-line: #9fb7cc;
+    --viz-done-fill: #0c3a55;
+}
 * { box-sizing:border-box; }
 [hidden] { display:none !important; }
 html { scroll-behavior:smooth; scroll-padding-top:170px; }
@@ -55,8 +177,8 @@ p:last-child { margin-bottom:0; }
 .page-intro>p:not(.eyebrow),.page-heading p { color:var(--muted); }
 .page-heading { display:flex; align-items:center; justify-content:space-between; gap:24px; }
 .page-heading p { margin:0; }
-.button,button:not(.auth-menu-signout) { display:inline-flex; justify-content:center; align-items:center; gap:12px; padding:11px 20px; border:1px solid transparent; border-radius:8px; background:var(--accent); color:#fff; font-size:14px; font-weight:650; text-decoration:none; line-height:1.5; transition:background-color .15s,box-shadow .15s; }
-.button:hover,button:not(.auth-menu-signout):not(:disabled):hover { background:var(--accent-dark); }
+.button,button:not(.auth-menu-signout) { display:inline-flex; justify-content:center; align-items:center; gap:12px; padding:11px 20px; border:1px solid transparent; border-radius:8px; background:var(--accent-fill); color:#fff; font-size:14px; font-weight:650; text-decoration:none; line-height:1.5; transition:background-color .15s,box-shadow .15s; }
+.button:hover,button:not(.auth-menu-signout):not(:disabled):hover { background:var(--accent-fill-hover); }
 .button-secondary,button.button-secondary { color:var(--ink); background:white; border:1px solid #cdd6e4; }
 .button-secondary:hover,button.button-secondary:hover { color:var(--ink); background:#eef2f8; }
 button:disabled { opacity:.55; cursor:not-allowed; }
@@ -102,7 +224,7 @@ th { background:#f3f6fc; }
 .preview-graph { display:flex; align-items:center; justify-content:center; gap:16px; padding:28px 0 22px; }
 .graph-node { display:grid; place-items:center; width:47px; height:47px; border:1px solid #ccd7e9; border-radius:50%; font-size:16px; font-weight:700; }
 .graph-node.visited { background:#eff3f8; color:#8a97ab; }
-.graph-node.current { background:var(--accent); color:white; border-color:var(--accent); box-shadow:0 0 0 5px #edf2ff; }
+.graph-node.current { background:var(--accent-fill); color:white; border-color:var(--accent-fill); box-shadow:0 0 0 5px #edf2ff; }
 .graph-line { color:#a9bad4; }
 .preview-queue { display:flex; gap:8px; align-items:center; margin:0 22px; padding:12px; border:1px dashed #d6dfed; border-radius:7px; }
 .preview-queue>span:first-child { font-size:9px; letter-spacing:1px; color:#7c8da5; margin-right:4px; }
@@ -212,9 +334,63 @@ pre.code code {
 .practice-box { position:fixed; right:20px; bottom:20px; z-index:40; width:184px; padding:12px 14px 14px; background:#fff; border:1px solid var(--line); border-radius:12px; box-shadow:0 10px 30px rgba(24,36,59,.14); }
 .practice-box h2 { margin:0 0 8px; font-size:13px; font-weight:750; color:var(--ink); letter-spacing:-.2px; line-height:1.4; }
 .practice-box ul { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:0; padding:0; list-style:none; }
-.practice-box a { display:block; padding:6px 0; border-radius:7px; text-align:center; text-decoration:none; font-size:14px; font-weight:650; color:#fff; background:var(--accent); }
-.practice-box a:hover { background:var(--accent-dark); }
+.practice-box a { display:block; padding:6px 0; border-radius:7px; text-align:center; text-decoration:none; font-size:14px; font-weight:650; color:#fff; background:var(--accent-fill); }
+.practice-box a:hover { background:var(--accent-fill-hover); }
 @media (max-width:900px) {
   .practice-box { position:static; width:auto; max-width:1120px; margin:0 16px 32px; box-shadow:none; }
   .practice-box ul { grid-template-columns:repeat(4,1fr); }
 }
+
+/* ===== 테마 전환 버튼(머리글 오른쪽, 계정 영역 앞) ===== */
+.header-tools { display:flex; align-items:center; gap:14px; flex-shrink:0; }
+button.theme-toggle { gap:6px; padding:6px 12px; border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--ink); font-size:13px; font-weight:600; white-space:nowrap; }
+button.theme-toggle:not(:disabled):hover { background:var(--surface); color:var(--ink); }
+button.theme-toggle[aria-pressed="true"] { border-color:var(--accent); }
+@media(max-width:700px) { .header-tools { gap:9px; } button.theme-toggle { padding:5px 9px; font-size:12px; } }
+/* 좁은 화면에서는 아이콘만 보이고, 이름("다크 모드")은 화면 읽기 프로그램에 그대로 전달한다 */
+@media(max-width:520px) { button.theme-toggle { padding:5px 8px; } .theme-toggle-text { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; } }
+
+/* ===== 다크 모드: 리뉴얼 규칙에 직접 적힌 밝은 색을 덮어쓴다 =====
+   라이트 모드는 위 규칙 그대로이고, 여기서는 <html data-theme="dark">일 때만 바탕·테두리·글자 색을 바꾼다. */
+:root[data-theme="dark"] .skip-link { background:var(--accent-fill); }
+:root[data-theme="dark"] .site-header,
+:root[data-theme="dark"] .nav-submenu,
+:root[data-theme="dark"] section:not(.hero):not(.learning-section):not(.page-intro):not(.topic-section),
+:root[data-theme="dark"] .hero-preview,
+:root[data-theme="dark"] .feature-card,
+:root[data-theme="dark"] .site-footer,
+:root[data-theme="dark"] .practice-box { background:var(--card); }
+:root[data-theme="dark"] .nav-submenu,
+:root[data-theme="dark"] .practice-box { box-shadow:0 14px 34px #00000059; }
+:root[data-theme="dark"] .site-nav,
+:root[data-theme="dark"] .footer-copy { border-color:#26303c; }
+:root[data-theme="dark"] .account-avatar,
+:root[data-theme="dark"] .nav-submenu a:hover,
+:root[data-theme="dark"] .nav-submenu a:focus-visible,
+:root[data-theme="dark"] .preview-badge,
+:root[data-theme="dark"] .preview-queue b { background:#22324a; }
+:root[data-theme="dark"] .button-secondary,
+:root[data-theme="dark"] button.button-secondary { color:var(--ink); background:var(--card); border-color:#475566; }
+:root[data-theme="dark"] .button-secondary:hover,
+:root[data-theme="dark"] button.button-secondary:not(:disabled):hover { color:var(--ink); background:#243041; }
+:root[data-theme="dark"] .notice { background:#1c2a40; color:#c9d8f2; }
+:root[data-theme="dark"] form input,
+:root[data-theme="dark"] form textarea,
+:root[data-theme="dark"] form select,
+:root[data-theme="dark"] select { background:var(--control-bg); color:var(--ink); border-color:#475566; }
+:root[data-theme="dark"] form [aria-invalid=true] { border-color:var(--error-border); }
+:root[data-theme="dark"] th { background:var(--surface-alt); }
+:root[data-theme="dark"] .hero-preview { border-color:#34495e; box-shadow:0 20px 45px #00000040; }
+:root[data-theme="dark"] .preview-code { background:#151c24; }
+:root[data-theme="dark"] .preview-code p { color:#c9d8f2; }
+:root[data-theme="dark"] .preview-code .preview-active { background:#22324a; }
+:root[data-theme="dark"] .graph-node { border-color:#475566; }
+:root[data-theme="dark"] .graph-node.visited { background:#243041; }
+:root[data-theme="dark"] .graph-node.current { border-color:var(--accent-fill); box-shadow:0 0 0 5px #22324a; }
+:root[data-theme="dark"] .preview-queue { border-color:#34495e; }
+:root[data-theme="dark"] .topic-section { background:#1a2536; border-color:#2c3a4d; }
+:root[data-theme="dark"] .topic-tags a { background:var(--card); border-color:#34495e; color:#c9d8f2; }
+:root[data-theme="dark"] .map-fallback { background:var(--surface-alt); }
+:root[data-theme="dark"] code { background:#22324a; }
+:root[data-theme="dark"] pre.code code { background:none; }
+:root[data-theme="dark"] main a:not(.button):not([class]):visited { color:#c7b3f0; }

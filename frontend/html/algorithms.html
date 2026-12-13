@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>학습 목록 | 알고리즘 실행 시각화</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/theme.js"></script>
+    <link rel="stylesheet" href="../css/learning.css">
+    <link rel="icon" type="image/svg+xml" href="../img/favicon.svg?v=20261026-play">
+    <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png?v=20261026-play">
+    <link rel="icon" type="image/png" sizes="16x16" href="../img/favicon-16.png?v=20261026-play">
+    <link rel="apple-touch-icon" href="../img/apple-touch-icon.png?v=20261026-play">
+</head>
+<body>
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+    <header class="site-header">
+        <div class="header-row">
+            <a class="brand" href="index.html" aria-label="알고리즘 실행 시각화 홈"><img class="brand-mark" src="../img/favicon.svg?v=20261026-play" alt="" aria-hidden="true" width="42" height="42"><span class="brand-text">알고리즘 실행 시각화<span class="brand-caption">코드의 흐름을 이해하는 시간</span></span></a>
+            <div class="header-tools"><button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false"><span aria-hidden="true">◐</span><span class="theme-toggle-text">다크 모드</span></button><div class="account-area" data-auth-menu><a class="account-login" href="login.html">로그인</a><a class="account-signup" href="signup.html">회원가입</a></div></div>
+        </div>
+        <nav class="site-nav" aria-label="주 메뉴">
+            <ul class="nav-root">
+                <li><a href="index.html">홈</a></li>
+                <li><details class="nav-group"><summary>알고리즘 학습 <span aria-hidden="true">⌄</span></summary><ul class="nav-submenu"><li><a href="algorithms.html">학습 목록<span>분류별로 한눈에 보기 · 학습 진도</span></a></li><li><a href="visualizer.html">실행 시각화<span>16개 알고리즘 · 64개 예제</span></a></li><li><a href="info.html#guide">학습 가이드<span>한 단계씩 따라가는 방법</span></a></li></ul></details></li>
+                <li><details class="nav-group"><summary>커뮤니티 <span aria-hidden="true">⌄</span></summary><ul class="nav-submenu"><li><a href="board.html">질문 게시판<span>질문하고 함께 답하기</span></a></li><li><a href="write.html">게시글 작성<span>새 질문 남기기</span></a></li></ul></details></li>
+                <li><details class="nav-group"><summary>사이트 안내 <span aria-hidden="true">⌄</span></summary><ul class="nav-submenu"><li><a href="info.html">서비스 소개</a></li><li><a href="map.html">찾아오는 길 · 지도</a></li></ul></details></li>
+            </ul>
+            <a class="nav-start" href="visualizer.html">학습 시작하기 <span aria-hidden="true">↗</span></a>
+        </nav>
+    </header>
+
+    <main id="main" class="wide">
+        <section class="page-intro">
+            <p class="eyebrow">LEARNING MAP</p><h1>학습할 수 있는 알고리즘</h1>
+            <p>분류별로 정리한 알고리즘 목록입니다. 카드를 누르면 시각화 화면에서 그 알고리즘의 첫 예제가 열리고, 예제 목록에서 원하는 예제를 바로 고를 수도 있습니다.</p>
+        </section>
+        <section class="learning-overview">
+            <p class="learning-summary" id="learning-summary"></p>
+            <p id="learning-status" role="status">학습 목록을 불러오는 중입니다…</p>
+            <noscript><p class="notice">학습 목록은 JavaScript가 필요합니다. 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+            <div class="learning-progress-bar">
+                <p id="learning-progress-summary" role="status"></p>
+                <button type="button" id="learning-progress-reset" class="learning-progress-reset button-secondary" hidden>학습 기록 지우기</button>
+            </div>
+            <div class="learning-tools">
+                <label for="learning-search">알고리즘 검색</label>
+                <input type="search" id="learning-search" placeholder="예: 정렬, BFS, 최단" autocomplete="off" disabled>
+            </div>
+            <div class="learning-category-nav" role="navigation" aria-label="카테고리 바로가기">
+                <ul id="learning-category-nav"></ul>
+            </div>
+        </section>
+
+        <div id="learning-root"></div>
+        <p id="learning-empty" class="notice" hidden>검색어와 맞는 알고리즘이 없습니다.</p>
+    </main>
+
+    <footer class="site-footer"><div class="footer-inner"><div><strong>알고리즘 실행 시각화</strong><p>한 줄의 코드에서, 이해의 순간까지.</p></div><div class="footer-links"><a href="info.html">소개</a><a href="map.html">지도</a><a href="https://github.com/2k-c-a" target="_blank" rel="noopener">GitHub · SNS<span class="visually-hidden"> (새 창에서 열림)</span></a><a href="mailto:woohyeuk11@gmail.com">이메일</a></div><p class="footer-copy">© 2026 알고리즘 실행 시각화</p></div></footer>
+    <script type="module" src="../js/site.js"></script>
+    <script type="module" src="../js/algorithms-page.js"></script>
+</body>
+</html>

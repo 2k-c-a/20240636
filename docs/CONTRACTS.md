@@ -21,7 +21,7 @@
 
 | 대상 | 허용 값 | 비고 |
 |---|---|---|
-| 언어 ID | `python`, `cpp`, `java`, `kotlin`, `rust`, `c`, `javascript` | 현재 지원 목록. 목표 순서: Python → C++ → Java → Kotlin → Rust → C → JavaScript; 일곱 언어 모두 구현 |
+| 언어 ID | `python`, `cpp`, `java`, `kotlin`, `rust`, `c`, `javascript`, `go`, `csharp` | 현재 지원 목록. 표시 순서: Python → C++ → Java → Kotlin → Rust → C → JavaScript → Go → C#; 아홉 언어 모두 구현 |
 | 알고리즘 ID | `bfs`, `dfs`, `binary-search`, `bubble-sort`, `union-find`, `dijkstra`, `knapsack`, `topological-sort`, `two-pointers` | 고정 목록. 게시글 `algorithm_id`도 같은 목록 + null |
 | 예제 ID | `^[a-z0-9]+(-[a-z0-9]+)*$`, 32자 이하 | 알고리즘 안에서 유일 |
 | 노드 ID | `^[A-Za-z0-9]{1,3}$` | 그래프 알고리즘 |
@@ -99,14 +99,14 @@ TraceStep {
 - 구조 오류가 있으면 전이 규칙은 검사하지 않는다(오류가 연쇄되는 것을 막기 위해서다). 구조를 고친 뒤 다시 검증하면 전이 오류가 나온다.
 - BFS 규칙은 §4.1의 표를 그대로 구현한다. 표에 더해 상태 불변식(`queue`·`processed`·`current`는 발견한 노드, `queue`와 `processed`는 겹치지 않음, `neighbor`는 `current`의 이웃)과, 이웃 검사 뒤의 다음 operation 제약(미발견 이웃 → `discover`, 발견한 이웃 → `check-neighbor` 또는 `process`, `discover` → `enqueue`, `process` → 큐가 남으면 `dequeue`·비면 `finish`)을 검사한다. 전이 규칙은 "어떤 operation이 나타났을 때" 적용되므로, 아무 operation도 하지 않은 trace(`initial → finish` 등)를 막기 위해 **step 1은 반드시 시작 노드의 `discover`**여야 한다(§4.1). 그리고 마지막 방어선으로 입력에서 BFS를 직접 계산해 최종 `discovered`·`processed`와 비교한다. 규칙에 빈틈이 있어도 결과가 BFS와 다른 trace는 통과하지 못한다. 두 검사는 각각 테스트로 고정되어 있다.
 
-### 예시 (BFS, Python·C++·Java·Kotlin·Rust·C·JavaScript 등록, 앞 7개 step만 발췌)
+### 예시 (BFS, Python·C++·Java·Kotlin·Rust·C·JavaScript·Go·C# 등록, 앞 7개 step만 발췌)
 
 실제 bundle은 종료 step까지 있어야 한다. 줄 번호는 아래 `codes`의 줄에 맞춘 것이며, 같은 operation(`eventId`)은 언어마다 다른 줄 번호를 가리킬 수 있다(§3의 R5는 같은 언어 안에서의 일관성을 요구한다). 실제 파일은 `frontend/js/data/bfs/diamond.json`이고 테스트가 이 발췌와 앞 7개 step이 같은지 확인한다.
 
 ```json
 {
   "schemaVersion": 1,
-  "contentVersion": "bfs-diamond-v4",
+  "contentVersion": "bfs-diamond-v5",
   "algorithmId": "bfs",
   "exampleId": "diamond",
   "input": {
@@ -287,6 +287,51 @@ TraceStep {
         "}"
       ],
       "notes": "visited는 Set이며 trace의 discovered와 대응합니다. queue는 배열이고 shift()를 쓰지 않습니다. 대신 head 인덱스가 맨 앞 원소를 가리키며 queue[head++]로 읽고 head만 늘리므로 꺼낼 때 원소를 옮기지 않습니다. 꺼낸 원소도 배열에 남으므로 화면의 큐는 queue 전체가 아니라 head부터 끝까지입니다. processed는 학습용 보조 상태라서 코드에 변수가 없으며, for…of 반복이 끝나는 지점(7번 줄)에서 처리 완료로 표시합니다."
+    },
+    "go": {
+      "lines": [
+        "package main",
+        "func bfs(graph [][]int, start int) {",
+        "    visited := make([]bool, len(graph))",
+        "    visited[start] = true",
+        "    queue := []int{start}",
+        "    head := 0",
+        "    for head < len(queue) {",
+        "        node := queue[head]",
+        "        head++",
+        "        for _, nxt := range graph[node] {",
+        "            if !visited[nxt] {",
+        "                visited[nxt] = true",
+        "                queue = append(queue, nxt)",
+        "            }",
+        "        }",
+        "    }",
+        "}"
+      ],
+      "notes": "노드 A, B, C, …는 입력 순서의 정수 인덱스 0, 1, 2, …로 나타냅니다. 인접 리스트의 이웃 순서대로 방문합니다. processed와 호출 스택은 학습용 표시입니다. 슬라이스 queue와 맨 앞을 가리키는 head로 큐를 표현합니다. 꺼낼 때 원소를 지우지 않고 head만 옮겨 O(1)입니다."
+    },
+    "csharp": {
+      "lines": [
+        "using System.Collections.Generic;",
+        "static class Algorithm {",
+        "    public static void Bfs(int[][] graph, int start) {",
+        "        bool[] visited = new bool[graph.Length];",
+        "        visited[start] = true;",
+        "        var queue = new Queue<int>();",
+        "        queue.Enqueue(start);",
+        "        while (queue.Count > 0) {",
+        "            int node = queue.Dequeue();",
+        "            foreach (int nxt in graph[node]) {",
+        "                if (!visited[nxt]) {",
+        "                    visited[nxt] = true;",
+        "                    queue.Enqueue(nxt);",
+        "                }",
+        "            }",
+        "        }",
+        "    }",
+        "}"
+      ],
+      "notes": "노드 A, B, C, …는 입력 순서의 정수 인덱스 0, 1, 2, …로 나타냅니다. 인접 리스트의 이웃 순서대로 방문합니다. processed와 호출 스택은 학습용 표시입니다. Queue<int>의 Enqueue·Dequeue로 큐의 뒤에 넣고 앞에서 꺼냅니다."
     }
   },
   "steps": [
@@ -301,7 +346,9 @@ TraceStep {
         "kotlin": [],
         "rust": [],
         "c": [],
-        "javascript": []
+        "javascript": [],
+        "go": [],
+        "csharp": []
       },
       "state": {
         "discovered": [],
@@ -342,6 +389,14 @@ TraceStep {
         ],
         "javascript": [
           2
+        ],
+        "go": [
+          3,
+          4
+        ],
+        "csharp": [
+          4,
+          5
         ]
       },
       "state": {
@@ -386,6 +441,14 @@ TraceStep {
         "javascript": [
           3,
           4
+        ],
+        "go": [
+          5,
+          6
+        ],
+        "csharp": [
+          6,
+          7
         ]
       },
       "state": {
@@ -433,6 +496,15 @@ TraceStep {
         "javascript": [
           5,
           6
+        ],
+        "go": [
+          7,
+          8,
+          9
+        ],
+        "csharp": [
+          8,
+          9
         ]
       },
       "state": {
@@ -479,6 +551,14 @@ TraceStep {
         "javascript": [
           7,
           8
+        ],
+        "go": [
+          10,
+          11
+        ],
+        "csharp": [
+          10,
+          11
         ]
       },
       "state": {
@@ -517,6 +597,12 @@ TraceStep {
         ],
         "javascript": [
           9
+        ],
+        "go": [
+          12
+        ],
+        "csharp": [
+          12
         ]
       },
       "state": {
@@ -556,6 +642,12 @@ TraceStep {
         ],
         "javascript": [
           10
+        ],
+        "go": [
+          13
+        ],
+        "csharp": [
+          13
         ]
       },
       "state": {

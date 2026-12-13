@@ -22,8 +22,8 @@ function walk(state, ...types) {
 test('처음 상태는 step 0이고 얼려 있다', () => {
     const state = createPlayerState(bundle, 'python');
     assert.deepEqual({ ...state }, {
-        algorithmId: 'bfs', exampleId: 'diamond', contentVersion: 'bfs-diamond-v4', languageId: 'python',
-        languages: ['python', 'cpp', 'java', 'kotlin', 'rust', 'c', 'javascript'], stepIndex: 0, lastStepIndex: 21, playing: false, speed: 1,
+        algorithmId: 'bfs', exampleId: 'diamond', contentVersion: 'bfs-diamond-v5', languageId: 'python',
+        languages: ['python', 'cpp', 'java', 'kotlin', 'rust', 'c', 'javascript', 'go', 'csharp'], stepIndex: 0, lastStepIndex: 21, playing: false, speed: 1,
     });
     assert.ok(Object.isFrozen(state));
     assert.ok(Object.isFrozen(state.languages), '고를 수 있는 언어 목록도 바꿀 수 없다');
@@ -232,13 +232,13 @@ test('resolveSelection: catalog에 있는 값은 그대로 쓰고 일반 객체�
 });
 
 test('resolveSelection: 없는 알고리즘·예제·언어는 기본값으로 바꾸고 한국어로 알린다', () => {
-    const algorithm = resolveSelection(catalog, params('algorithm=quick-sort'));
+    const algorithm = resolveSelection(catalog, params('algorithm=heap-sort'));
     assert.equal(algorithm.algorithmId, 'bfs');
     assert.equal(algorithm.notices.length, 1);
     // 제목이 어떤 글자로 끝나는지 알 수 없어 조사는 "을(를)"로 쓴다("BFS"는 "비에프에스"라서 "을"이 틀린다).
     assert.equal(
         algorithm.notices[0],
-        '주소에 지정한 알고리즘 “quick-sort”은(는) 사용할 수 없어 기본 알고리즘 “너비 우선 탐색 (BFS)”을(를) 보여 줍니다.',
+        '주소에 지정한 알고리즘 “heap-sort”은(는) 사용할 수 없어 기본 알고리즘 “너비 우선 탐색 (BFS)”을(를) 보여 줍니다.',
     );
 
     const example = resolveSelection(catalog, params('example=nope'));
@@ -429,8 +429,10 @@ test('languageOptions: 고를 수 있는 언어를 코드 목록 순서대로, �
         { id: 'rust', label: 'Rust', selected: false },
         { id: 'c', label: 'C', selected: false },
         { id: 'javascript', label: 'JavaScript', selected: false },
+        { id: 'go', label: 'Go', selected: false },
+        { id: 'csharp', label: 'C#', selected: false },
     ]);
-    assert.deepEqual(languageOptions(switchTo(at(3), 'c')).map((o) => [o.id, o.selected]), [['python', false], ['cpp', false], ['java', false], ['kotlin', false], ['rust', false], ['c', true], ['javascript', false]]);
+    assert.deepEqual(languageOptions(switchTo(at(3), 'c')).map((o) => [o.id, o.selected]), [['python', false], ['cpp', false], ['java', false], ['kotlin', false], ['rust', false], ['c', true], ['javascript', false], ['go', false], ['csharp', false]]);
     assert.deepEqual(languageOptions(createPlayerState(makeBfsBundle({ A: [] }, 'A'), 'python')).map((o) => o.id), ['python']);
 });
 

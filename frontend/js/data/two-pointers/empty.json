@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "two-pointers-empty-v1",
+  "contentVersion": "two-pointers-empty-v2",
   "algorithmId": "two-pointers",
   "exampleId": "empty",
   "input": {
@@ -200,18 +200,77 @@
         "console.log(count);"
       ],
       "notes": "JavaScript 배열을 사용하며 예제 값은 정확히 표현되는 작은 정수입니다. 현재 예제의 입력을 선언부에 담은 실행 가능한 프로그램입니다. 초기화 선언은 0단계에서 준비하고 강조 연산 뒤의 상태를 보여 줍니다. 인덱스는 0부터 시작하며 마지막 출력은 결과 확인용입니다."
+    },
+    "go": {
+      "lines": [
+        "package main",
+        "import \"fmt\"",
+        "var values = []int{",
+        "}",
+        "var n = 0",
+        "var target = 1",
+        "var left = 0",
+        "var right = 0",
+        "var sum = 0",
+        "var count = 0",
+        "func main() {",
+        "    for (right < n) {",
+        "        sum = (sum + values[right])",
+        "        right = (right + 1)",
+        "        for ((target < sum) && (left < right)) {",
+        "            sum = (sum - values[left])",
+        "            left = (left + 1)",
+        "        }",
+        "        if (sum == target) {",
+        "            count = (count + 1)",
+        "        }",
+        "    }",
+        "    fmt.Println(count)",
+        "}"
+      ],
+      "notes": "Go 슬라이스([]int)를 사용합니다. 변수는 패키지 수준에 선언하고 main에서 바꿉니다. Go에는 while이 없어 조건만 있는 for를 씁니다. 배열 결과는 [1 2 3] 모양으로 출력합니다. 현재 예제의 입력을 선언부에 담은 실행 가능한 프로그램입니다. 초기화 선언은 0단계에서 준비하고 강조 연산 뒤의 상태를 보여 줍니다. 인덱스는 0부터 시작하며 마지막 출력은 결과 확인용입니다."
+    },
+    "csharp": {
+      "lines": [
+        "using System;",
+        "public class Program {",
+        "    public static void Main() {",
+        "        int[] values = new int[] {",
+        "        };",
+        "        int n = 0;",
+        "        int target = 1;",
+        "        int left = 0;",
+        "        int right = 0;",
+        "        int sum = 0;",
+        "        int count = 0;",
+        "        while ((right < n)) {",
+        "            sum = (sum + values[right]);",
+        "            right = (right + 1);",
+        "            while (((target < sum) && (left < right))) {",
+        "                sum = (sum - values[left]);",
+        "                left = (left + 1);",
+        "            }",
+        "            if ((sum == target)) {",
+        "                count = (count + 1);",
+        "            }",
+        "        }",
+        "        Console.WriteLine(count);",
+        "    }",
+        "}"
+      ],
+      "notes": "C# int 배열을 사용합니다. 현재 예제의 입력을 선언부에 담은 실행 가능한 프로그램입니다. 초기화 선언은 0단계에서 준비하고 강조 연산 뒤의 상태를 보여 줍니다. 인덱스는 0부터 시작하며 마지막 출력은 결과 확인용입니다."
     }
   },
   "steps": [
     {
       "index": 0, "eventId": "initial", "operation": "initial",
-      "lines": {"python": [], "cpp": [], "java": [], "kotlin": [], "rust": [], "c": [], "javascript": []},
+      "lines": {"python": [], "cpp": [], "java": [], "kotlin": [], "rust": [], "c": [], "javascript": [], "go": [], "csharp": []},
       "state": {"vars": {"values": [], "n": 0, "target": 1, "left": 0, "right": 0, "sum": 0, "count": 0}},
       "message": "예제 데이터와 작업 배열을 준비한 실행 전 상태입니다. 코드의 초기화 선언은 별도 단계로 재생하지 않습니다."
     },
     {
       "index": 1, "eventId": "finish", "operation": "finish",
-      "lines": {"python": [17], "cpp": [23], "java": [22], "kotlin": [21], "rust": [21], "c": [23], "javascript": [20]},
+      "lines": {"python": [17], "cpp": [23], "java": [22], "kotlin": [21], "rust": [21], "c": [23], "javascript": [20], "go": [23], "csharp": [23]},
       "state": {"vars": {"values": [], "n": 0, "target": 1, "left": 0, "right": 0, "sum": 0, "count": 0}},
       "message": "모든 학습 연산을 마쳤습니다. 결과와 남은 상태를 확인하세요."
     }
