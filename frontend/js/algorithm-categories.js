@@ -24,20 +24,32 @@ const entries = [
     {
         id: 'shortest-path',
         title: '최단 경로',
-        description: '가중치가 있는 그래프에서 출발점으로부터 각 노드까지 가장 짧은 거리를 구합니다.',
-        algorithms: ['dijkstra'],
+        description: '가중치가 있는 그래프나 격자에서 가장 짧은 거리를 구합니다. 음수 간선, 모든 쌍, 목표 방향 탐색처럼 조건에 따라 방법이 달라집니다.',
+        algorithms: ['dijkstra', 'bellman-ford', 'floyd-warshall', 'a-star'],
     },
     {
         id: 'graph-applications',
         title: '그래프 응용',
         description: '작업 순서 정하기, 집합 합치기, 최소 비용으로 모두 연결하기처럼 그래프 구조를 활용하는 문제입니다.',
-        algorithms: ['topological-sort', 'union-find', 'kruskal'],
+        algorithms: ['topological-sort', 'topological-sort-dfs', 'union-find', 'kruskal', 'prim'],
     },
     {
         id: 'dynamic-programming',
         title: '동적 계획법 (DP)',
         description: '작은 문제의 답을 표에 저장해 두고 큰 문제의 답을 만들어 가는 방법입니다.',
         algorithms: ['knapsack', 'lis', 'lcs'],
+    },
+    {
+        id: 'strings-math',
+        title: '문자열과 수학',
+        description: '문자열에서 패턴을 빠르게 찾거나, 수의 성질을 이용해 계산을 크게 줄이는 방법입니다.',
+        algorithms: ['kmp', 'euclid'],
+    },
+    {
+        id: 'data-structures',
+        title: '자료구조',
+        description: '값을 미리 정리해 두어 바꾸기와 묻기를 모두 빠르게 처리하는 구조입니다.',
+        algorithms: ['segment-tree'],
     },
 ];
 

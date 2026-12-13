@@ -1,0 +1,305 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "euclid-fibonacci-v2",
+  "algorithmId": "euclid",
+  "exampleId": "fibonacci",
+  "input": {
+    "a": 89,
+    "b": 55
+  },
+  "codes": {
+    "python": {
+      "lines": [
+        "a = 89",
+        "b = 55",
+        "r = 0",
+        "count = 0",
+        "while (b != 0):",
+        "    count = (count + 1)",
+        "    r = (a % b)",
+        "    a = b",
+        "    b = r",
+        "print(a)"
+      ],
+      "notes": "Python 리스트를 사용합니다. 현재 예제의 입력을 선언부에 담은 실행 가능한 프로그램입니다. 초기화 선언은 0단계에서 준비하고 강조 연산 뒤의 상태를 보여 줍니다. 인덱스는 0부터 시작하며 마지막 출력은 결과 확인용입니다. 나머지 연산자 %만 사용합니다. b가 0이 되면 반복을 멈추고 a가 최대공약수입니다."
+    },
+    "cpp": {
+      "lines": [
+        "#include <iostream>",
+        "int main() {",
+        "    int a = 89;",
+        "    int b = 55;",
+        "    int r = 0;",
+        "    int count = 0;",
+        "    while ((b != 0)) {",
+        "        count = (count + 1);",
+        "        r = (a % b);",
+        "        a = b;",
+        "        b = r;",
+        "    }",
+        "    std::cout << a;",
+        "    std::cout << \"\\n\";",
+        "    return 0;",
+        "}"
+      ],
+      "notes": "C++ 고정 길이 배열을 사용합니다. 현재 예제의 입력을 선언부에 담은 실행 가능한 프로그램입니다. 초기화 선언은 0단계에서 준비하고 강조 연산 뒤의 상태를 보여 줍니다. 인덱스는 0부터 시작하며 마지막 출력은 결과 확인용입니다. 나머지 연산자 %만 사용합니다. b가 0이 되면 반복을 멈추고 a가 최대공약수입니다."
+    },
+    "java": {
+      "lines": [
+        "public class Main {",
+        "    public static void main(String[] args) {",
+        "        int a = 89;",
+        "        int b = 55;",
+        "        int r = 0;",
+        "        int count = 0;",
+        "        while ((b != 0)) {",
+        "            count = (count + 1);",
+        "            r = (a % b);",
+        "            a = b;",
+        "            b = r;",
+        "        }",
+        "        System.out.print(a);",
+        "        System.out.println();",
+        "    }",
+        "}"
+      ],
+      "notes": "Java int 배열을 사용합니다. 현재 예제의 입력을 선언부에 담은 실행 가능한 프로그램입니다. 초기화 선언은 0단계에서 준비하고 강조 연산 뒤의 상태를 보여 줍니다. 인덱스는 0부터 시작하며 마지막 출력은 결과 확인용입니다. 나머지 연산자 %만 사용합니다. b가 0이 되면 반복을 멈추고 a가 최대공약수입니다."
+    },
+    "kotlin": {
+      "lines": [
+        "fun main() {",
+        "    var a = 89",
+        "    var b = 55",
+        "    var r = 0",
+        "    var count = 0",
+        "    while ((b != 0)) {",
+        "        count = (count + 1)",
+        "        r = (a % b)",
+        "        a = b",
+        "        b = r",
+        "    }",
+        "    println(a)",
+        "}"
+      ],
+      "notes": "Kotlin IntArray를 사용합니다. 현재 예제의 입력을 선언부에 담은 실행 가능한 프로그램입니다. 초기화 선언은 0단계에서 준비하고 강조 연산 뒤의 상태를 보여 줍니다. 인덱스는 0부터 시작하며 마지막 출력은 결과 확인용입니다. 나머지 연산자 %만 사용합니다. b가 0이 되면 반복을 멈추고 a가 최대공약수입니다."
+    },
+    "rust": {
+      "lines": [
+        "fn main() {",
+        "    let mut a: i32 = 89;",
+        "    let mut b: i32 = 55;",
+        "    let mut r: i32 = 0;",
+        "    let mut count: i32 = 0;",
+        "    while (b != 0) {",
+        "        count = (count + 1);",
+        "        r = (a % b);",
+        "        a = b;",
+        "        b = r;",
+        "    }",
+        "    println!(\"{}\", a);",
+        "}"
+      ],
+      "notes": "Rust Vec<i32>를 사용하며 배열 인덱스를 usize로 바꿉니다. 현재 예제의 입력을 선언부에 담은 실행 가능한 프로그램입니다. 초기화 선언은 0단계에서 준비하고 강조 연산 뒤의 상태를 보여 줍니다. 인덱스는 0부터 시작하며 마지막 출력은 결과 확인용입니다. 나머지 연산자 %만 사용합니다. b가 0이 되면 반복을 멈추고 a가 최대공약수입니다."
+    },
+    "c": {
+      "lines": [
+        "#include <stdio.h>",
+        "int main(void) {",
+        "    int a = 89;",
+        "    int b = 55;",
+        "    int r = 0;",
+        "    int count = 0;",
+        "    while ((b != 0)) {",
+        "        count = (count + 1);",
+        "        r = (a % b);",
+        "        a = b;",
+        "        b = r;",
+        "    }",
+        "    printf(\"%d\", a);",
+        "    printf(\"\\n\");",
+        "    return 0;",
+        "}"
+      ],
+      "notes": "C 고정 길이 배열을 사용합니다. 빈 배열은 자리 한 칸을 확보하되 논리적 길이는 0입니다. 현재 예제의 입력을 선언부에 담은 실행 가능한 프로그램입니다. 초기화 선언은 0단계에서 준비하고 강조 연산 뒤의 상태를 보여 줍니다. 인덱스는 0부터 시작하며 마지막 출력은 결과 확인용입니다. 나머지 연산자 %만 사용합니다. b가 0이 되면 반복을 멈추고 a가 최대공약수입니다."
+    },
+    "javascript": {
+      "lines": [
+        "let a = 89;",
+        "let b = 55;",
+        "let r = 0;",
+        "let count = 0;",
+        "while ((b != 0)) {",
+        "    count = (count + 1);",
+        "    r = (a % b);",
+        "    a = b;",
+        "    b = r;",
+        "}",
+        "console.log(a);"
+      ],
+      "notes": "JavaScript 배열을 사용하며 예제 값은 정확히 표현되는 작은 정수입니다. 현재 예제의 입력을 선언부에 담은 실행 가능한 프로그램입니다. 초기화 선언은 0단계에서 준비하고 강조 연산 뒤의 상태를 보여 줍니다. 인덱스는 0부터 시작하며 마지막 출력은 결과 확인용입니다. 나머지 연산자 %만 사용합니다. b가 0이 되면 반복을 멈추고 a가 최대공약수입니다."
+    },
+    "go": {
+      "lines": [
+        "package main",
+        "import \"fmt\"",
+        "var a = 89",
+        "var b = 55",
+        "var r = 0",
+        "var count = 0",
+        "func main() {",
+        "    for (b != 0) {",
+        "        count = (count + 1)",
+        "        r = (a % b)",
+        "        a = b",
+        "        b = r",
+        "    }",
+        "    fmt.Println(a)",
+        "}"
+      ],
+      "notes": "Go 슬라이스([]int)를 사용합니다. 변수는 패키지 수준에 선언하고 main에서 바꿉니다. Go에는 while이 없어 조건만 있는 for를 씁니다. 배열 결과는 [1 2 3] 모양으로 출력합니다. 현재 예제의 입력을 선언부에 담은 실행 가능한 프로그램입니다. 초기화 선언은 0단계에서 준비하고 강조 연산 뒤의 상태를 보여 줍니다. 인덱스는 0부터 시작하며 마지막 출력은 결과 확인용입니다. 나머지 연산자 %만 사용합니다. b가 0이 되면 반복을 멈추고 a가 최대공약수입니다."
+    },
+    "csharp": {
+      "lines": [
+        "using System;",
+        "public class Program {",
+        "    public static void Main() {",
+        "        int a = 89;",
+        "        int b = 55;",
+        "        int r = 0;",
+        "        int count = 0;",
+        "        while ((b != 0)) {",
+        "            count = (count + 1);",
+        "            r = (a % b);",
+        "            a = b;",
+        "            b = r;",
+        "        }",
+        "        Console.WriteLine(a);",
+        "    }",
+        "}"
+      ],
+      "notes": "C# int 배열을 사용합니다. 현재 예제의 입력을 선언부에 담은 실행 가능한 프로그램입니다. 초기화 선언은 0단계에서 준비하고 강조 연산 뒤의 상태를 보여 줍니다. 인덱스는 0부터 시작하며 마지막 출력은 결과 확인용입니다. 나머지 연산자 %만 사용합니다. b가 0이 되면 반복을 멈추고 a가 최대공약수입니다."
+    }
+  },
+  "steps": [
+    {
+      "index": 0, "eventId": "initial", "operation": "initial",
+      "lines": {"python": [], "cpp": [], "java": [], "kotlin": [], "rust": [], "c": [], "javascript": [], "go": [], "csharp": []},
+      "state": {"vars": {"a": 89, "b": 55, "r": 0, "count": 0}},
+      "message": "예제 데이터와 작업 배열을 준비한 실행 전 상태입니다. 코드의 초기화 선언은 별도 단계로 재생하지 않습니다."
+    },
+    {
+      "index": 1, "eventId": "remainder", "operation": "remainder",
+      "lines": {"python": [7], "cpp": [9], "java": [9], "kotlin": [8], "rust": [8], "c": [9], "javascript": [7], "go": [10], "csharp": [10]},
+      "state": {"vars": {"a": 89, "b": 55, "r": 34, "count": 1}},
+      "message": "89를 55로 나눈 나머지는 34입니다."
+    },
+    {
+      "index": 2, "eventId": "shift", "operation": "shift",
+      "lines": {"python": [9], "cpp": [11], "java": [11], "kotlin": [10], "rust": [10], "c": [11], "javascript": [9], "go": [12], "csharp": [12]},
+      "state": {"vars": {"a": 55, "b": 34, "r": 34, "count": 1}},
+      "message": "gcd(a, b) = gcd(b, a mod b)이므로 두 수를 (55, 34)로 바꿉니다."
+    },
+    {
+      "index": 3, "eventId": "remainder", "operation": "remainder",
+      "lines": {"python": [7], "cpp": [9], "java": [9], "kotlin": [8], "rust": [8], "c": [9], "javascript": [7], "go": [10], "csharp": [10]},
+      "state": {"vars": {"a": 55, "b": 34, "r": 21, "count": 2}},
+      "message": "55를 34로 나눈 나머지는 21입니다."
+    },
+    {
+      "index": 4, "eventId": "shift", "operation": "shift",
+      "lines": {"python": [9], "cpp": [11], "java": [11], "kotlin": [10], "rust": [10], "c": [11], "javascript": [9], "go": [12], "csharp": [12]},
+      "state": {"vars": {"a": 34, "b": 21, "r": 21, "count": 2}},
+      "message": "gcd(a, b) = gcd(b, a mod b)이므로 두 수를 (34, 21)로 바꿉니다."
+    },
+    {
+      "index": 5, "eventId": "remainder", "operation": "remainder",
+      "lines": {"python": [7], "cpp": [9], "java": [9], "kotlin": [8], "rust": [8], "c": [9], "javascript": [7], "go": [10], "csharp": [10]},
+      "state": {"vars": {"a": 34, "b": 21, "r": 13, "count": 3}},
+      "message": "34를 21로 나눈 나머지는 13입니다."
+    },
+    {
+      "index": 6, "eventId": "shift", "operation": "shift",
+      "lines": {"python": [9], "cpp": [11], "java": [11], "kotlin": [10], "rust": [10], "c": [11], "javascript": [9], "go": [12], "csharp": [12]},
+      "state": {"vars": {"a": 21, "b": 13, "r": 13, "count": 3}},
+      "message": "gcd(a, b) = gcd(b, a mod b)이므로 두 수를 (21, 13)로 바꿉니다."
+    },
+    {
+      "index": 7, "eventId": "remainder", "operation": "remainder",
+      "lines": {"python": [7], "cpp": [9], "java": [9], "kotlin": [8], "rust": [8], "c": [9], "javascript": [7], "go": [10], "csharp": [10]},
+      "state": {"vars": {"a": 21, "b": 13, "r": 8, "count": 4}},
+      "message": "21를 13로 나눈 나머지는 8입니다."
+    },
+    {
+      "index": 8, "eventId": "shift", "operation": "shift",
+      "lines": {"python": [9], "cpp": [11], "java": [11], "kotlin": [10], "rust": [10], "c": [11], "javascript": [9], "go": [12], "csharp": [12]},
+      "state": {"vars": {"a": 13, "b": 8, "r": 8, "count": 4}},
+      "message": "gcd(a, b) = gcd(b, a mod b)이므로 두 수를 (13, 8)로 바꿉니다."
+    },
+    {
+      "index": 9, "eventId": "remainder", "operation": "remainder",
+      "lines": {"python": [7], "cpp": [9], "java": [9], "kotlin": [8], "rust": [8], "c": [9], "javascript": [7], "go": [10], "csharp": [10]},
+      "state": {"vars": {"a": 13, "b": 8, "r": 5, "count": 5}},
+      "message": "13를 8로 나눈 나머지는 5입니다."
+    },
+    {
+      "index": 10, "eventId": "shift", "operation": "shift",
+      "lines": {"python": [9], "cpp": [11], "java": [11], "kotlin": [10], "rust": [10], "c": [11], "javascript": [9], "go": [12], "csharp": [12]},
+      "state": {"vars": {"a": 8, "b": 5, "r": 5, "count": 5}},
+      "message": "gcd(a, b) = gcd(b, a mod b)이므로 두 수를 (8, 5)로 바꿉니다."
+    },
+    {
+      "index": 11, "eventId": "remainder", "operation": "remainder",
+      "lines": {"python": [7], "cpp": [9], "java": [9], "kotlin": [8], "rust": [8], "c": [9], "javascript": [7], "go": [10], "csharp": [10]},
+      "state": {"vars": {"a": 8, "b": 5, "r": 3, "count": 6}},
+      "message": "8를 5로 나눈 나머지는 3입니다."
+    },
+    {
+      "index": 12, "eventId": "shift", "operation": "shift",
+      "lines": {"python": [9], "cpp": [11], "java": [11], "kotlin": [10], "rust": [10], "c": [11], "javascript": [9], "go": [12], "csharp": [12]},
+      "state": {"vars": {"a": 5, "b": 3, "r": 3, "count": 6}},
+      "message": "gcd(a, b) = gcd(b, a mod b)이므로 두 수를 (5, 3)로 바꿉니다."
+    },
+    {
+      "index": 13, "eventId": "remainder", "operation": "remainder",
+      "lines": {"python": [7], "cpp": [9], "java": [9], "kotlin": [8], "rust": [8], "c": [9], "javascript": [7], "go": [10], "csharp": [10]},
+      "state": {"vars": {"a": 5, "b": 3, "r": 2, "count": 7}},
+      "message": "5를 3로 나눈 나머지는 2입니다."
+    },
+    {
+      "index": 14, "eventId": "shift", "operation": "shift",
+      "lines": {"python": [9], "cpp": [11], "java": [11], "kotlin": [10], "rust": [10], "c": [11], "javascript": [9], "go": [12], "csharp": [12]},
+      "state": {"vars": {"a": 3, "b": 2, "r": 2, "count": 7}},
+      "message": "gcd(a, b) = gcd(b, a mod b)이므로 두 수를 (3, 2)로 바꿉니다."
+    },
+    {
+      "index": 15, "eventId": "remainder", "operation": "remainder",
+      "lines": {"python": [7], "cpp": [9], "java": [9], "kotlin": [8], "rust": [8], "c": [9], "javascript": [7], "go": [10], "csharp": [10]},
+      "state": {"vars": {"a": 3, "b": 2, "r": 1, "count": 8}},
+      "message": "3를 2로 나눈 나머지는 1입니다."
+    },
+    {
+      "index": 16, "eventId": "shift", "operation": "shift",
+      "lines": {"python": [9], "cpp": [11], "java": [11], "kotlin": [10], "rust": [10], "c": [11], "javascript": [9], "go": [12], "csharp": [12]},
+      "state": {"vars": {"a": 2, "b": 1, "r": 1, "count": 8}},
+      "message": "gcd(a, b) = gcd(b, a mod b)이므로 두 수를 (2, 1)로 바꿉니다."
+    },
+    {
+      "index": 17, "eventId": "remainder", "operation": "remainder",
+      "lines": {"python": [7], "cpp": [9], "java": [9], "kotlin": [8], "rust": [8], "c": [9], "javascript": [7], "go": [10], "csharp": [10]},
+      "state": {"vars": {"a": 2, "b": 1, "r": 0, "count": 9}},
+      "message": "2를 1로 나눈 나머지는 0입니다."
+    },
+    {
+      "index": 18, "eventId": "shift", "operation": "shift",
+      "lines": {"python": [9], "cpp": [11], "java": [11], "kotlin": [10], "rust": [10], "c": [11], "javascript": [9], "go": [12], "csharp": [12]},
+      "state": {"vars": {"a": 1, "b": 0, "r": 0, "count": 9}},
+      "message": "gcd(a, b) = gcd(b, a mod b)이므로 두 수를 (1, 0)로 바꿉니다. b가 0이 되어 a가 최대공약수입니다."
+    },
+    {
+      "index": 19, "eventId": "finish", "operation": "finish",
+      "lines": {"python": [10], "cpp": [13], "java": [13], "kotlin": [12], "rust": [12], "c": [13], "javascript": [11], "go": [14], "csharp": [14]},
+      "state": {"vars": {"a": 1, "b": 0, "r": 0, "count": 9}},
+      "message": "모든 학습 연산을 마쳤습니다. 결과와 남은 상태를 확인하세요."
+    }
+  ]
+}

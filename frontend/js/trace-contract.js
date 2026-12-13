@@ -52,6 +52,8 @@ export const INPUT_KEYS = Object.freeze({
     'union-find': Object.freeze(['n', 'operations']), dijkstra: Object.freeze(['n', 'edges', 'start']), knapsack: Object.freeze(['weights', 'values', 'capacity']), 'topological-sort': Object.freeze(['n', 'edges']), 'two-pointers': Object.freeze(['values', 'target']),
     'selection-sort': Object.freeze(['values']), 'insertion-sort': Object.freeze(['values']), 'merge-sort': Object.freeze(['values']), 'quick-sort': Object.freeze(['values']),
     kruskal: Object.freeze(['n', 'edges']), lis: Object.freeze(['values']), lcs: Object.freeze(['a', 'b']),
+    kmp: Object.freeze(['text', 'pattern']), euclid: Object.freeze(['a', 'b']), 'bellman-ford': Object.freeze(['n', 'edges', 'start']), 'floyd-warshall': Object.freeze(['n', 'edges']),
+    'a-star': Object.freeze(['rows', 'cols', 'walls', 'start', 'goal']), prim: Object.freeze(['n', 'edges']), 'topological-sort-dfs': Object.freeze(['n', 'edges']), 'segment-tree': Object.freeze(['values', 'operations']),
     bfs: Object.freeze(['directed', 'graph', 'start', 'layout']),
     dfs: Object.freeze(['directed', 'graph', 'start', 'layout']),
     'binary-search': Object.freeze(['values', 'target']),

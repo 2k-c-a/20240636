@@ -1,0 +1,772 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "floyd-warshall-basic-v2",
+  "algorithmId": "floyd-warshall",
+  "exampleId": "basic",
+  "input": {
+    "n": 4,
+    "edges": [[0, 1, 3], [0, 3, 7], [1, 0, 8], [1, 2, 2], [2, 0, 5], [2, 3, 1], [3, 0, 2]]
+  },
+  "codes": {
+    "python": {
+      "lines": [
+        "n = 4",
+        "dist = [",
+        "    0, 3, 1000000, 7, 8, 0, 2, 1000000, 5, 1000000, 0, 1,",
+        "    2, 1000000, 1000000, 0,",
+        "]",
+        "k = 0",
+        "i = 0",
+        "j = 0",
+        "candidate = 0",
+        "k = 0",
+        "while (k < n):",
+        "    i = 0",
+        "    while (i < n):",
+        "        j = 0",
+        "        while (j < n):",
+        "            if ((dist[((i * n) + k)] < 1000000) and (dist[((k * n) + j)] < 1000000)):",
+        "                candidate = (dist[((i * n) + k)] + dist[((k * n) + j)])",
+        "                if (candidate < dist[((i * n) + j)]):",
+        "                    dist[((i * n) + j)] = candidate",
+        "            j = (j + 1)",
+        "        i = (i + 1)",
+        "    k = (k + 1)",
+        "print(*dist)"
+      ],
+      "notes": "Python 리스트를 사용합니다. 현재 예제의 입력을 선언부에 담은 실행 가능한 프로그램입니다. 초기화 선언은 0단계에서 준비하고 강조 연산 뒤의 상태를 보여 줍니다. 인덱스는 0부터 시작하며 마지막 출력은 결과 확인용입니다. dist[i*n+j]가 i에서 j까지의 거리이며 1000000은 ∞ 표시용 상한입니다. 음수 간선은 되지만 음수 사이클이 있는 입력은 받지 않습니다."
+    },
+    "cpp": {
+      "lines": [
+        "#include <iostream>",
+        "int main() {",
+        "    int n = 4;",
+        "    int dist[16] = {",
+        "        0, 3, 1000000, 7, 8, 0, 2, 1000000, 5, 1000000, 0, 1,",
+        "        2, 1000000, 1000000, 0,",
+        "    };",
+        "    int k = 0;",
+        "    int i = 0;",
+        "    int j = 0;",
+        "    int candidate = 0;",
+        "    k = 0;",
+        "    while ((k < n)) {",
+        "        i = 0;",
+        "        while ((i < n)) {",
+        "            j = 0;",
+        "            while ((j < n)) {",
+        "                if (((dist[((i * n) + k)] < 1000000) && (dist[((k * n) + j)] < 1000000))) {",
+        "                    candidate = (dist[((i * n) + k)] + dist[((k * n) + j)]);",
+        "                    if ((candidate < dist[((i * n) + j)])) {",
+        "                        dist[((i * n) + j)] = candidate;",
+        "                    }",
+        "                }",
+        "                j = (j + 1);",
+        "            }",
+        "            i = (i + 1);",
+        "        }",
+        "        k = (k + 1);",
+        "    }",
+        "    for (int j = 0; j < 16; j++) std::cout << dist[j] << \" \";",
+        "    std::cout << \"\\n\";",
+        "    return 0;",
+        "}"
+      ],
+      "notes": "C++ 고정 길이 배열을 사용합니다. 현재 예제의 입력을 선언부에 담은 실행 가능한 프로그램입니다. 초기화 선언은 0단계에서 준비하고 강조 연산 뒤의 상태를 보여 줍니다. 인덱스는 0부터 시작하며 마지막 출력은 결과 확인용입니다. dist[i*n+j]가 i에서 j까지의 거리이며 1000000은 ∞ 표시용 상한입니다. 음수 간선은 되지만 음수 사이클이 있는 입력은 받지 않습니다."
+    },
+    "java": {
+      "lines": [
+        "public class Main {",
+        "    public static void main(String[] args) {",
+        "        int n = 4;",
+        "        int[] dist = new int[] {",
+        "            0, 3, 1000000, 7, 8, 0, 2, 1000000, 5, 1000000, 0, 1,",
+        "            2, 1000000, 1000000, 0,",
+        "        };",
+        "        int k = 0;",
+        "        int i = 0;",
+        "        int j = 0;",
+        "        int candidate = 0;",
+        "        k = 0;",
+        "        while ((k < n)) {",
+        "            i = 0;",
+        "            while ((i < n)) {",
+        "                j = 0;",
+        "                while ((j < n)) {",
+        "                    if (((dist[((i * n) + k)] < 1000000) && (dist[((k * n) + j)] < 1000000))) {",
+        "                        candidate = (dist[((i * n) + k)] + dist[((k * n) + j)]);",
+        "                        if ((candidate < dist[((i * n) + j)])) {",
+        "                            dist[((i * n) + j)] = candidate;",
+        "                        }",
+        "                    }",
+        "                    j = (j + 1);",
+        "                }",
+        "                i = (i + 1);",
+        "            }",
+        "            k = (k + 1);",
+        "        }",
+        "        for (int outputValue : dist) System.out.print(outputValue + \" \");",
+        "        System.out.println();",
+        "    }",
+        "}"
+      ],
+      "notes": "Java int 배열을 사용합니다. 현재 예제의 입력을 선언부에 담은 실행 가능한 프로그램입니다. 초기화 선언은 0단계에서 준비하고 강조 연산 뒤의 상태를 보여 줍니다. 인덱스는 0부터 시작하며 마지막 출력은 결과 확인용입니다. dist[i*n+j]가 i에서 j까지의 거리이며 1000000은 ∞ 표시용 상한입니다. 음수 간선은 되지만 음수 사이클이 있는 입력은 받지 않습니다."
+    },
+    "kotlin": {
+      "lines": [
+        "fun main() {",
+        "    var n = 4",
+        "    val dist = intArrayOf(",
+        "        0, 3, 1000000, 7, 8, 0, 2, 1000000, 5, 1000000, 0, 1,",
+        "        2, 1000000, 1000000, 0,",
+        "    )",
+        "    var k = 0",
+        "    var i = 0",
+        "    var j = 0",
+        "    var candidate = 0",
+        "    k = 0",
+        "    while ((k < n)) {",
+        "        i = 0",
+        "        while ((i < n)) {",
+        "            j = 0",
+        "            while ((j < n)) {",
+        "                if (((dist[((i * n) + k)] < 1000000) && (dist[((k * n) + j)] < 1000000))) {",
+        "                    candidate = (dist[((i * n) + k)] + dist[((k * n) + j)])",
+        "                    if ((candidate < dist[((i * n) + j)])) {",
+        "                        dist[((i * n) + j)] = candidate",
+        "                    }",
+        "                }",
+        "                j = (j + 1)",
+        "            }",
+        "            i = (i + 1)",
+        "        }",
+        "        k = (k + 1)",
+        "    }",
+        "    println(dist.joinToString(\" \"))",
+        "}"
+      ],
+      "notes": "Kotlin IntArray를 사용합니다. 현재 예제의 입력을 선언부에 담은 실행 가능한 프로그램입니다. 초기화 선언은 0단계에서 준비하고 강조 연산 뒤의 상태를 보여 줍니다. 인덱스는 0부터 시작하며 마지막 출력은 결과 확인용입니다. dist[i*n+j]가 i에서 j까지의 거리이며 1000000은 ∞ 표시용 상한입니다. 음수 간선은 되지만 음수 사이클이 있는 입력은 받지 않습니다."
+    },
+    "rust": {
+      "lines": [
+        "fn main() {",
+        "    let mut n: i32 = 4;",
+        "    let mut dist: Vec<i32> = vec![",
+        "        0, 3, 1000000, 7, 8, 0, 2, 1000000, 5, 1000000, 0, 1,",
+        "        2, 1000000, 1000000, 0,",
+        "    ];",
+        "    let mut k: i32 = 0;",
+        "    let mut i: i32 = 0;",
+        "    let mut j: i32 = 0;",
+        "    let mut candidate: i32 = 0;",
+        "    k = 0;",
+        "    while (k < n) {",
+        "        i = 0;",
+        "        while (i < n) {",
+        "            j = 0;",
+        "            while (j < n) {",
+        "                if ((dist[(((i * n) + k)) as usize] < 1000000) && (dist[(((k * n) + j)) as usize] < 1000000)) {",
+        "                    candidate = (dist[(((i * n) + k)) as usize] + dist[(((k * n) + j)) as usize]);",
+        "                    if (candidate < dist[(((i * n) + j)) as usize]) {",
+        "                        dist[(((i * n) + j)) as usize] = candidate;",
+        "                    }",
+        "                }",
+        "                j = (j + 1);",
+        "            }",
+        "            i = (i + 1);",
+        "        }",
+        "        k = (k + 1);",
+        "    }",
+        "    println!(\"{}\", dist.iter().map(|x| x.to_string()).collect::<Vec<_>>().join(\" \"));",
+        "}"
+      ],
+      "notes": "Rust Vec<i32>를 사용하며 배열 인덱스를 usize로 바꿉니다. 현재 예제의 입력을 선언부에 담은 실행 가능한 프로그램입니다. 초기화 선언은 0단계에서 준비하고 강조 연산 뒤의 상태를 보여 줍니다. 인덱스는 0부터 시작하며 마지막 출력은 결과 확인용입니다. dist[i*n+j]가 i에서 j까지의 거리이며 1000000은 ∞ 표시용 상한입니다. 음수 간선은 되지만 음수 사이클이 있는 입력은 받지 않습니다."
+    },
+    "c": {
+      "lines": [
+        "#include <stdio.h>",
+        "int main(void) {",
+        "    int n = 4;",
+        "    int dist[16] = {",
+        "        0, 3, 1000000, 7, 8, 0, 2, 1000000, 5, 1000000, 0, 1,",
+        "        2, 1000000, 1000000, 0,",
+        "    };",
+        "    int k = 0;",
+        "    int i = 0;",
+        "    int j = 0;",
+        "    int candidate = 0;",
+        "    k = 0;",
+        "    while ((k < n)) {",
+        "        i = 0;",
+        "        while ((i < n)) {",
+        "            j = 0;",
+        "            while ((j < n)) {",
+        "                if (((dist[((i * n) + k)] < 1000000) && (dist[((k * n) + j)] < 1000000))) {",
+        "                    candidate = (dist[((i * n) + k)] + dist[((k * n) + j)]);",
+        "                    if ((candidate < dist[((i * n) + j)])) {",
+        "                        dist[((i * n) + j)] = candidate;",
+        "                    }",
+        "                }",
+        "                j = (j + 1);",
+        "            }",
+        "            i = (i + 1);",
+        "        }",
+        "        k = (k + 1);",
+        "    }",
+        "    for (int j = 0; j < 16; j++) printf(\"%d \", dist[j]);",
+        "    printf(\"\\n\");",
+        "    return 0;",
+        "}"
+      ],
+      "notes": "C 고정 길이 배열을 사용합니다. 빈 배열은 자리 한 칸을 확보하되 논리적 길이는 0입니다. 현재 예제의 입력을 선언부에 담은 실행 가능한 프로그램입니다. 초기화 선언은 0단계에서 준비하고 강조 연산 뒤의 상태를 보여 줍니다. 인덱스는 0부터 시작하며 마지막 출력은 결과 확인용입니다. dist[i*n+j]가 i에서 j까지의 거리이며 1000000은 ∞ 표시용 상한입니다. 음수 간선은 되지만 음수 사이클이 있는 입력은 받지 않습니다."
+    },
+    "javascript": {
+      "lines": [
+        "let n = 4;",
+        "let dist = [",
+        "    0, 3, 1000000, 7, 8, 0, 2, 1000000, 5, 1000000, 0, 1,",
+        "    2, 1000000, 1000000, 0,",
+        "];",
+        "let k = 0;",
+        "let i = 0;",
+        "let j = 0;",
+        "let candidate = 0;",
+        "k = 0;",
+        "while ((k < n)) {",
+        "    i = 0;",
+        "    while ((i < n)) {",
+        "        j = 0;",
+        "        while ((j < n)) {",
+        "            if (((dist[((i * n) + k)] < 1000000) && (dist[((k * n) + j)] < 1000000))) {",
+        "                candidate = (dist[((i * n) + k)] + dist[((k * n) + j)]);",
+        "                if ((candidate < dist[((i * n) + j)])) {",
+        "                    dist[((i * n) + j)] = candidate;",
+        "                }",
+        "            }",
+        "            j = (j + 1);",
+        "        }",
+        "        i = (i + 1);",
+        "    }",
+        "    k = (k + 1);",
+        "}",
+        "console.log(dist.join(' '));"
+      ],
+      "notes": "JavaScript 배열을 사용하며 예제 값은 정확히 표현되는 작은 정수입니다. 현재 예제의 입력을 선언부에 담은 실행 가능한 프로그램입니다. 초기화 선언은 0단계에서 준비하고 강조 연산 뒤의 상태를 보여 줍니다. 인덱스는 0부터 시작하며 마지막 출력은 결과 확인용입니다. dist[i*n+j]가 i에서 j까지의 거리이며 1000000은 ∞ 표시용 상한입니다. 음수 간선은 되지만 음수 사이클이 있는 입력은 받지 않습니다."
+    },
+    "go": {
+      "lines": [
+        "package main",
+        "import \"fmt\"",
+        "var n = 4",
+        "var dist = []int{",
+        "    0, 3, 1000000, 7, 8, 0, 2, 1000000, 5, 1000000, 0, 1,",
+        "    2, 1000000, 1000000, 0,",
+        "}",
+        "var k = 0",
+        "var i = 0",
+        "var j = 0",
+        "var candidate = 0",
+        "func main() {",
+        "    k = 0",
+        "    for (k < n) {",
+        "        i = 0",
+        "        for (i < n) {",
+        "            j = 0",
+        "            for (j < n) {",
+        "                if ((dist[((i * n) + k)] < 1000000) && (dist[((k * n) + j)] < 1000000)) {",
+        "                    candidate = (dist[((i * n) + k)] + dist[((k * n) + j)])",
+        "                    if (candidate < dist[((i * n) + j)]) {",
+        "                        dist[((i * n) + j)] = candidate",
+        "                    }",
+        "                }",
+        "                j = (j + 1)",
+        "            }",
+        "            i = (i + 1)",
+        "        }",
+        "        k = (k + 1)",
+        "    }",
+        "    fmt.Println(dist)",
+        "}"
+      ],
+      "notes": "Go 슬라이스([]int)를 사용합니다. 변수는 패키지 수준에 선언하고 main에서 바꿉니다. Go에는 while이 없어 조건만 있는 for를 씁니다. 배열 결과는 [1 2 3] 모양으로 출력합니다. 현재 예제의 입력을 선언부에 담은 실행 가능한 프로그램입니다. 초기화 선언은 0단계에서 준비하고 강조 연산 뒤의 상태를 보여 줍니다. 인덱스는 0부터 시작하며 마지막 출력은 결과 확인용입니다. dist[i*n+j]가 i에서 j까지의 거리이며 1000000은 ∞ 표시용 상한입니다. 음수 간선은 되지만 음수 사이클이 있는 입력은 받지 않습니다."
+    },
+    "csharp": {
+      "lines": [
+        "using System;",
+        "public class Program {",
+        "    public static void Main() {",
+        "        int n = 4;",
+        "        int[] dist = new int[] {",
+        "            0, 3, 1000000, 7, 8, 0, 2, 1000000, 5, 1000000, 0, 1,",
+        "            2, 1000000, 1000000, 0,",
+        "        };",
+        "        int k = 0;",
+        "        int i = 0;",
+        "        int j = 0;",
+        "        int candidate = 0;",
+        "        k = 0;",
+        "        while ((k < n)) {",
+        "            i = 0;",
+        "            while ((i < n)) {",
+        "                j = 0;",
+        "                while ((j < n)) {",
+        "                    if (((dist[((i * n) + k)] < 1000000) && (dist[((k * n) + j)] < 1000000))) {",
+        "                        candidate = (dist[((i * n) + k)] + dist[((k * n) + j)]);",
+        "                        if ((candidate < dist[((i * n) + j)])) {",
+        "                            dist[((i * n) + j)] = candidate;",
+        "                        }",
+        "                    }",
+        "                    j = (j + 1);",
+        "                }",
+        "                i = (i + 1);",
+        "            }",
+        "            k = (k + 1);",
+        "        }",
+        "        Console.WriteLine(string.Join(\" \", dist));",
+        "    }",
+        "}"
+      ],
+      "notes": "C# int 배열을 사용합니다. 현재 예제의 입력을 선언부에 담은 실행 가능한 프로그램입니다. 초기화 선언은 0단계에서 준비하고 강조 연산 뒤의 상태를 보여 줍니다. 인덱스는 0부터 시작하며 마지막 출력은 결과 확인용입니다. dist[i*n+j]가 i에서 j까지의 거리이며 1000000은 ∞ 표시용 상한입니다. 음수 간선은 되지만 음수 사이클이 있는 입력은 받지 않습니다."
+    }
+  },
+  "steps": [
+    {
+      "index": 0, "eventId": "initial", "operation": "initial",
+      "lines": {"python": [], "cpp": [], "java": [], "kotlin": [], "rust": [], "c": [], "javascript": [], "go": [], "csharp": []},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 1000000, 7, 8, 0, 2, 1000000, 5, 1000000, 0, 1, 2, 1000000, 1000000, 0], "k": 0, "i": 0, "j": 0, "candidate": 0}},
+      "message": "예제 데이터와 작업 배열을 준비한 실행 전 상태입니다. 코드의 초기화 선언은 별도 단계로 재생하지 않습니다."
+    },
+    {
+      "index": 1, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 1000000, 7, 8, 0, 2, 1000000, 5, 1000000, 0, 1, 2, 1000000, 1000000, 0], "k": 0, "i": 0, "j": 0, "candidate": 0}},
+      "message": "0 → 0 → 0: 0 + 0 = 0. 지금 아는 0 → 0 거리 0와 비교합니다."
+    },
+    {
+      "index": 2, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 1000000, 7, 8, 0, 2, 1000000, 5, 1000000, 0, 1, 2, 1000000, 1000000, 0], "k": 0, "i": 0, "j": 1, "candidate": 3}},
+      "message": "0 → 0 → 1: 0 + 3 = 3. 지금 아는 0 → 1 거리 3와 비교합니다."
+    },
+    {
+      "index": 3, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 1000000, 7, 8, 0, 2, 1000000, 5, 1000000, 0, 1, 2, 1000000, 1000000, 0], "k": 0, "i": 0, "j": 3, "candidate": 7}},
+      "message": "0 → 0 → 3: 0 + 7 = 7. 지금 아는 0 → 3 거리 7와 비교합니다."
+    },
+    {
+      "index": 4, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 1000000, 7, 8, 0, 2, 1000000, 5, 1000000, 0, 1, 2, 1000000, 1000000, 0], "k": 0, "i": 1, "j": 0, "candidate": 8}},
+      "message": "1 → 0 → 0: 8 + 0 = 8. 지금 아는 1 → 0 거리 8와 비교합니다."
+    },
+    {
+      "index": 5, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 1000000, 7, 8, 0, 2, 1000000, 5, 1000000, 0, 1, 2, 1000000, 1000000, 0], "k": 0, "i": 1, "j": 1, "candidate": 11}},
+      "message": "1 → 0 → 1: 8 + 3 = 11. 지금 아는 1 → 1 거리 0와 비교합니다."
+    },
+    {
+      "index": 6, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 1000000, 7, 8, 0, 2, 1000000, 5, 1000000, 0, 1, 2, 1000000, 1000000, 0], "k": 0, "i": 1, "j": 3, "candidate": 15}},
+      "message": "1 → 0 → 3: 8 + 7 = 15. 지금 아는 1 → 3 거리 ∞와 비교합니다."
+    },
+    {
+      "index": 7, "eventId": "update", "operation": "update",
+      "lines": {"python": [19], "cpp": [21], "java": [21], "kotlin": [20], "rust": [20], "c": [21], "javascript": [19], "go": [22], "csharp": [22]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 1000000, 7, 8, 0, 2, 15, 5, 1000000, 0, 1, 2, 1000000, 1000000, 0], "k": 0, "i": 1, "j": 3, "candidate": 15}},
+      "message": "0번을 거쳐 가는 편이 더 짧아 1 → 3 거리를 15로 바꿉니다."
+    },
+    {
+      "index": 8, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 1000000, 7, 8, 0, 2, 15, 5, 1000000, 0, 1, 2, 1000000, 1000000, 0], "k": 0, "i": 2, "j": 0, "candidate": 5}},
+      "message": "2 → 0 → 0: 5 + 0 = 5. 지금 아는 2 → 0 거리 5와 비교합니다."
+    },
+    {
+      "index": 9, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 1000000, 7, 8, 0, 2, 15, 5, 1000000, 0, 1, 2, 1000000, 1000000, 0], "k": 0, "i": 2, "j": 1, "candidate": 8}},
+      "message": "2 → 0 → 1: 5 + 3 = 8. 지금 아는 2 → 1 거리 ∞와 비교합니다."
+    },
+    {
+      "index": 10, "eventId": "update", "operation": "update",
+      "lines": {"python": [19], "cpp": [21], "java": [21], "kotlin": [20], "rust": [20], "c": [21], "javascript": [19], "go": [22], "csharp": [22]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 1000000, 7, 8, 0, 2, 15, 5, 8, 0, 1, 2, 1000000, 1000000, 0], "k": 0, "i": 2, "j": 1, "candidate": 8}},
+      "message": "0번을 거쳐 가는 편이 더 짧아 2 → 1 거리를 8로 바꿉니다."
+    },
+    {
+      "index": 11, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 1000000, 7, 8, 0, 2, 15, 5, 8, 0, 1, 2, 1000000, 1000000, 0], "k": 0, "i": 2, "j": 3, "candidate": 12}},
+      "message": "2 → 0 → 3: 5 + 7 = 12. 지금 아는 2 → 3 거리 1와 비교합니다."
+    },
+    {
+      "index": 12, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 1000000, 7, 8, 0, 2, 15, 5, 8, 0, 1, 2, 1000000, 1000000, 0], "k": 0, "i": 3, "j": 0, "candidate": 2}},
+      "message": "3 → 0 → 0: 2 + 0 = 2. 지금 아는 3 → 0 거리 2와 비교합니다."
+    },
+    {
+      "index": 13, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 1000000, 7, 8, 0, 2, 15, 5, 8, 0, 1, 2, 1000000, 1000000, 0], "k": 0, "i": 3, "j": 1, "candidate": 5}},
+      "message": "3 → 0 → 1: 2 + 3 = 5. 지금 아는 3 → 1 거리 ∞와 비교합니다."
+    },
+    {
+      "index": 14, "eventId": "update", "operation": "update",
+      "lines": {"python": [19], "cpp": [21], "java": [21], "kotlin": [20], "rust": [20], "c": [21], "javascript": [19], "go": [22], "csharp": [22]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 1000000, 7, 8, 0, 2, 15, 5, 8, 0, 1, 2, 5, 1000000, 0], "k": 0, "i": 3, "j": 1, "candidate": 5}},
+      "message": "0번을 거쳐 가는 편이 더 짧아 3 → 1 거리를 5로 바꿉니다."
+    },
+    {
+      "index": 15, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 1000000, 7, 8, 0, 2, 15, 5, 8, 0, 1, 2, 5, 1000000, 0], "k": 0, "i": 3, "j": 3, "candidate": 9}},
+      "message": "3 → 0 → 3: 2 + 7 = 9. 지금 아는 3 → 3 거리 0와 비교합니다."
+    },
+    {
+      "index": 16, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 1000000, 7, 8, 0, 2, 15, 5, 8, 0, 1, 2, 5, 1000000, 0], "k": 1, "i": 0, "j": 0, "candidate": 11}},
+      "message": "0 → 1 → 0: 3 + 8 = 11. 지금 아는 0 → 0 거리 0와 비교합니다."
+    },
+    {
+      "index": 17, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 1000000, 7, 8, 0, 2, 15, 5, 8, 0, 1, 2, 5, 1000000, 0], "k": 1, "i": 0, "j": 1, "candidate": 3}},
+      "message": "0 → 1 → 1: 3 + 0 = 3. 지금 아는 0 → 1 거리 3와 비교합니다."
+    },
+    {
+      "index": 18, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 1000000, 7, 8, 0, 2, 15, 5, 8, 0, 1, 2, 5, 1000000, 0], "k": 1, "i": 0, "j": 2, "candidate": 5}},
+      "message": "0 → 1 → 2: 3 + 2 = 5. 지금 아는 0 → 2 거리 ∞와 비교합니다."
+    },
+    {
+      "index": 19, "eventId": "update", "operation": "update",
+      "lines": {"python": [19], "cpp": [21], "java": [21], "kotlin": [20], "rust": [20], "c": [21], "javascript": [19], "go": [22], "csharp": [22]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 7, 8, 0, 2, 15, 5, 8, 0, 1, 2, 5, 1000000, 0], "k": 1, "i": 0, "j": 2, "candidate": 5}},
+      "message": "1번을 거쳐 가는 편이 더 짧아 0 → 2 거리를 5로 바꿉니다."
+    },
+    {
+      "index": 20, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 7, 8, 0, 2, 15, 5, 8, 0, 1, 2, 5, 1000000, 0], "k": 1, "i": 0, "j": 3, "candidate": 18}},
+      "message": "0 → 1 → 3: 3 + 15 = 18. 지금 아는 0 → 3 거리 7와 비교합니다."
+    },
+    {
+      "index": 21, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 7, 8, 0, 2, 15, 5, 8, 0, 1, 2, 5, 1000000, 0], "k": 1, "i": 1, "j": 0, "candidate": 8}},
+      "message": "1 → 1 → 0: 0 + 8 = 8. 지금 아는 1 → 0 거리 8와 비교합니다."
+    },
+    {
+      "index": 22, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 7, 8, 0, 2, 15, 5, 8, 0, 1, 2, 5, 1000000, 0], "k": 1, "i": 1, "j": 1, "candidate": 0}},
+      "message": "1 → 1 → 1: 0 + 0 = 0. 지금 아는 1 → 1 거리 0와 비교합니다."
+    },
+    {
+      "index": 23, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 7, 8, 0, 2, 15, 5, 8, 0, 1, 2, 5, 1000000, 0], "k": 1, "i": 1, "j": 2, "candidate": 2}},
+      "message": "1 → 1 → 2: 0 + 2 = 2. 지금 아는 1 → 2 거리 2와 비교합니다."
+    },
+    {
+      "index": 24, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 7, 8, 0, 2, 15, 5, 8, 0, 1, 2, 5, 1000000, 0], "k": 1, "i": 1, "j": 3, "candidate": 15}},
+      "message": "1 → 1 → 3: 0 + 15 = 15. 지금 아는 1 → 3 거리 15와 비교합니다."
+    },
+    {
+      "index": 25, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 7, 8, 0, 2, 15, 5, 8, 0, 1, 2, 5, 1000000, 0], "k": 1, "i": 2, "j": 0, "candidate": 16}},
+      "message": "2 → 1 → 0: 8 + 8 = 16. 지금 아는 2 → 0 거리 5와 비교합니다."
+    },
+    {
+      "index": 26, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 7, 8, 0, 2, 15, 5, 8, 0, 1, 2, 5, 1000000, 0], "k": 1, "i": 2, "j": 1, "candidate": 8}},
+      "message": "2 → 1 → 1: 8 + 0 = 8. 지금 아는 2 → 1 거리 8와 비교합니다."
+    },
+    {
+      "index": 27, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 7, 8, 0, 2, 15, 5, 8, 0, 1, 2, 5, 1000000, 0], "k": 1, "i": 2, "j": 2, "candidate": 10}},
+      "message": "2 → 1 → 2: 8 + 2 = 10. 지금 아는 2 → 2 거리 0와 비교합니다."
+    },
+    {
+      "index": 28, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 7, 8, 0, 2, 15, 5, 8, 0, 1, 2, 5, 1000000, 0], "k": 1, "i": 2, "j": 3, "candidate": 23}},
+      "message": "2 → 1 → 3: 8 + 15 = 23. 지금 아는 2 → 3 거리 1와 비교합니다."
+    },
+    {
+      "index": 29, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 7, 8, 0, 2, 15, 5, 8, 0, 1, 2, 5, 1000000, 0], "k": 1, "i": 3, "j": 0, "candidate": 13}},
+      "message": "3 → 1 → 0: 5 + 8 = 13. 지금 아는 3 → 0 거리 2와 비교합니다."
+    },
+    {
+      "index": 30, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 7, 8, 0, 2, 15, 5, 8, 0, 1, 2, 5, 1000000, 0], "k": 1, "i": 3, "j": 1, "candidate": 5}},
+      "message": "3 → 1 → 1: 5 + 0 = 5. 지금 아는 3 → 1 거리 5와 비교합니다."
+    },
+    {
+      "index": 31, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 7, 8, 0, 2, 15, 5, 8, 0, 1, 2, 5, 1000000, 0], "k": 1, "i": 3, "j": 2, "candidate": 7}},
+      "message": "3 → 1 → 2: 5 + 2 = 7. 지금 아는 3 → 2 거리 ∞와 비교합니다."
+    },
+    {
+      "index": 32, "eventId": "update", "operation": "update",
+      "lines": {"python": [19], "cpp": [21], "java": [21], "kotlin": [20], "rust": [20], "c": [21], "javascript": [19], "go": [22], "csharp": [22]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 7, 8, 0, 2, 15, 5, 8, 0, 1, 2, 5, 7, 0], "k": 1, "i": 3, "j": 2, "candidate": 7}},
+      "message": "1번을 거쳐 가는 편이 더 짧아 3 → 2 거리를 7로 바꿉니다."
+    },
+    {
+      "index": 33, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 7, 8, 0, 2, 15, 5, 8, 0, 1, 2, 5, 7, 0], "k": 1, "i": 3, "j": 3, "candidate": 20}},
+      "message": "3 → 1 → 3: 5 + 15 = 20. 지금 아는 3 → 3 거리 0와 비교합니다."
+    },
+    {
+      "index": 34, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 7, 8, 0, 2, 15, 5, 8, 0, 1, 2, 5, 7, 0], "k": 2, "i": 0, "j": 0, "candidate": 10}},
+      "message": "0 → 2 → 0: 5 + 5 = 10. 지금 아는 0 → 0 거리 0와 비교합니다."
+    },
+    {
+      "index": 35, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 7, 8, 0, 2, 15, 5, 8, 0, 1, 2, 5, 7, 0], "k": 2, "i": 0, "j": 1, "candidate": 13}},
+      "message": "0 → 2 → 1: 5 + 8 = 13. 지금 아는 0 → 1 거리 3와 비교합니다."
+    },
+    {
+      "index": 36, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 7, 8, 0, 2, 15, 5, 8, 0, 1, 2, 5, 7, 0], "k": 2, "i": 0, "j": 2, "candidate": 5}},
+      "message": "0 → 2 → 2: 5 + 0 = 5. 지금 아는 0 → 2 거리 5와 비교합니다."
+    },
+    {
+      "index": 37, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 7, 8, 0, 2, 15, 5, 8, 0, 1, 2, 5, 7, 0], "k": 2, "i": 0, "j": 3, "candidate": 6}},
+      "message": "0 → 2 → 3: 5 + 1 = 6. 지금 아는 0 → 3 거리 7와 비교합니다."
+    },
+    {
+      "index": 38, "eventId": "update", "operation": "update",
+      "lines": {"python": [19], "cpp": [21], "java": [21], "kotlin": [20], "rust": [20], "c": [21], "javascript": [19], "go": [22], "csharp": [22]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 6, 8, 0, 2, 15, 5, 8, 0, 1, 2, 5, 7, 0], "k": 2, "i": 0, "j": 3, "candidate": 6}},
+      "message": "2번을 거쳐 가는 편이 더 짧아 0 → 3 거리를 6로 바꿉니다."
+    },
+    {
+      "index": 39, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 6, 8, 0, 2, 15, 5, 8, 0, 1, 2, 5, 7, 0], "k": 2, "i": 1, "j": 0, "candidate": 7}},
+      "message": "1 → 2 → 0: 2 + 5 = 7. 지금 아는 1 → 0 거리 8와 비교합니다."
+    },
+    {
+      "index": 40, "eventId": "update", "operation": "update",
+      "lines": {"python": [19], "cpp": [21], "java": [21], "kotlin": [20], "rust": [20], "c": [21], "javascript": [19], "go": [22], "csharp": [22]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 6, 7, 0, 2, 15, 5, 8, 0, 1, 2, 5, 7, 0], "k": 2, "i": 1, "j": 0, "candidate": 7}},
+      "message": "2번을 거쳐 가는 편이 더 짧아 1 → 0 거리를 7로 바꿉니다."
+    },
+    {
+      "index": 41, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 6, 7, 0, 2, 15, 5, 8, 0, 1, 2, 5, 7, 0], "k": 2, "i": 1, "j": 1, "candidate": 10}},
+      "message": "1 → 2 → 1: 2 + 8 = 10. 지금 아는 1 → 1 거리 0와 비교합니다."
+    },
+    {
+      "index": 42, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 6, 7, 0, 2, 15, 5, 8, 0, 1, 2, 5, 7, 0], "k": 2, "i": 1, "j": 2, "candidate": 2}},
+      "message": "1 → 2 → 2: 2 + 0 = 2. 지금 아는 1 → 2 거리 2와 비교합니다."
+    },
+    {
+      "index": 43, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 6, 7, 0, 2, 15, 5, 8, 0, 1, 2, 5, 7, 0], "k": 2, "i": 1, "j": 3, "candidate": 3}},
+      "message": "1 → 2 → 3: 2 + 1 = 3. 지금 아는 1 → 3 거리 15와 비교합니다."
+    },
+    {
+      "index": 44, "eventId": "update", "operation": "update",
+      "lines": {"python": [19], "cpp": [21], "java": [21], "kotlin": [20], "rust": [20], "c": [21], "javascript": [19], "go": [22], "csharp": [22]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 6, 7, 0, 2, 3, 5, 8, 0, 1, 2, 5, 7, 0], "k": 2, "i": 1, "j": 3, "candidate": 3}},
+      "message": "2번을 거쳐 가는 편이 더 짧아 1 → 3 거리를 3로 바꿉니다."
+    },
+    {
+      "index": 45, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 6, 7, 0, 2, 3, 5, 8, 0, 1, 2, 5, 7, 0], "k": 2, "i": 2, "j": 0, "candidate": 5}},
+      "message": "2 → 2 → 0: 0 + 5 = 5. 지금 아는 2 → 0 거리 5와 비교합니다."
+    },
+    {
+      "index": 46, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 6, 7, 0, 2, 3, 5, 8, 0, 1, 2, 5, 7, 0], "k": 2, "i": 2, "j": 1, "candidate": 8}},
+      "message": "2 → 2 → 1: 0 + 8 = 8. 지금 아는 2 → 1 거리 8와 비교합니다."
+    },
+    {
+      "index": 47, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 6, 7, 0, 2, 3, 5, 8, 0, 1, 2, 5, 7, 0], "k": 2, "i": 2, "j": 2, "candidate": 0}},
+      "message": "2 → 2 → 2: 0 + 0 = 0. 지금 아는 2 → 2 거리 0와 비교합니다."
+    },
+    {
+      "index": 48, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 6, 7, 0, 2, 3, 5, 8, 0, 1, 2, 5, 7, 0], "k": 2, "i": 2, "j": 3, "candidate": 1}},
+      "message": "2 → 2 → 3: 0 + 1 = 1. 지금 아는 2 → 3 거리 1와 비교합니다."
+    },
+    {
+      "index": 49, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 6, 7, 0, 2, 3, 5, 8, 0, 1, 2, 5, 7, 0], "k": 2, "i": 3, "j": 0, "candidate": 12}},
+      "message": "3 → 2 → 0: 7 + 5 = 12. 지금 아는 3 → 0 거리 2와 비교합니다."
+    },
+    {
+      "index": 50, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 6, 7, 0, 2, 3, 5, 8, 0, 1, 2, 5, 7, 0], "k": 2, "i": 3, "j": 1, "candidate": 15}},
+      "message": "3 → 2 → 1: 7 + 8 = 15. 지금 아는 3 → 1 거리 5와 비교합니다."
+    },
+    {
+      "index": 51, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 6, 7, 0, 2, 3, 5, 8, 0, 1, 2, 5, 7, 0], "k": 2, "i": 3, "j": 2, "candidate": 7}},
+      "message": "3 → 2 → 2: 7 + 0 = 7. 지금 아는 3 → 2 거리 7와 비교합니다."
+    },
+    {
+      "index": 52, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 6, 7, 0, 2, 3, 5, 8, 0, 1, 2, 5, 7, 0], "k": 2, "i": 3, "j": 3, "candidate": 8}},
+      "message": "3 → 2 → 3: 7 + 1 = 8. 지금 아는 3 → 3 거리 0와 비교합니다."
+    },
+    {
+      "index": 53, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 6, 7, 0, 2, 3, 5, 8, 0, 1, 2, 5, 7, 0], "k": 3, "i": 0, "j": 0, "candidate": 8}},
+      "message": "0 → 3 → 0: 6 + 2 = 8. 지금 아는 0 → 0 거리 0와 비교합니다."
+    },
+    {
+      "index": 54, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 6, 7, 0, 2, 3, 5, 8, 0, 1, 2, 5, 7, 0], "k": 3, "i": 0, "j": 1, "candidate": 11}},
+      "message": "0 → 3 → 1: 6 + 5 = 11. 지금 아는 0 → 1 거리 3와 비교합니다."
+    },
+    {
+      "index": 55, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 6, 7, 0, 2, 3, 5, 8, 0, 1, 2, 5, 7, 0], "k": 3, "i": 0, "j": 2, "candidate": 13}},
+      "message": "0 → 3 → 2: 6 + 7 = 13. 지금 아는 0 → 2 거리 5와 비교합니다."
+    },
+    {
+      "index": 56, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 6, 7, 0, 2, 3, 5, 8, 0, 1, 2, 5, 7, 0], "k": 3, "i": 0, "j": 3, "candidate": 6}},
+      "message": "0 → 3 → 3: 6 + 0 = 6. 지금 아는 0 → 3 거리 6와 비교합니다."
+    },
+    {
+      "index": 57, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 6, 7, 0, 2, 3, 5, 8, 0, 1, 2, 5, 7, 0], "k": 3, "i": 1, "j": 0, "candidate": 5}},
+      "message": "1 → 3 → 0: 3 + 2 = 5. 지금 아는 1 → 0 거리 7와 비교합니다."
+    },
+    {
+      "index": 58, "eventId": "update", "operation": "update",
+      "lines": {"python": [19], "cpp": [21], "java": [21], "kotlin": [20], "rust": [20], "c": [21], "javascript": [19], "go": [22], "csharp": [22]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 6, 5, 0, 2, 3, 5, 8, 0, 1, 2, 5, 7, 0], "k": 3, "i": 1, "j": 0, "candidate": 5}},
+      "message": "3번을 거쳐 가는 편이 더 짧아 1 → 0 거리를 5로 바꿉니다."
+    },
+    {
+      "index": 59, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 6, 5, 0, 2, 3, 5, 8, 0, 1, 2, 5, 7, 0], "k": 3, "i": 1, "j": 1, "candidate": 8}},
+      "message": "1 → 3 → 1: 3 + 5 = 8. 지금 아는 1 → 1 거리 0와 비교합니다."
+    },
+    {
+      "index": 60, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 6, 5, 0, 2, 3, 5, 8, 0, 1, 2, 5, 7, 0], "k": 3, "i": 1, "j": 2, "candidate": 10}},
+      "message": "1 → 3 → 2: 3 + 7 = 10. 지금 아는 1 → 2 거리 2와 비교합니다."
+    },
+    {
+      "index": 61, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 6, 5, 0, 2, 3, 5, 8, 0, 1, 2, 5, 7, 0], "k": 3, "i": 1, "j": 3, "candidate": 3}},
+      "message": "1 → 3 → 3: 3 + 0 = 3. 지금 아는 1 → 3 거리 3와 비교합니다."
+    },
+    {
+      "index": 62, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 6, 5, 0, 2, 3, 5, 8, 0, 1, 2, 5, 7, 0], "k": 3, "i": 2, "j": 0, "candidate": 3}},
+      "message": "2 → 3 → 0: 1 + 2 = 3. 지금 아는 2 → 0 거리 5와 비교합니다."
+    },
+    {
+      "index": 63, "eventId": "update", "operation": "update",
+      "lines": {"python": [19], "cpp": [21], "java": [21], "kotlin": [20], "rust": [20], "c": [21], "javascript": [19], "go": [22], "csharp": [22]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 6, 5, 0, 2, 3, 3, 8, 0, 1, 2, 5, 7, 0], "k": 3, "i": 2, "j": 0, "candidate": 3}},
+      "message": "3번을 거쳐 가는 편이 더 짧아 2 → 0 거리를 3로 바꿉니다."
+    },
+    {
+      "index": 64, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 6, 5, 0, 2, 3, 3, 8, 0, 1, 2, 5, 7, 0], "k": 3, "i": 2, "j": 1, "candidate": 6}},
+      "message": "2 → 3 → 1: 1 + 5 = 6. 지금 아는 2 → 1 거리 8와 비교합니다."
+    },
+    {
+      "index": 65, "eventId": "update", "operation": "update",
+      "lines": {"python": [19], "cpp": [21], "java": [21], "kotlin": [20], "rust": [20], "c": [21], "javascript": [19], "go": [22], "csharp": [22]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 6, 5, 0, 2, 3, 3, 6, 0, 1, 2, 5, 7, 0], "k": 3, "i": 2, "j": 1, "candidate": 6}},
+      "message": "3번을 거쳐 가는 편이 더 짧아 2 → 1 거리를 6로 바꿉니다."
+    },
+    {
+      "index": 66, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 6, 5, 0, 2, 3, 3, 6, 0, 1, 2, 5, 7, 0], "k": 3, "i": 2, "j": 2, "candidate": 8}},
+      "message": "2 → 3 → 2: 1 + 7 = 8. 지금 아는 2 → 2 거리 0와 비교합니다."
+    },
+    {
+      "index": 67, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 6, 5, 0, 2, 3, 3, 6, 0, 1, 2, 5, 7, 0], "k": 3, "i": 2, "j": 3, "candidate": 1}},
+      "message": "2 → 3 → 3: 1 + 0 = 1. 지금 아는 2 → 3 거리 1와 비교합니다."
+    },
+    {
+      "index": 68, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 6, 5, 0, 2, 3, 3, 6, 0, 1, 2, 5, 7, 0], "k": 3, "i": 3, "j": 0, "candidate": 2}},
+      "message": "3 → 3 → 0: 0 + 2 = 2. 지금 아는 3 → 0 거리 2와 비교합니다."
+    },
+    {
+      "index": 69, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 6, 5, 0, 2, 3, 3, 6, 0, 1, 2, 5, 7, 0], "k": 3, "i": 3, "j": 1, "candidate": 5}},
+      "message": "3 → 3 → 1: 0 + 5 = 5. 지금 아는 3 → 1 거리 5와 비교합니다."
+    },
+    {
+      "index": 70, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 6, 5, 0, 2, 3, 3, 6, 0, 1, 2, 5, 7, 0], "k": 3, "i": 3, "j": 2, "candidate": 7}},
+      "message": "3 → 3 → 2: 0 + 7 = 7. 지금 아는 3 → 2 거리 7와 비교합니다."
+    },
+    {
+      "index": 71, "eventId": "candidate", "operation": "candidate",
+      "lines": {"python": [17], "cpp": [19], "java": [19], "kotlin": [18], "rust": [18], "c": [19], "javascript": [17], "go": [20], "csharp": [20]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 6, 5, 0, 2, 3, 3, 6, 0, 1, 2, 5, 7, 0], "k": 3, "i": 3, "j": 3, "candidate": 0}},
+      "message": "3 → 3 → 3: 0 + 0 = 0. 지금 아는 3 → 3 거리 0와 비교합니다."
+    },
+    {
+      "index": 72, "eventId": "finish", "operation": "finish",
+      "lines": {"python": [23], "cpp": [30], "java": [30], "kotlin": [29], "rust": [29], "c": [30], "javascript": [28], "go": [31], "csharp": [31]},
+      "state": {"vars": {"n": 4, "dist": [0, 3, 5, 6, 5, 0, 2, 3, 3, 6, 0, 1, 2, 5, 7, 0], "k": 4, "i": 4, "j": 4, "candidate": 0}},
+      "message": "모든 학습 연산을 마쳤습니다. 결과와 남은 상태를 확인하세요."
+    }
+  ]
+}

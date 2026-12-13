@@ -68,6 +68,73 @@ export function learningAnswer(id, input) {
         };
         return [length(0, 0)];
     }
+    if (id === 'kmp') {
+        // 모든 시작 위치에서 글자를 하나씩 비교한다(겹치는 일치 포함).
+        let count = 0;
+        for (let i = 0; i + input.pattern.length <= input.text.length; i++) if (input.text.slice(i, i + input.pattern.length) === input.pattern) count++;
+        return [count];
+    }
+    if (id === 'euclid') {
+        // 두 수를 모두 나누는 가장 큰 수를 직접 찾는다. gcd(x, 0) = x, gcd(0, 0) = 0.
+        if (input.a === 0 || input.b === 0) return [input.a + input.b];
+        for (let d = Math.min(input.a, input.b); ; d--) if (input.a % d === 0 && input.b % d === 0) return [d];
+    }
+    if (id === 'bellman-ford' || id === 'floyd-warshall') {
+        // 단순 경로를 모두 펼쳐 최단 거리를 구하고(노드 6개 이하), 음수 단순 사이클을 직접 찾는다.
+        const out = Array.from({ length: input.n }, () => []);
+        for (const [a, b, w] of input.edges) out[a].push([b, w]);
+        const simple = (source) => {
+            const best = Array(input.n).fill(Infinity), seen = new Set([source]);
+            best[source] = 0;
+            const walk = (u, total) => { best[u] = Math.min(best[u], total); for (const [v, w] of out[u]) if (!seen.has(v)) { seen.add(v); walk(v, total + w); seen.delete(v); } };
+            walk(source, 0);
+            return best;
+        };
+        const reach = (source) => { const seen = new Set([source]), stack = [source]; while (stack.length) for (const [v] of out[stack.pop()]) if (!seen.has(v)) { seen.add(v); stack.push(v); } return seen; };
+        if (id === 'floyd-warshall') return Array.from({ length: input.n }, (_, i) => simple(i).map(x => Number.isFinite(x) ? x : 1000000)).flat();
+        const onNegativeCycle = new Set();
+        for (let s = 0; s < input.n; s++) {
+            const path = [s], seen = new Set([s]);
+            const walk = (u, total) => { for (const [v, w] of out[u]) { if (v === s && total + w < 0) path.forEach(x => onNegativeCycle.add(x)); else if (!seen.has(v)) { seen.add(v); path.push(v); walk(v, total + w); path.pop(); seen.delete(v); } } };
+            walk(s, 0);
+        }
+        const fromStart = reach(input.start), minusInf = new Set();
+        for (const x of onNegativeCycle) if (fromStart.has(x)) for (const y of reach(x)) minusInf.add(y);
+        return simple(input.start).map((x, v) => minusInf.has(v) ? -1000000 : Number.isFinite(x) ? x : 1000000);
+    }
+    if (id === 'a-star') {
+        // 격자 BFS로 최단 이동 횟수를 구한다.
+        const wall = new Set(input.walls.map(([r, c]) => `${r},${c}`)), key = ([r, c]) => `${r},${c}`, dist = new Map([[key(input.start), 0]]), queue = [input.start];
+        while (queue.length) {
+            const [r, c] = queue.shift();
+            for (const [nr, nc] of [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]]) {
+                if (nr < 0 || nc < 0 || nr >= input.rows || nc >= input.cols || wall.has(`${nr},${nc}`) || dist.has(`${nr},${nc}`)) continue;
+                dist.set(`${nr},${nc}`, dist.get(key([r, c])) + 1); queue.push([nr, nc]);
+            }
+        }
+        return [dist.get(key(input.goal)) ?? -1];
+    }
+    if (id === 'prim') {
+        // 크루스칼(가중치 순 정렬 + 집합 합치기)로 최소 신장 숲의 가중치를 구한다.
+        const root = Array.from({ length: input.n }, (_, i) => i), find = (x) => (root[x] === x ? x : find(root[x]));
+        let total = 0;
+        for (const [a, b, w] of [...input.edges].sort((x, y) => x[2] - y[2])) { const ra = find(a), rb = find(b); if (ra !== rb) { root[rb] = ra; total += w; } }
+        return [total];
+    }
+    if (id === 'topological-sort-dfs') {
+        // 재귀 DFS: 작은 번호부터 시작하고 이웃은 입력 순서대로 본다. 끝난 순서를 뒤집으면 위상 순서다.
+        const state = Array(input.n).fill(0), finished = [];
+        let cycle = false;
+        const visit = (u) => { state[u] = 1; for (const [a, b] of input.edges) { if (cycle) return; if (a !== u) continue; if (state[b] === 1) cycle = true; else if (state[b] === 0) visit(b); } if (!cycle) { state[u] = 2; finished.push(u); } };
+        for (let s = 0; s < input.n && !cycle; s++) if (state[s] === 0) visit(s);
+        return cycle ? Array(input.n).fill(-1) : finished.reverse();
+    }
+    if (id === 'segment-tree') {
+        // 배열을 직접 바꾸고 구간을 직접 더한다.
+        const values = [...input.values], answers = [];
+        for (const [kind, a, b] of input.operations) { if (kind === 0) values[a] = b; else answers.push(values.slice(a, b + 1).reduce((x, y) => x + y, 0)); }
+        return answers;
+    }
     // 위상 정렬 정답은 여러 개일 수 있다. FIFO·작은 시작 노드 우선 정책의 결과를 별도로 계산한다.
     const remaining = new Set(Array.from({ length: input.n }, (_, i) => i)), ready = [], order = [];
     const enqueueReady = (candidates = [...remaining]) => { for (const v of candidates) if (!ready.includes(v) && input.edges.every(([a,b]) => b !== v || !remaining.has(a))) ready.push(v); };

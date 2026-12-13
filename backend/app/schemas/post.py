@@ -17,6 +17,7 @@ BODY_MAX = 10_000
 ALGORITHM_IDS = (
     "bfs", "dfs", "binary-search", "bubble-sort", "union-find", "dijkstra", "knapsack", "topological-sort", "two-pointers",
     "selection-sort", "insertion-sort", "merge-sort", "quick-sort", "kruskal", "lis", "lcs",
+    "kmp", "euclid", "bellman-ford", "floyd-warshall", "a-star", "prim", "topological-sort-dfs", "segment-tree",
 )
 MAX_VERSION = 2**31 - 1  # DB의 integer
 

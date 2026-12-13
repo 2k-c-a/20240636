@@ -195,7 +195,7 @@ async function settled(page) {
         if (page.el('viz-status').hidden === true || !page.el('viz-retry').hidden) return;
     }
 }
-const stepAll = (page) => { for (let i = 0; i < 60 && !page.el('btn-next').disabled; i += 1) page.el('btn-next').click(); };
+const stepAll = (page) => { for (let i = 0; i < 300 && !page.el('btn-next').disabled; i += 1) page.el('btn-next').click(); };
 
 test('선택 상자: 알고리즘을 카테고리 묶음으로 보여 주고, 처음에는 BFS의 첫 예제이다', async () => {
     const page = await bootPage();
@@ -203,9 +203,11 @@ test('선택 상자: 알고리즘을 카테고리 묶음으로 보여 주고, �
         ['탐색과 투 포인터', ['binary-search', 'two-pointers']],
         ['정렬', ['bubble-sort', 'selection-sort', 'insertion-sort', 'merge-sort', 'quick-sort']],
         ['그래프 탐색', ['bfs', 'dfs']],
-        ['최단 경로', ['dijkstra']],
-        ['그래프 응용', ['topological-sort', 'union-find', 'kruskal']],
+        ['최단 경로', ['dijkstra', 'bellman-ford', 'floyd-warshall', 'a-star']],
+        ['그래프 응용', ['topological-sort', 'topological-sort-dfs', 'union-find', 'kruskal', 'prim']],
         ['동적 계획법 (DP)', ['knapsack', 'lis', 'lcs']],
+        ['문자열과 수학', ['kmp', 'euclid']],
+        ['자료구조', ['segment-tree']],
     ]);
     assert.ok(page.el('algo-select').children.every((child) => child.localName === 'optgroup'), '모든 option이 묶음 안에 있다');
     assert.deepEqual(new Map(optionTexts(page.el('algo-select'))), new Map([
@@ -213,6 +215,8 @@ test('선택 상자: 알고리즘을 카테고리 묶음으로 보여 주고, �
         ['union-find', '유니온 파인드'], ['dijkstra', '다익스트라 (배열 기반)'], ['knapsack', '0/1 배낭 DP'], ['topological-sort', '위상 정렬 (Kahn)'], ['two-pointers', '투 포인터 (연속 구간 합)'],
         ['selection-sort', '선택 정렬'], ['insertion-sort', '삽입 정렬'], ['merge-sort', '병합 정렬 (상향식)'], ['quick-sort', '퀵 정렬 (Lomuto 분할)'],
         ['kruskal', '크루스칼 최소 신장 트리'], ['lis', '최장 증가 부분 수열 (LIS)'], ['lcs', '최장 공통 부분 수열 (LCS)'],
+        ['kmp', 'KMP 문자열 검색'], ['euclid', '유클리드 호제법 (최대공약수)'], ['bellman-ford', '벨만–포드 (음수 간선·음수 사이클)'], ['floyd-warshall', '플로이드–워셜 (모든 쌍 최단 경로)'],
+        ['a-star', 'A* 탐색 (격자, 맨해튼 거리)'], ['prim', '프림 최소 신장 트리'], ['topological-sort-dfs', '위상 정렬 (DFS)'], ['segment-tree', '세그먼트 트리 (구간 합)'],
     ]));
     assert.equal(page.el('algo-select').value, 'bfs');
     assert.deepEqual(optionTexts(page.el('example-select')).map(([id]) => id), ['diamond', 'cycle', 'disconnected', 'grid-maze', 'grid-open', 'grid-unreachable']);

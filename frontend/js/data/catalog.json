@@ -480,6 +480,246 @@
           "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
         }
       ]
+    },
+    {
+      "id": "kmp",
+      "title": "KMP 문자열 검색",
+      "examples": [
+        {
+          "id": "basic",
+          "title": "기본: 실패 함수로 건너뛰며 찾기",
+          "path": "kmp/basic.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "overlap",
+          "title": "겹쳐서 여러 번 나오는 패턴",
+          "path": "kmp/overlap.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "prefix",
+          "title": "접두사가 반복되는 패턴",
+          "path": "kmp/prefix.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "not-found",
+          "title": "패턴이 없는 본문",
+          "path": "kmp/not-found.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        }
+      ]
+    },
+    {
+      "id": "euclid",
+      "title": "유클리드 호제법 (최대공약수)",
+      "examples": [
+        {
+          "id": "basic",
+          "title": "기본: 1071과 462",
+          "path": "euclid/basic.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "small-first",
+          "title": "작은 수가 먼저 와도 한 번에 자리 바꿈",
+          "path": "euclid/small-first.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "fibonacci",
+          "title": "나눗셈이 가장 많은 피보나치 수 (89, 55)",
+          "path": "euclid/fibonacci.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "zero",
+          "title": "한쪽이 0",
+          "path": "euclid/zero.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        }
+      ]
+    },
+    {
+      "id": "bellman-ford",
+      "title": "벨만–포드 (음수 간선·음수 사이클)",
+      "examples": [
+        {
+          "id": "basic",
+          "title": "기본: 음수 간선이 있는 그래프",
+          "path": "bellman-ford/basic.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "dijkstra-fails",
+          "title": "다익스트라로는 틀리는 음수 간선",
+          "path": "bellman-ford/dijkstra-fails.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "negative-cycle",
+          "title": "음수 사이클과 그 뒤의 노드(−∞)",
+          "path": "bellman-ford/negative-cycle.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "unreachable-cycle",
+          "title": "시작점에서 닿지 않는 음수 사이클",
+          "path": "bellman-ford/unreachable-cycle.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        }
+      ]
+    },
+    {
+      "id": "floyd-warshall",
+      "title": "플로이드–워셜 (모든 쌍 최단 경로)",
+      "examples": [
+        {
+          "id": "basic",
+          "title": "기본: 노드 4개의 모든 쌍 거리",
+          "path": "floyd-warshall/basic.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "negative-edge",
+          "title": "음수 간선(사이클은 음수 아님)",
+          "path": "floyd-warshall/negative-edge.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "chain",
+          "title": "한 줄로 이어진 노드(거쳐 갈 노드가 늘어남)",
+          "path": "floyd-warshall/chain.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "unreachable",
+          "title": "서로 닿지 않는 두 묶음",
+          "path": "floyd-warshall/unreachable.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        }
+      ]
+    },
+    {
+      "id": "a-star",
+      "title": "A* 탐색 (격자, 맨해튼 거리)",
+      "examples": [
+        {
+          "id": "open",
+          "title": "벽 없는 격자: 곧장 도착 쪽으로",
+          "path": "a-star/open.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "maze",
+          "title": "기본: 벽을 돌아가는 미로",
+          "path": "a-star/maze.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "detour",
+          "title": "휴리스틱이 막힌 쪽을 가리킬 때",
+          "path": "a-star/detour.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "blocked",
+          "title": "벽으로 막혀 도착할 수 없음",
+          "path": "a-star/blocked.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        }
+      ]
+    },
+    {
+      "id": "prim",
+      "title": "프림 최소 신장 트리",
+      "examples": [
+        {
+          "id": "basic",
+          "title": "기본: 크루스칼과 같은 그래프",
+          "path": "prim/basic.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "dense",
+          "title": "모든 노드가 서로 이어진 그래프",
+          "path": "prim/dense.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "disconnected",
+          "title": "연결되지 않은 그래프(최소 신장 숲)",
+          "path": "prim/disconnected.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "single",
+          "title": "노드 하나",
+          "path": "prim/single.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        }
+      ]
+    },
+    {
+      "id": "topological-sort-dfs",
+      "title": "위상 정렬 (DFS)",
+      "examples": [
+        {
+          "id": "basic",
+          "title": "기본: Kahn 방식과 같은 그래프",
+          "path": "topological-sort-dfs/basic.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "courses",
+          "title": "선수 과목 순서",
+          "path": "topological-sort-dfs/courses.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "cycle",
+          "title": "방향 사이클로 순서를 만들 수 없음",
+          "path": "topological-sort-dfs/cycle.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "independent",
+          "title": "간선 없는 독립 작업(Kahn과 순서가 반대)",
+          "path": "topological-sort-dfs/independent.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        }
+      ]
+    },
+    {
+      "id": "segment-tree",
+      "title": "세그먼트 트리 (구간 합)",
+      "examples": [
+        {
+          "id": "basic",
+          "title": "기본: 구간 합과 값 바꾸기",
+          "path": "segment-tree/basic.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "not-power",
+          "title": "원소 수가 2의 거듭제곱이 아님",
+          "path": "segment-tree/not-power.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "negative",
+          "title": "음수가 섞인 배열",
+          "path": "segment-tree/negative.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        },
+        {
+          "id": "single",
+          "title": "원소 하나",
+          "path": "segment-tree/single.json",
+          "languages": ["python", "cpp", "java", "kotlin", "rust", "c", "javascript", "go", "csharp"]
+        }
+      ]
     }
   ]
 }

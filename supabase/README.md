@@ -125,3 +125,5 @@ npm run test:db
 `202610250001_learning_algorithms.sql`은 게시글 algorithm_id 허용 목록에 union-find·dijkstra·knapsack·topological-sort·two-pointers를 추가합니다. 기존 1~4 적용 프로젝트에는 **이 새 파일만** 전체를 한 트랜잭션으로 실행합니다. 새 빈 프로젝트에는 파일명 순서로 5개를 적용합니다. 데이터·테이블을 삭제하거나 예전 파일을 다시 실행하지 않습니다. 이번 개발에서는 실제 Supabase에 적용하지 않았습니다. 학습 trace는 DB 적용 없이 사용 가능합니다.
 
 `202612130001_more_algorithms.sql`은 허용 목록에 selection-sort·insertion-sort·merge-sort·quick-sort·kruskal·lis·lcs를 추가합니다(2026-12-13). 댓글 migration(`202610260001_comments.sql`)까지 적용한 프로젝트에는 **이 파일만** 한 트랜잭션으로 실행하고, 새 빈 프로젝트에는 파일명 순서로 7개를 적용합니다. 로컬 임시 PostgreSQL(`npm run test:db`)로 확인했고, 운영 프로젝트에는 2026-12-13에 적용했습니다(당시 운영 DB에는 `202610250001`도 빠져 있었지만 이 파일의 목록이 그 목록을 포함하므로 이 파일만 실행했습니다).
+
+`202612130002_second_algorithms.sql`은 허용 목록에 kmp·euclid·bellman-ford·floyd-warshall·a-star·prim·topological-sort-dfs·segment-tree를 추가합니다(2026-12-13). 이 파일의 목록은 앞 파일들의 목록을 모두 포함하므로, `202612130001`까지 적용한 프로젝트에는 **이 파일만** 한 트랜잭션으로 실행하고 새 빈 프로젝트에는 파일명 순서로 8개를 적용합니다. 로컬 임시 PostgreSQL(`npm run test:db`)로 확인했고, 운영 프로젝트에는 2026-12-13에 SQL Editor로 적용했습니다(적용 전 허용 목록 16개·글 2개, 적용 뒤 24개·글 2개). 적용하지 않은 프로젝트에서는 새 태그로 글을 저장할 수 없지만(제약 위반) 학습 화면과 기존 글은 영향이 없습니다.

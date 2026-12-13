@@ -60,7 +60,7 @@ def test_empty_list(auth_client):
     assert response.headers["cache-control"] == "no-store"
 
 
-@pytest.mark.parametrize("algorithm", ["union-find", "dijkstra", "knapsack", "topological-sort", "two-pointers", "selection-sort", "insertion-sort", "merge-sort", "quick-sort", "kruskal", "lis", "lcs"])
+@pytest.mark.parametrize("algorithm", ["union-find", "dijkstra", "knapsack", "topological-sort", "two-pointers", "selection-sort", "insertion-sort", "merge-sort", "quick-sort", "kruskal", "lis", "lcs", "kmp", "euclid", "bellman-ford", "floyd-warshall", "a-star", "prim", "topological-sort-dfs", "segment-tree"])
 def test_new_learning_algorithm_can_be_tagged_and_filtered(auth_client, store, algorithm):
     make_profile(store)
     response = create(auth_client, {"title": "새 알고리즘", "body": "학습 질문", "algorithm_id": algorithm})

@@ -20,6 +20,14 @@ export const ALGORITHMS = Object.freeze([
     { id: 'kruskal', label: '크루스칼' },
     { id: 'lis', label: 'LIS' },
     { id: 'lcs', label: 'LCS' },
+    { id: 'kmp', label: 'KMP 문자열 검색' },
+    { id: 'euclid', label: '유클리드 호제법' },
+    { id: 'bellman-ford', label: '벨만–포드' },
+    { id: 'floyd-warshall', label: '플로이드–워셜' },
+    { id: 'a-star', label: 'A* 탐색' },
+    { id: 'prim', label: '프림' },
+    { id: 'topological-sort-dfs', label: '위상 정렬 (DFS)' },
+    { id: 'segment-tree', label: '세그먼트 트리' },
 ]);
 
 export function algorithmLabel(id) {

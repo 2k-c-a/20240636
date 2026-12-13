@@ -2,7 +2,7 @@ import { LANGUAGE_IDS } from '../frontend/js/trace-contract.js';
 import { compileLearning, executeLearning, learningProgram } from '../frontend/js/learning-programs.js';
 import { gridInput } from '../frontend/js/grid-bfs.js';
 
-export const LEARNING_TITLES = Object.freeze({ 'union-find': '유니온 파인드', dijkstra: '다익스트라 (배열 기반)', knapsack: '0/1 배낭 DP', 'topological-sort': '위상 정렬 (Kahn)', 'two-pointers': '투 포인터 (연속 구간 합)', 'selection-sort': '선택 정렬', 'insertion-sort': '삽입 정렬', 'merge-sort': '병합 정렬 (상향식)', 'quick-sort': '퀵 정렬 (Lomuto 분할)', kruskal: '크루스칼 최소 신장 트리', lis: '최장 증가 부분 수열 (LIS)', lcs: '최장 공통 부분 수열 (LCS)' });
+export const LEARNING_TITLES = Object.freeze({ 'union-find': '유니온 파인드', dijkstra: '다익스트라 (배열 기반)', knapsack: '0/1 배낭 DP', 'topological-sort': '위상 정렬 (Kahn)', 'two-pointers': '투 포인터 (연속 구간 합)', 'selection-sort': '선택 정렬', 'insertion-sort': '삽입 정렬', 'merge-sort': '병합 정렬 (상향식)', 'quick-sort': '퀵 정렬 (Lomuto 분할)', kruskal: '크루스칼 최소 신장 트리', lis: '최장 증가 부분 수열 (LIS)', lcs: '최장 공통 부분 수열 (LCS)', kmp: 'KMP 문자열 검색', euclid: '유클리드 호제법 (최대공약수)', 'bellman-ford': '벨만–포드 (음수 간선·음수 사이클)', 'floyd-warshall': '플로이드–워셜 (모든 쌍 최단 경로)', 'a-star': 'A* 탐색 (격자, 맨해튼 거리)', prim: '프림 최소 신장 트리', 'topological-sort-dfs': '위상 정렬 (DFS)', 'segment-tree': '세그먼트 트리 (구간 합)' });
 const example = (algorithmId, id, title, input) => ({ algorithmId, id, title, input, version: 2 });
 export const LEARNING_EXAMPLES = Object.freeze([
     example('union-find', 'basic', '집합 합치기와 같은 집합 조회', { n: 6, operations: [[0,0,1],[0,2,3],[0,0,2],[0,4,5],[1,0,3],[1,0,5],[0,3,5],[1,1,4]] }),
@@ -50,6 +50,38 @@ export const LEARNING_EXAMPLES = Object.freeze([
     example('lcs', 'no-common', '공통 문자가 없는 두 문자열', { a: 'ABC', b: 'XYZ' }),
     example('lcs', 'same', '같은 문자열', { a: 'ABCA', b: 'ABCA' }),
     example('lcs', 'empty', '한쪽이 빈 문자열', { a: '', b: 'ABC' }),
+    example('kmp', 'basic', '기본: 실패 함수로 건너뛰며 찾기', { text: 'ABABCABABA', pattern: 'ABABA' }),
+    example('kmp', 'overlap', '겹쳐서 여러 번 나오는 패턴', { text: 'AAAAAA', pattern: 'AAA' }),
+    example('kmp', 'prefix', '접두사가 반복되는 패턴', { text: 'AABAACAABAAA', pattern: 'AABAAA' }),
+    example('kmp', 'not-found', '패턴이 없는 본문', { text: 'ABCDEF', pattern: 'ABD' }),
+    example('euclid', 'basic', '기본: 1071과 462', { a: 1071, b: 462 }),
+    example('euclid', 'small-first', '작은 수가 먼저 와도 한 번에 자리 바꿈', { a: 18, b: 48 }),
+    example('euclid', 'fibonacci', '나눗셈이 가장 많은 피보나치 수 (89, 55)', { a: 89, b: 55 }),
+    example('euclid', 'zero', '한쪽이 0', { a: 12, b: 0 }),
+    example('bellman-ford', 'basic', '기본: 음수 간선이 있는 그래프', { n: 5, start: 0, edges: [[0, 1, 6], [0, 3, 7], [1, 2, 5], [1, 3, 8], [1, 4, -4], [2, 1, -2], [3, 2, -3], [3, 4, 9], [4, 0, 2], [4, 2, 7]] }),
+    example('bellman-ford', 'dijkstra-fails', '다익스트라로는 틀리는 음수 간선', { n: 3, start: 0, edges: [[0, 1, 2], [0, 2, 5], [2, 1, -4]] }),
+    example('bellman-ford', 'negative-cycle', '음수 사이클과 그 뒤의 노드(−∞)', { n: 4, start: 0, edges: [[0, 1, 1], [1, 2, -1], [2, 1, -1], [2, 3, 2]] }),
+    example('bellman-ford', 'unreachable-cycle', '시작점에서 닿지 않는 음수 사이클', { n: 4, start: 0, edges: [[0, 1, 3], [2, 3, -2], [3, 2, 1]] }),
+    example('floyd-warshall', 'basic', '기본: 노드 4개의 모든 쌍 거리', { n: 4, edges: [[0, 1, 3], [0, 3, 7], [1, 0, 8], [1, 2, 2], [2, 0, 5], [2, 3, 1], [3, 0, 2]] }),
+    example('floyd-warshall', 'negative-edge', '음수 간선(사이클은 음수 아님)', { n: 3, edges: [[0, 1, 4], [1, 2, -2], [0, 2, 3], [2, 0, 1]] }),
+    example('floyd-warshall', 'chain', '한 줄로 이어진 노드(거쳐 갈 노드가 늘어남)', { n: 5, edges: [[0, 1, 1], [1, 2, 1], [2, 3, 1], [3, 4, 1]] }),
+    example('floyd-warshall', 'unreachable', '서로 닿지 않는 두 묶음', { n: 4, edges: [[0, 1, 2], [1, 0, 2], [2, 3, 1]] }),
+    example('a-star', 'open', '벽 없는 격자: 곧장 도착 쪽으로', { rows: 3, cols: 5, walls: [], start: [1, 0], goal: [1, 4] }),
+    example('a-star', 'maze', '기본: 벽을 돌아가는 미로', { rows: 4, cols: 5, walls: [[1, 1], [1, 2], [1, 3], [2, 3]], start: [0, 0], goal: [3, 4] }),
+    example('a-star', 'detour', '휴리스틱이 막힌 쪽을 가리킬 때', { rows: 4, cols: 5, walls: [[0, 2], [1, 2], [2, 2]], start: [1, 0], goal: [1, 4] }),
+    example('a-star', 'blocked', '벽으로 막혀 도착할 수 없음', { rows: 3, cols: 3, walls: [[0, 1], [1, 1], [2, 1]], start: [0, 0], goal: [2, 2] }),
+    example('prim', 'basic', '기본: 크루스칼과 같은 그래프', { n: 5, edges: [[0, 1, 4], [0, 2, 1], [1, 2, 2], [1, 3, 5], [2, 3, 8], [3, 4, 3], [2, 4, 9]] }),
+    example('prim', 'dense', '모든 노드가 서로 이어진 그래프', { n: 5, edges: [[0, 1, 2], [0, 2, 3], [0, 3, 6], [0, 4, 5], [1, 2, 4], [1, 3, 1], [1, 4, 7], [2, 3, 9], [2, 4, 2], [3, 4, 8]] }),
+    example('prim', 'disconnected', '연결되지 않은 그래프(최소 신장 숲)', { n: 5, edges: [[0, 1, 3], [1, 2, 1], [3, 4, 2]] }),
+    example('prim', 'single', '노드 하나', { n: 1, edges: [] }),
+    example('topological-sort-dfs', 'basic', '기본: Kahn 방식과 같은 그래프', { n: 5, edges: [[0, 2], [1, 2], [2, 3], [2, 4]] }),
+    example('topological-sort-dfs', 'courses', '선수 과목 순서', { n: 6, edges: [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4], [5, 4]] }),
+    example('topological-sort-dfs', 'cycle', '방향 사이클로 순서를 만들 수 없음', { n: 4, edges: [[0, 1], [1, 2], [2, 1]] }),
+    example('topological-sort-dfs', 'independent', '간선 없는 독립 작업(Kahn과 순서가 반대)', { n: 3, edges: [] }),
+    example('segment-tree', 'basic', '기본: 구간 합과 값 바꾸기', { values: [5, 8, 6, 3, 2, 7, 2, 6], operations: [[1, 0, 7], [1, 2, 5], [0, 3, 10], [1, 2, 5], [1, 3, 3]] }),
+    example('segment-tree', 'not-power', '원소 수가 2의 거듭제곱이 아님', { values: [1, 2, 3, 4, 5], operations: [[1, 1, 4], [0, 4, -5], [1, 0, 4]] }),
+    example('segment-tree', 'negative', '음수가 섞인 배열', { values: [-3, 4, -1, 2, -5, 6], operations: [[1, 0, 5], [0, 2, 10], [1, 1, 3], [1, 4, 4]] }),
+    example('segment-tree', 'single', '원소 하나', { values: [7], operations: [[1, 0, 0], [0, 0, 3], [1, 0, 0]] }),
 ]);
 export const GRID_EXAMPLES = Object.freeze([
     example('bfs', 'grid-maze', '응용: 벽이 있는 격자 미로와 최단 거리', gridInput({ rows: 3, cols: 4, walls: [[0,2],[1,0],[2,2]], start: [0,0], goal: [2,3] })),

@@ -421,6 +421,14 @@ select t.run('authenticated', :'uid_a', format($q$insert into public.posts (auth
 select t.run('authenticated', :'uid_a', format($q$insert into public.posts (author_id, title, body, algorithm_id) values (%L, '알고리즘 추가', '본문', 'kruskal')$q$, :'uid_a'), 'ok', '추가 알고리즘 태그 kruskal 허용');
 select t.run('authenticated', :'uid_a', format($q$insert into public.posts (author_id, title, body, algorithm_id) values (%L, '알고리즘 추가', '본문', 'lis')$q$, :'uid_a'), 'ok', '추가 알고리즘 태그 lis 허용');
 select t.run('authenticated', :'uid_a', format($q$insert into public.posts (author_id, title, body, algorithm_id) values (%L, '알고리즘 추가', '본문', 'lcs')$q$, :'uid_a'), 'ok', '추가 알고리즘 태그 lcs 허용');
+select t.run('authenticated', :'uid_a', format($q$insert into public.posts (author_id, title, body, algorithm_id) values (%L, '알고리즘 2차 추가', '본문', 'kmp')$q$, :'uid_a'), 'ok', '2차 추가 알고리즘 태그 kmp 허용');
+select t.run('authenticated', :'uid_a', format($q$insert into public.posts (author_id, title, body, algorithm_id) values (%L, '알고리즘 2차 추가', '본문', 'euclid')$q$, :'uid_a'), 'ok', '2차 추가 알고리즘 태그 euclid 허용');
+select t.run('authenticated', :'uid_a', format($q$insert into public.posts (author_id, title, body, algorithm_id) values (%L, '알고리즘 2차 추가', '본문', 'bellman-ford')$q$, :'uid_a'), 'ok', '2차 추가 알고리즘 태그 bellman-ford 허용');
+select t.run('authenticated', :'uid_a', format($q$insert into public.posts (author_id, title, body, algorithm_id) values (%L, '알고리즘 2차 추가', '본문', 'floyd-warshall')$q$, :'uid_a'), 'ok', '2차 추가 알고리즘 태그 floyd-warshall 허용');
+select t.run('authenticated', :'uid_a', format($q$insert into public.posts (author_id, title, body, algorithm_id) values (%L, '알고리즘 2차 추가', '본문', 'a-star')$q$, :'uid_a'), 'ok', '2차 추가 알고리즘 태그 a-star 허용');
+select t.run('authenticated', :'uid_a', format($q$insert into public.posts (author_id, title, body, algorithm_id) values (%L, '알고리즘 2차 추가', '본문', 'prim')$q$, :'uid_a'), 'ok', '2차 추가 알고리즘 태그 prim 허용');
+select t.run('authenticated', :'uid_a', format($q$insert into public.posts (author_id, title, body, algorithm_id) values (%L, '알고리즘 2차 추가', '본문', 'topological-sort-dfs')$q$, :'uid_a'), 'ok', '2차 추가 알고리즘 태그 topological-sort-dfs 허용');
+select t.run('authenticated', :'uid_a', format($q$insert into public.posts (author_id, title, body, algorithm_id) values (%L, '알고리즘 2차 추가', '본문', 'segment-tree')$q$, :'uid_a'), 'ok', '2차 추가 알고리즘 태그 segment-tree 허용');
 
 rollback to savepoint learning_algorithm_tags;
 

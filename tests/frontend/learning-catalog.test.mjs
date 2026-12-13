@@ -100,7 +100,7 @@ test('filterLearningList: 알고리즘·예제·카테고리 이름으로 대소
     assert.deepEqual(ids(filterLearningList(list, 'bfs')), ['bfs']);
     assert.deepEqual(ids(filterLearningList(list, 'BFS')), ['bfs']);
     assert.deepEqual(ids(filterLearningList(list, '그래프 탐색')), ['bfs', 'dfs'], '카테고리 이름이면 그 카테고리 전체');
-    assert.deepEqual(ids(filterLearningList(list, '미로')), ['bfs'], '예제 이름으로도 찾는다');
+    assert.deepEqual(ids(filterLearningList(list, '미로')), ['bfs', 'a-star'], '예제 이름으로도 찾는다(BFS 격자 미로, A* 미로)');
     assert.deepEqual(filterLearningList(list, '없는알고리즘'), []);
     assert.ok(filterLearningList(list, 'bfs').every((category) => category.algorithms.length > 0));
 });
@@ -154,7 +154,7 @@ test('학습 목록 화면: 검색어를 입력하면 맞는 카드만 남고, �
     const cards = () => byClass(doc.getElementById('learning-root'), 'learning-card').map((card) => card.getAttribute('data-algorithm'));
     search.value = '다익스트라';
     search.fire('input');
-    assert.deepEqual(cards(), ['dijkstra']);
+    assert.deepEqual(cards(), ['dijkstra', 'bellman-ford'], '벨만–포드의 예제 이름에도 다익스트라가 있다');
     assert.equal(doc.getElementById('learning-empty').hidden, true);
     search.value = 'zzz';
     search.fire('input');
@@ -236,6 +236,12 @@ test('HTML: 홈·소개·시각화 화면은 본문에 개수·목록을 손으�
     const home = readFileSync(join(WEB_ROOT, 'frontend/html/index.html'), 'utf8');
     for (const kind of ['algorithms', 'examples', 'languages']) assert.match(home, new RegExp(`<strong data-catalog-count="${kind}">\\d+</strong>`), kind);
     assert.match(home, /<a class="button button-secondary" href="algorithms.html">학습 목록 보기<\/a>/);
+});
+
+test('홈의 분류 바로가기는 모든 분류를 하나씩 가리키고 없는 분류를 가리키지 않는다', () => {
+    const html = readFileSync(join(WEB_ROOT, 'frontend/html/index.html'), 'utf8');
+    const linked = [...html.matchAll(/href="algorithms\.html#category-([a-z-]+)"/g)].map((match) => match[1]);
+    assert.deepEqual(linked, ALGORITHM_CATEGORIES.map((category) => category.id));
 });
 
 test('HTML: 자동으로 채우기 전 숫자(홈 숫자·메뉴 설명)가 지금 catalog와 같다', () => {

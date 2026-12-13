@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { LEARNING_EXAMPLES, GRID_EXAMPLES, buildLearningBundle } from '../../scripts/learning-traces.mjs';
 import { buildBundle } from '../../scripts/trace-builders.mjs';
-import { checkLearningInput, learningProgram, executeLearning } from '../../frontend/js/learning-programs.js';
+import { checkLearningInput, learningProgram, executeLearning, compileLearning } from '../../frontend/js/learning-programs.js';
 import { validateBundle } from '../../frontend/js/trace-validator.js';
 import { algorithmInfo, ALGORITHM_INFO, renderAlgorithmInfo } from '../../frontend/js/algorithm-info.js';
 import { ALGORITHM_IDS, LANGUAGE_IDS } from '../../frontend/js/trace-contract.js';
@@ -19,7 +19,7 @@ const resultOf = (id, input) => {
 };
 
 test('학습 연산 알고리즘의 모든 예제는 독립 정답 계산과 일치하며 저장된 파일과 같다', () => {
-    assert.equal(LEARNING_EXAMPLES.length, 45);
+    assert.equal(LEARNING_EXAMPLES.length, 77);
     for (const example of LEARNING_EXAMPLES) {
         const bundle = buildLearningBundle(example);
         assert.deepEqual(resultOf(example.algorithmId, example.input), learningAnswer(example.algorithmId, example.input), `${example.algorithmId}/${example.id}`);
@@ -44,7 +44,20 @@ test('시드 고정 작은 무작위 입력을 독립 정답과 비교한다', (
             ...['selection-sort', 'insertion-sort', 'merge-sort', 'quick-sort', 'lis'].map((sortId) => [sortId, { values: Array.from({ length: random(11) }, () => random(21) - 10) }]),
             ['kruskal', { n, edges: edges.filter(([a, b]) => a < b).slice(0, 10) }],
             ['lcs', { a: Array.from({ length: random(8) }, () => 'ABC'[random(3)]).join(''), b: Array.from({ length: random(8) }, () => 'ABCD'[random(4)]).join('') }],
+            ['kmp', { text: Array.from({ length: random(13) }, () => 'AB'[random(2)]).join(''), pattern: Array.from({ length: 1 + random(4) }, () => 'AB'[random(2)]).join('') }],
+            ['euclid', { a: random(1000), b: random(1000) }],
+            ['bellman-ford', { n, start: random(n), edges: edges.filter(([a, b]) => a !== b).slice(0, 10).map(([a, b, w]) => [a, b, w - 3]) }],
+            ['prim', { n, edges: edges.filter(([a, b]) => a < b).slice(0, 10) }],
+            ['topological-sort-dfs', { n, edges: edges.map(([a, b]) => [a, b]) }],
+            ['segment-tree', { values: Array.from({ length: 1 + random(8) }, () => random(21) - 10), operations: [] }],
         ];
+        const fw = { n: Math.min(n, 5), edges: edges.filter(([a, b]) => a !== b && a < 5 && b < 5).map(([a, b, w]) => [a, b, w - 2]) };
+        try { checkLearningInput('floyd-warshall', fw); cases.push(['floyd-warshall', fw]); } catch { /* 음수 사이클이 생긴 입력은 건너뛴다 */ }
+        const segment = cases.find(([id]) => id === 'segment-tree')[1], size = segment.values.length;
+        for (let k = 0; k < 6; k++) { const a = random(size), b = a + random(size - a); segment.operations.push(random(2) ? [1, a, b] : [0, a, random(21) - 10]); }
+        const rows = 1 + random(4), cols = 1 + random(5), walls = [];
+        for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) if ((r || c) && (r !== rows - 1 || c !== cols - 1) && random(4) === 0) walls.push([r, c]);
+        cases.push(['a-star', { rows, cols, walls, start: [0, 0], goal: [rows - 1, cols - 1] }]);
         for (const [id, input] of cases) assert.deepEqual(resultOf(id, input), learningAnswer(id, input), `${id} seed case ${run}`);
     }
 });
@@ -83,7 +96,51 @@ test('음수 가중치·0/음수 슬라이딩 원소·과대 입력·잘못된 �
         ['lcs', { a: 'abc', b: 'ABC' }],
         ['lcs', { a: 'ABCDEFGH', b: 'A' }],
         ['lcs', { a: 'AB' }],
+        ['kmp', { text: 'ABC', pattern: '' }],
+        ['kmp', { text: 'ABCDEFGHIJKLM', pattern: 'A' }],
+        ['kmp', { text: 'abc', pattern: 'A' }],
+        ['euclid', { a: -1, b: 3 }],
+        ['euclid', { a: 10000, b: 3 }],
+        ['bellman-ford', { n: 3, start: 3, edges: [] }],
+        ['bellman-ford', { n: 3, start: 0, edges: [[0, 0, 1]] }],
+        ['bellman-ford', { n: 3, start: 0, edges: [[0, 1, -10]] }],
+        ['floyd-warshall', { n: 3, edges: [[0, 1, 1], [1, 0, -2]] }],
+        ['floyd-warshall', { n: 6, edges: [] }],
+        ['a-star', { rows: 2, cols: 2, walls: [[0, 0]], start: [0, 0], goal: [1, 1] }],
+        ['a-star', { rows: 2, cols: 2, walls: [[0, 1], [0, 1]], start: [0, 0], goal: [1, 1] }],
+        ['a-star', { rows: 5, cols: 2, walls: [], start: [0, 0], goal: [1, 1] }],
+        ['prim', { n: 3, edges: [[0, 1, 1], [1, 0, 2]] }],
+        ['topological-sort-dfs', { n: 2, edges: [[0, 1], [0, 1]] }],
+        ['segment-tree', { values: [], operations: [] }],
+        ['segment-tree', { values: [1, 2], operations: [[1, 1, 0]] }],
+        ['segment-tree', { values: [1, 2], operations: [[0, 2, 5]] }],
     ]) assert.throws(() => checkLearningInput(id, input), /input:/);
+});
+
+test('나머지·몫·또는 연산을 언어별로 같은 뜻으로 옮긴다(Python은 //, JavaScript는 몫만 남김)', () => {
+    const program = { ...learningProgram('euclid', { a: 7, b: 2 }), body: [{ type: 'set', target: 'r', value: ['/', ['%', 'a', 5], 'b'] }, { type: 'if', condition: ['||', ['==', 'a', 0], ['<', 'b', 3]], yes: [{ type: 'set', target: 'count', value: 1, event: 'shift' }], no: [] }] };
+    const body = (language) => compileLearning(program, language).lines.join('\n');
+    assert.match(body('python'), /r = \(\(a % 5\) \/\/ b\)/);
+    assert.match(body('python'), /if \(\(a == 0\) or \(b < 3\)\):/);
+    assert.match(body('javascript'), /r = Math\.trunc\(\(a % 5\) \/ b\);/);
+    for (const language of ['c', 'cpp', 'java', 'csharp', 'go', 'kotlin', 'rust']) assert.match(body(language), /\(\(a % 5\) \/ b\)/, language);
+    assert.equal(executeLearning(program).at(-1).state.vars.r, 1);
+    assert.throws(() => executeLearning({ ...program, body: [{ type: 'set', target: 'r', value: ['%', 'a', 0] }] }), /나눗셈/);
+});
+
+test('KMP는 찾은 시작 위치를 모두 기록하고, 세그먼트 트리의 각 노드는 맡은 구간의 합이다', () => {
+    for (const example of LEARNING_EXAMPLES.filter((e) => e.algorithmId === 'kmp')) {
+        const vars = executeLearning(learningProgram('kmp', example.input)).at(-1).state.vars, { text, pattern } = example.input;
+        const wanted = [];
+        for (let i = 0; i + pattern.length <= text.length; i++) if (text.startsWith(pattern, i)) wanted.push(i);
+        assert.deepEqual(vars.starts.slice(0, vars.count), wanted, example.id);
+    }
+    for (const example of LEARNING_EXAMPLES.filter((e) => e.algorithmId === 'segment-tree')) {
+        const vars = executeLearning(learningProgram('segment-tree', example.input)).at(-1).state.vars, values = [...example.input.values];
+        for (const [kind, a, b] of example.input.operations) if (kind === 0) values[a] = b;
+        for (let k = vars.size - 1; k >= 1; k--) assert.equal(vars.tree[k], vars.tree[2 * k] + vars.tree[2 * k + 1], `${example.id} tree[${k}]`);
+        assert.deepEqual(vars.tree.slice(vars.size, vars.size + values.length), values, example.id);
+    }
 });
 
 test('격자 응용은 기존 BFS 검증을 통과하고 벽·최단 거리·도달 불가가 일치한다', () => {
