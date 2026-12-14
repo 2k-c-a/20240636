@@ -103,11 +103,6 @@ const DETAIL_ITEMS = [
     describe: (v) => `자외선 ${gradeByThresholds(v, [2.99, 5.99, 7.99, 10.99], ['낮음', '보통', '높음', '매우 높음', '위험'])} (0~11+)`,
   },
   {
-    key: 'pollen', label: '🌼 꽃가루지수',
-    format: (v) => `${Math.round(v)} 립/㎥`,
-    describe: (v, d) => `${d.pollenType} · ${gradeByThresholds(v, [10, 50, 200], ['낮음', '보통', '높음', '매우 높음'])}`,
-  },
-  {
     key: 'humidity', label: '💧 습도',
     format: (v) => `${Math.round(v)}%`,
     describe: (v) => (v < 30 ? '건조함' : v > 70 ? '습함' : '쾌적함'),
@@ -123,12 +118,6 @@ const DETAIL_ITEMS = [
     describe: (v) => `월령 약 ${v.age.toFixed(1)}일 · 밝기 ${Math.round(v.illumination * 100)}%`,
   },
 ];
-
-/** 꽃가루 종류 (Open-Meteo 제공 키 → 한국어명) */
-const POLLEN_TYPES = {
-  alder_pollen: '오리나무', birch_pollen: '자작나무', grass_pollen: '잔디',
-  mugwort_pollen: '쑥', olive_pollen: '올리브', ragweed_pollen: '돼지풀',
-};
 
 /** 위치 확인 실패 원인 메시지 */
 const LOCATION_ERROR_MESSAGES = {
@@ -309,30 +298,14 @@ async function fetchWeatherForecast(place) {
   });
 }
 
-/** 대기질 · 자외선 · 꽃가루 */
+/** 대기질 · 자외선 */
 async function fetchAirQuality(place) {
   return fetchJson(CONFIG.API.AIR_QUALITY, {
     latitude: place.latitude,
     longitude: place.longitude,
-    current: ['pm10', 'pm2_5', 'uv_index', ...Object.keys(POLLEN_TYPES)].join(','),
+    current: 'pm10,pm2_5,uv_index',
     timezone: 'auto',
   });
-}
-
-/**
- * 기상 특보 제공자 목록.
- * 특보 API를 연동하려면 { name, supports(place), fetchAlerts(place) } 형태의 객체를 추가하세요.
- * fetchAlerts는 [{ type, area, validFrom, validTo, severe }] 배열을 반환해야 합니다.
- * 이 제품은 특보를 직접 발령하지 않고, 제공된 특보만 표시합니다.
- */
-const ALERT_PROVIDERS = [];
-
-/** 결과: { status: 'ok', alerts: [...] } | { status: 'unavailable' } */
-async function fetchWeatherAlerts(place) {
-  const provider = ALERT_PROVIDERS.find((candidate) => candidate.supports(place));
-  if (!provider) return { status: 'unavailable' };
-  const alerts = await provider.fetchAlerts(place);
-  return { status: 'ok', alerts };
 }
 
 /** 현재 시각 이후의 시간대별 예보를 시간 순으로 추출 */
@@ -369,16 +342,6 @@ function buildDailyForecast(forecast) {
     .sort((a, b) => a.date.localeCompare(b.date));
 }
 
-/** 가장 농도가 높은 꽃가루 종류와 값 */
-function findDominantPollen(airCurrent) {
-  if (!airCurrent) return null;
-  const entries = Object.keys(POLLEN_TYPES)
-    .filter((key) => isValidNumber(airCurrent[key]))
-    .map((key) => ({ type: POLLEN_TYPES[key], value: airCurrent[key] }));
-  if (!entries.length) return null;
-  return entries.reduce((max, item) => (item.value > max.value ? item : max));
-}
-
 /** 달의 모양 계산 (기준 삭: 2000-01-06 18:14 UTC, 삭망월 29.53일) */
 function calculateMoonPhase(date = new Date()) {
   const SYNODIC_MONTH = 29.530588853;
@@ -407,7 +370,6 @@ function buildWeatherDetails(forecast, airQuality) {
   const airCurrent = airQuality?.current;
   const hourly = buildHourlyForecast(forecast);
   const currentHourIndex = forecast?.hourly?.time?.indexOf(hourly[0]?.time) ?? -1;
-  const pollen = findDominantPollen(airCurrent);
 
   const pickNumber = (value) => (isValidNumber(value) ? value : null);
 
@@ -419,8 +381,6 @@ function buildWeatherDetails(forecast, airQuality) {
     pm25: pickNumber(airCurrent?.pm2_5),
     pressure: pickNumber(current.pressure_msl),
     uvIndex: pickNumber(airCurrent?.uv_index),
-    pollen: pollen ? pollen.value : null,
-    pollenType: pollen?.type,
     humidity: pickNumber(current.relative_humidity_2m),
     visibility: currentHourIndex >= 0 ? pickNumber(forecast.hourly.visibility[currentHourIndex]) : null,
     moonPhase: calculateMoonPhase(),
@@ -680,46 +640,10 @@ function renderWeatherDetails(place, details) {
     </div>`;
 }
 
-function renderWeatherAlerts(place, alertResult, error) {
-  const section = $('#weather-alerts');
-  const title = `<h2 class="section-title">⚠️ 기상 특보 <span class="section-subtitle">${escapeHtml(place.name)}</span></h2>`;
-
-  if (error) {
-    section.innerHTML = title + renderStateMessage({
-      type: 'error', title: '기상 특보를 불러오지 못했습니다.', actions: [RETRY_ACTION],
-    });
-    return;
-  }
-
-  if (alertResult.status === 'unavailable') {
-    section.innerHTML = title + renderStateMessage({
-      type: 'unavailable',
-      title: '기상 특보 데이터 미제공',
-      message: '이 지역의 기상 특보 정보는 현재 제공되지 않습니다. 공식 기상청 발표를 함께 확인하세요.',
-    });
-    return;
-  }
-
-  if (!alertResult.alerts.length) {
-    section.innerHTML = title + renderStateMessage({ title: '현재 발효 중인 기상 특보가 없습니다.' });
-    return;
-  }
-
-  section.innerHTML = title + `
-    <ul class="alert-list">
-      ${alertResult.alerts.map((alert) => `
-        <li class="alert-item ${alert.severe ? 'is-severe' : ''}">
-          <div class="alert-type">${escapeHtml(alert.type)}</div>
-          <div class="alert-meta">대상 지역: ${escapeHtml(alert.area)}</div>
-          <div class="alert-meta">유효 시간: ${escapeHtml(alert.validFrom)} ~ ${escapeHtml(alert.validTo)}</div>
-        </li>`).join('')}
-    </ul>`;
-}
-
 function renderWeatherLoading(place) {
   $('#weather-view').hidden = false;
   $('#current-weather').innerHTML = renderPlaceHeader(place) + renderStateMessage({ type: 'loading', title: '날씨 정보를 불러오는 중…' });
-  ['#weather-alerts', '#hourly-forecast', '#daily-forecast', '#weather-details'].forEach((selector) => {
+  ['#hourly-forecast', '#daily-forecast', '#weather-details'].forEach((selector) => {
     $(selector).innerHTML = renderStateMessage({ type: 'loading', title: '불러오는 중…' });
   });
 }
@@ -735,10 +659,9 @@ async function loadWeatherForPlace(place) {
   renderSavedPlaces();
   renderWeatherLoading(place);
 
-  const [forecastResult, airResult, alertResult] = await Promise.allSettled([
+  const [forecastResult, airResult] = await Promise.allSettled([
     fetchWeatherForecast(place),
     fetchAirQuality(place),
-    fetchWeatherAlerts(place),
   ]);
 
   if (requestId !== appState.requestId) return; // 더 최근 요청이 있으면 무시
@@ -751,7 +674,6 @@ async function loadWeatherForPlace(place) {
   renderHourlyForecast(place, forecast, forecastError);
   renderDailyForecast(place, forecast, forecastError);
   renderWeatherDetails(place, buildWeatherDetails(forecast, airQuality));
-  renderWeatherAlerts(place, alertResult.value, alertResult.status === 'rejected');
 
   if (forecastError) {
     showStatusPanel({
