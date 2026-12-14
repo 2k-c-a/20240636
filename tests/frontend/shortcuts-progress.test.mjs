@@ -193,7 +193,7 @@ test('학습 목록 화면: 저장된 진도를 세어 요약하고 카드에 �
     const storage = memoryStorage({ [PROGRESS_KEY]: JSON.stringify(['bfs/diamond', 'lcs/basic', 'old-algo/gone']) });
     const doc = learningDoc();
     await mountLearningPage(doc, { loadCatalog: async () => catalog, storage });
-    assert.equal(doc.getElementById('learning-progress-summary').textContent, `학습 진도: 끝까지 본 예제 2 / ${TOTAL}개 (이 브라우저에만 저장)`);
+    assert.equal(doc.getElementById('learning-progress-summary').textContent, `학습 진도: 끝까지 본 예제 2 / ${TOTAL}개`);
     assert.equal(doc.getElementById('learning-progress-reset').hidden, false);
     const card = byClass(doc.getElementById('learning-root'), 'learning-card').find((item) => item.getAttribute('data-algorithm') === 'lcs');
     const lcsCount = catalog.algorithms.find((a) => a.id === 'lcs').examples.length;

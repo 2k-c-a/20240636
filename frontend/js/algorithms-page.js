@@ -109,7 +109,7 @@ export async function mountLearningPage(doc, { loadCatalog = defaultLoadCatalog,
             // catalog에 없는 예제(이름이 바뀌었거나 지워진 예제)의 기록은 세지 않는다.
             const doneCount = isDone ? allAlgorithms.reduce((sum, item) => sum + item.examples.filter((example) => isDone(item.id, example.id)).length, 0) : 0;
             progressSummary.textContent = doneCount > 0
-                ? `학습 진도: 끝까지 본 예제 ${doneCount} / ${totalExamples}개 (이 브라우저에만 저장)`
+                ? `학습 진도: 끝까지 본 예제 ${doneCount} / ${totalExamples}개`
                 : '학습 진도: 아직 끝까지 본 예제가 없습니다. 시각화에서 마지막 단계까지 보면 여기에 표시됩니다.';
             if (resetButton !== null) resetButton.hidden = !storage || doneCount === 0;
         }
