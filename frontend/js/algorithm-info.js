@@ -24,6 +24,35 @@ const entries = {
     'topological-sort-dfs': { time: 'O(V + E)', space: '상태·스택·결과 O(V), 인접 리스트 O(V + E)', symbols: 'V: 노드 수, E: 선행 관계 수', reason: '각 노드는 스택에 한 번 들어가고, 각 간선은 nextEdge로 한 번만 확인합니다.', caveat: '끝난 순서를 뒤집어 위상 순서를 만듭니다. 처리 중인 노드로 돌아오는 간선이 있으면 사이클이라 결과를 −1로 지웁니다. Kahn 방식과 결과 순서가 다를 수 있습니다.' },
     'segment-tree': { time: '만들기 O(n), 값 바꾸기·구간 합 O(log n)', space: '트리 배열 O(n) (2×size칸)', symbols: 'n: 원소 수, size: n 이상인 가장 작은 2의 거듭제곱', reason: '트리 높이가 log size이고, 값 바꾸기는 층마다 한 노드, 구간 합은 층마다 최대 두 노드만 봅니다.', caveat: '배열을 직접 더하면 구간 합이 O(n)입니다. 이 구현은 합만 다루며, 최솟값·최댓값 트리는 더하기 대신 min·max를 씁니다.' },
 };
+/** 알고리즘을 실제로 쓰는 상황 (시간복잡도 위에 표시) */
+const useCases = {
+    bfs: '가중치가 없는 그래프나 미로에서 최소 이동 횟수를 구할 때 씁니다. 예: SNS에서 몇 단계 건너 아는 사이인지, 미로 최단 거리.',
+    dfs: '모든 경로·경우를 끝까지 탐색하거나 연결된 영역을 찾을 때 씁니다. 예: 미로 탈출 경로 찾기, 섬 개수 세기, 사이클 검사.',
+    'binary-search': '정렬된 데이터에서 값을 빠르게 찾을 때 씁니다. 예: 사전·전화번호부 검색, 조건을 만족하는 최솟값 찾기.',
+    'bubble-sort': '정렬의 기본 원리를 배울 때 씁니다. 느려서 실무에서는 거의 쓰지 않습니다.',
+    'union-find': '원소들이 같은 그룹인지 빠르게 확인하고 그룹을 합칠 때 씁니다. 예: 네트워크 연결 확인, 친구 관계 묶기, 크루스칼 알고리즘.',
+    dijkstra: '간선 가중치가 0 이상인 그래프에서 한 지점부터 다른 곳까지 최단 거리를 구할 때 씁니다. 예: 내비게이션 길 찾기, 네트워크 라우팅.',
+    knapsack: '정해진 한도 안에서 가치의 합을 최대로 고를 때 씁니다. 예: 예산 안에서 투자 조합 고르기, 용량 제한이 있는 짐 싸기.',
+    'topological-sort': '선행 조건이 있는 작업들의 처리 순서를 정할 때 씁니다. 예: 선수 과목 수강 순서, 빌드 의존성 순서.',
+    'two-pointers': '배열에서 조건을 만족하는 연속 구간이나 두 값의 쌍을 한 번 훑어서 찾을 때 씁니다. 예: 합이 목표인 구간 개수 세기.',
+    'selection-sort': '교환 횟수를 적게 하고 싶은 작은 배열을 정렬할 때 씁니다. 주로 정렬 원리를 배울 때 씁니다.',
+    'insertion-sort': '거의 정렬된 데이터나 작은 배열을 정렬할 때 씁니다. 예: 실시간으로 들어오는 값을 정렬된 상태로 유지하기.',
+    'merge-sort': '데이터가 많아도 항상 안정적인 속도로, 같은 값의 순서를 지키며 정렬할 때 씁니다. 예: 대용량 파일 정렬, 연결 리스트 정렬.',
+    'quick-sort': '평균적으로 가장 빠르게 메모리를 적게 쓰며 정렬할 때 씁니다. 많은 언어의 기본 정렬 함수가 이 방식을 바탕으로 합니다.',
+    kruskal: '모든 지점을 가장 적은 비용으로 연결할 때 씁니다. 간선이 적은 그래프에 알맞습니다. 예: 도시 사이 도로·통신망 설치.',
+    lis: '순서를 유지하면서 가장 길게 증가하는 흐름을 찾을 때 씁니다. 예: 주가가 계속 오른 가장 긴 기간, 줄 세우기 최소 이동.',
+    lcs: '두 문자열·문서가 얼마나 비슷한지 비교할 때 씁니다. 예: 파일 비교(diff), DNA 서열 비교, 표절 검사.',
+    kmp: '긴 본문에서 패턴 문자열을 빠르게 찾을 때 씁니다. 예: 문서의 찾기(Ctrl+F), 로그 검색, DNA 서열 검색.',
+    euclid: '두 수의 최대공약수를 빠르게 구할 때 씁니다. 예: 분수 약분, 비율 줄이기, 암호(RSA) 계산.',
+    'bellman-ford': '음수 가중치 간선이 있는 그래프에서 최단 거리를 구하거나 음수 사이클을 찾을 때 씁니다. 예: 환율 차익 거래 탐지, 거리 벡터 라우팅.',
+    'floyd-warshall': '노드 수가 적은 그래프에서 모든 지점 사이의 최단 거리를 한 번에 구할 때 씁니다. 예: 도시 간 거리표 만들기.',
+    'a-star': '목표 지점이 정해진 길 찾기를 빠르게 할 때 씁니다. 예: 게임 캐릭터 이동 경로, 지도 앱 경로 탐색, 로봇 경로 계획.',
+    prim: '모든 지점을 가장 적은 비용으로 연결할 때 씁니다. 간선이 많은 그래프에 알맞습니다. 예: 전력망·배관망 설계.',
+    'topological-sort-dfs': '선행 조건이 있는 작업 순서를 DFS로 정하고, 순환 의존이 있는지도 함께 검사할 때 씁니다. 예: 패키지 설치 순서, 수식 계산 순서.',
+    'segment-tree': '값이 자주 바뀌는 배열에서 구간 합·최솟값을 반복해서 구할 때 씁니다. 예: 실시간 점수 구간 합계, 구간 최저가 조회.',
+};
+export const ALGORITHM_USE_CASES = Object.freeze({ ...useCases });
+
 export const ALGORITHM_INFO = Object.freeze(Object.fromEntries(Object.entries(entries).map(([id, value]) => [id, Object.freeze(value)])));
 export function algorithmInfo(bundle) {
     if (bundle.input.grid) return { time: 'O(RC)', space: '방문·큐 등 보조 공간 O(RC)', symbols: 'R: 행 수, C: 열 수', reason: '이동 가능한 칸은 RC개 이하이고, 각 칸의 네 방향만 검사합니다.', caveat: '격자를 인접 리스트로 변환한 BFS 응용입니다. 시작 거리는 0이며 이동 횟수를 셉니다. C의 고정 크기 입력 배열은 별도로 O((RC)²) 공간을 잡습니다. 거리·경로는 발견 상태에서 유도한 학습 표시입니다.' };
@@ -32,7 +61,12 @@ export function algorithmInfo(bundle) {
 export function renderAlgorithmInfo(root, bundle) {
     const info = algorithmInfo(bundle), doc = root.ownerDocument;
     root.replaceChildren();
-    const heading = doc.createElement('h4'); heading.textContent = '시간복잡도와 구현 전제'; root.append(heading);
+    const useCase = ALGORITHM_USE_CASES[bundle.algorithmId];
+    if (useCase) {
+        const useHeading = doc.createElement('h4'); useHeading.textContent = '언제 쓰나요?'; root.append(useHeading);
+        const useText = doc.createElement('p'); useText.className = 'algorithm-use'; useText.textContent = useCase; root.append(useText);
+    }
+    const heading =doc.createElement('h4'); heading.textContent = '시간복잡도와 구현 전제'; root.append(heading);
     const cost = doc.createElement('p'); cost.textContent = `시간: ${info.time} · 공간: ${info.space}`; root.append(cost);
     const details = doc.createElement('details'), summary = doc.createElement('summary');
     summary.textContent = '왜 이 복잡도인가? · 기호와 구현 전제'; details.append(summary);

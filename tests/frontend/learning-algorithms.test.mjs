@@ -5,7 +5,7 @@ import { LEARNING_EXAMPLES, GRID_EXAMPLES, buildLearningBundle } from '../../scr
 import { buildBundle } from '../../scripts/trace-builders.mjs';
 import { checkLearningInput, learningProgram, executeLearning, compileLearning } from '../../frontend/js/learning-programs.js';
 import { validateBundle } from '../../frontend/js/trace-validator.js';
-import { algorithmInfo, ALGORITHM_INFO, renderAlgorithmInfo } from '../../frontend/js/algorithm-info.js';
+import { algorithmInfo, ALGORITHM_INFO, ALGORITHM_USE_CASES, renderAlgorithmInfo } from '../../frontend/js/algorithm-info.js';
 import { ALGORITHM_IDS, LANGUAGE_IDS } from '../../frontend/js/trace-contract.js';
 import { getRenderer } from '../../frontend/js/renderers/index.js';
 import { gridCells } from '../../frontend/js/grid-bfs.js';
@@ -187,4 +187,15 @@ test('기존·새 알고리즘 모두 실제 구현에 맞는 복잡도·전제�
     assert.match(ALGORITHM_INFO.dijkstra.time, /V²/);
     assert.match(ALGORITHM_INFO['bubble-sort'].time, /모두/);
     assert.match(ALGORITHM_INFO.knapsack.caveat, /의사 다항/);
+});
+
+test('모든 알고리즘은 사용 상황을 시간복잡도보다 먼저 보여 준다', () => {
+    assert.deepEqual(Object.keys(ALGORITHM_USE_CASES).sort(), [...ALGORITHM_IDS].sort());
+    for (const id of ALGORITHM_IDS) {
+        const root = makeRoot();
+        renderAlgorithmInfo(root, { algorithmId: id, input: {} });
+        const text = root.textContent;
+        assert.ok(text.includes(ALGORITHM_USE_CASES[id]), `${id}: 사용 상황 표시`);
+        assert.ok(text.indexOf('언제 쓰나요?') < text.indexOf('시간복잡도와 구현 전제'), `${id}: 사용 상황이 시간복잡도 위`);
+    }
 });

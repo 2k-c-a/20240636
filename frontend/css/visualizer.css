@@ -710,6 +710,7 @@ main.wide {
 .algorithm-info { padding: 12px 16px; margin: 12px 0; border-left: 4px solid var(--brand); background: var(--surface-alt); overflow-wrap: anywhere; }
 .algorithm-info h4 { margin: 0 0 8px; }
 .algorithm-info p { margin: 5px 0; }
+.algorithm-info .algorithm-use { margin-bottom: 14px; }
 .learning-scroll { max-width: 100%; overflow-x: auto; margin: 12px 0; }
 .learning-table { border-collapse: collapse; width: 100%; font-size: .9rem; }
 .learning-table caption { text-align: left; font-weight: bold; padding: 6px 0; }
